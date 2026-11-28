@@ -218,7 +218,6 @@ WAYPOINT_RUN_TIME = 0 # Time the waypoint actually ran (seconds)
 MACHINE_STATE:str  = None
 STANDBY_TOGGLE:str = None
 ########### MACHINE_STATE: WELCOME
-STARTUP_EFFECT_DURATION = 5000 # Milliseconds
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
 ########### MACHINE_STATE: EFFECTS
 EFFECTS_MENU = { #     Name             Type    Index

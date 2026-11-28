@@ -3,6 +3,7 @@ Model Railroad Lighting Interface (MRLI)
 '''
 
 import entities
+import elements
 import model
 
 
@@ -69,6 +70,14 @@ def _set_color_values(index):
     entities.WARM  = int(entities.WORKING_BUFFER['WARM'][index] * entities.PWM_STEPS)
     entities.COOL  = int(entities.WORKING_BUFFER['COOL'][index] * entities.PWM_STEPS)
 
+def _set_color_values2(element):
+
+    entities.RED   = int(element['RED'] * entities.PWM_STEPS)
+    entities.GREEN = int(element['GREEN'] * entities.PWM_STEPS)
+    entities.BLUE  = int(element['BLUE'] * entities.PWM_STEPS)
+    entities.WARM  = int(element['WARM'] * entities.PWM_STEPS)
+    entities.COOL  = int(element['COOL'] * entities.PWM_STEPS)
+    
 def _set_up_banks(index):
 
     entities.BANK_0 = entities.WORKING_BUFFER['BANK_0'][index]
@@ -77,6 +86,14 @@ def _set_up_banks(index):
     entities.BANK_3 = entities.WORKING_BUFFER['BANK_3'][index]
     entities.BANK_4 = entities.WORKING_BUFFER['BANK_4'][index]
     entities.SCENIC = entities.WORKING_BUFFER['SCENIC'][index]
+
+def _set_up_banks2(banks:list):
+
+    entities.BANK_0 = banks[0]
+    entities.BANK_1 = banks[1]
+    entities.BANK_2 = banks[2]
+    entities.BANK_3 = banks[3]
+    entities.BANK_4 = banks[4]
 
 def set_bank_relays():
 
@@ -111,23 +128,55 @@ def set_banks_to_0():
 
 ################ visual effects methods #################
 
-def fade_lights(begin:str='Black', end:str=None):
+# def fade_lights(begin:str='Black', end:str=None):
+#     '''
+#     Fades between two waypoints in the SINGLES dictionary only.
+#     Effect run time is the TIME value in the begin waypoint.
+#     '''
+
+#     entities.CUR_WP = entities.WORKING_BUFFER['NAME'].index(begin)
+#     entities.NEXT_WP = entities.WORKING_BUFFER['NAME'].index(end)
+#     start_duration = entities.WORKING_BUFFER['TIME'][entities.CUR_WP] * 60000  # minutes * 60 sec/min * 1000 ms/sec = milliseconds
+#     entities.WP_DUR = start_duration / entities.DEFAULT_CYCLE
+
+#     _set_color_values(entities.CUR_WP)
+#     set_pwm_values()
+#     _set_up_banks(entities.NEXT_WP)
+#     set_bank_relays()
+
+#     model.get_color_steps()
+#     while entities.WP_DUR > 0:
+
+#         model.increment_waypoint()
+#         set_pwm_values()
+
+#         entities.UTIME.sleep_ms(entities.DEFAULT_CYCLE)
+
+def fade_lights(begin:str, end:str, dur:int, banks:list):
     '''
-    Fades between two waypoints in the SINGLES dictionary only.
-    Effect run time is the TIME value in the begin waypoint.
+    Linear fade between two lighting effect elements.
+    lighting.fade_lights2(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
     '''
 
-    entities.CUR_WP = entities.WORKING_BUFFER['NAME'].index(begin)
-    entities.NEXT_WP = entities.WORKING_BUFFER['NAME'].index(end)
-    start_duration = entities.WORKING_BUFFER['TIME'][entities.CUR_WP] * 60000  # minutes * 60 sec/min * 1000 ms/sec = milliseconds
-    entities.WP_DUR = start_duration / entities.DEFAULT_CYCLE
+    start = getattr(elements, begin)
+    finish = getattr(elements, end)
 
-    _set_color_values(entities.CUR_WP)
-    set_pwm_values()
-    _set_up_banks(entities.NEXT_WP)
+    entities.HOUR = 0
+    entities.STEP_H = 0
+    entities.WP_DUR = dur / entities.DEFAULT_CYCLE
+    entities.SCENIC = finish['SCENIC']
+
+    _set_up_banks2(banks)
     set_bank_relays()
+    _set_color_values2(start)
+    set_pwm_values()
 
-    model.get_color_steps()
+    entities.STEP_R = model.get_color_step(start['RED'], finish['RED'])
+    entities.STEP_G = model.get_color_step(start['GREEN'], finish['GREEN'])
+    entities.STEP_B = model.get_color_step(start['BLUE'], finish['BLUE'])
+    entities.STEP_W = model.get_color_step(start['WARM'], finish['WARM'])
+    entities.STEP_C = model.get_color_step(start['COOL'], finish['COOL'])
+
     while entities.WP_DUR > 0:
 
         model.increment_waypoint()

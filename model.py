@@ -211,6 +211,14 @@ def get_next_waypoint(index):
         entities.CUR_WP = index
         entities.NEXT_WP = int(next_index)
 
+def  get_color_step(start:float, finish:float):
+
+    step = start - finish # decimal percent
+    step *= entities.PWM_STEPS # pwm steps
+    step /= entities.WP_DUR
+
+    return step
+
 def get_color_steps():
     '''How much each pwm color changes per cycle.'''
     
