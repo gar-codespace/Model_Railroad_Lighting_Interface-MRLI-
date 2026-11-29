@@ -54,7 +54,7 @@ class MRLI:
         self.sound = peripherals.Sound(entities.SOUND_CARD_0)
         model.logger()
 # Start the interface
-        entities.WORKING_BUFFER = entities.SINGLES
+        # entities.WORKING_BUFFER = entities.SINGLES
         model.get_menu_first_item()
         self.main_display.update_display(model.get_welcome_list())
         self.sound.play_sound() # Plays entities.CLIP, default is 'Welcome'

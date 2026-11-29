@@ -235,6 +235,27 @@ EFFECTS_MENU = { #     Name             Type    Index
             11: ('A Cloudy Day',  'CLOUDY',  0),
             12: ('Stormy Night',  'STORMY',  0)
             } # In the order they show on the display
+
+
+
+EFFECTS_MENU2 = {# Name            Definition   Index
+             0: ('Maintenance',   'MAINTENENCE',0),
+             1: ('Daytime',       'DAY',        0),
+             2: ('Overcast',      'OVERCAST',   0),
+             3: ('Twilight',      'TWLIGHT',    0),
+             4: ('Nightime',      'NIGHT',      0),
+             5: ('11PM',          'ALL_DAY',    0),
+             6: ('3AM',           'ALL_DAY',    2),
+             7: ('7AM',           'ALL_DAY',    4),
+             8: ('11AM',          'ALL_DAY',    6),
+             9: ('3PM',           'ALL_DAY',    8),
+            10: ('7PM',           'ALL_DAY',   10),
+            11: ('A Cloudy Day',  'CLOUDY',     0),
+            12: ('A Stormy Night','STORMY',     0),
+            }
+
+
+
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
 EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
 EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
