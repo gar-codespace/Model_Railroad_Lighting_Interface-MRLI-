@@ -1,15 +1,18 @@
+'''
+Model Railroad Lighting Interface (MRLI)
+'''
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
 '''Lighting effect elements are combined into an effect definition.'''
 
 BLACK = {
 'EFFECT_NAME': 'All Off',
-'CLOCK_CYCLE': 250,
-'CLOCK_OFFSET':1,
+'CLOCK_CYCLE': 250, # Duration of asyncio await
+'CLOCK_OFFSET':1, # Smaller is faster
 'ELEMENTS':    ['E01'],
-'DURATION':    [100], # duration of waypoint
-'RANDOM':      [0],
-'BANKS':       [0, 0, 0, 0, 0],
+'DURATION':    [100], # Duration of waypoint
+'RANDOM':      [0], # Decimal percent
+'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks
 }
 
 MAINTENENCE = {
@@ -17,9 +20,9 @@ MAINTENENCE = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E02'],
-'DURATION':    [100], # duration of waypoint
+'DURATION':    [100],
 'RANDOM':      [0],
-'BANKS':       [1, 1, 1, 1, 1],
+'BANKS':       (1, 1, 1, 1, 1),
 }
 
 DAY = {
@@ -27,9 +30,9 @@ DAY = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E09'],
-'DURATION':    [100], # duration of waypoint
+'DURATION':    [100],
 'RANDOM':      [0],
-'BANKS':       [1, 0, 1, 1, 1],
+'BANKS':       (1, 0, 1, 1, 1),
 }
 
 OVERCAST = {
@@ -37,9 +40,9 @@ OVERCAST = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E15'],
-'DURATION':    [100], # duration of waypoint
+'DURATION':    [100],
 'RANDOM':      [0],
-'BANKS':       [1, 0, 1, 0, 1],
+'BANKS':       (1, 0, 1, 0, 1),
 }
 
 TWILIGHT = {
@@ -47,9 +50,9 @@ TWILIGHT = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E13'],
-'DURATION':    [100], # duration of waypoint
+'DURATION':    [100],
 'RANDOM':      [0],
-'BANKS':       [1, 0, 1, 0, 1],
+'BANKS':       (1, 0, 1, 0, 1),
 }
 
 NIGHT = {
@@ -57,19 +60,19 @@ NIGHT = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E03'],
-'DURATION':    [100], # duration of waypoint
+'DURATION':    [100],
 'RANDOM':      [0],
-'BANKS':       [1, 0, 1, 0, 1],
+'BANKS':       (1, 0, 1, 0, 1),
 }
 
 ALL_DAY = {
 'EFFECT_NAME': 'A Complete Day',
 'CLOCK_CYCLE': 250,
-'CLOCK_OFFSET':.860, # Smaller is faster
+'CLOCK_OFFSET':.860,
 'ELEMENTS':    ['E03','E04','E05','E06','E07','E08','E09','E10','E11','E12','E13','E14'],
 'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
 'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
-'BANKS':       [1, 0, 1, 1, 1],
+'BANKS':       (1, 0, 1, 1, 1),
 }
 
 STORMY = {
@@ -96,14 +99,14 @@ CLOUDY = {
 
 E01 = {
 'NAME'  :'Black',
-'GROUP' :'A1',
-'HOUR'  :0,
-'RED'   :0,
+'GROUP' :'A1', # Sound clip group
+'HOUR'  :0, # Time of day if used
+'RED'   :0, # Decinmal percent
 'GREEN' :0,
 'BLUE'  :0,
 'WARM'  :0,
 'COOL'  :0,
-'SCENIC':0,
+'SCENIC':0, # Toggle
 }
 
 E02 = {
