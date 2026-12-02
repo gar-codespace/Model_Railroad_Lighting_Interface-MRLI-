@@ -69,6 +69,13 @@ class Display:
         except:
             pass
 
+        try: # Underscore the waypoint name
+            attrib = f'{entities.MACHINE_STATE}_get_underscore'
+            getattr(states, attrib)
+            self.display.line(0, 10, 128, 10, 1)
+        except:
+            pass
+
         self.display.show()
 
 '''

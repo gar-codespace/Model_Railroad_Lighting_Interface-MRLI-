@@ -6,7 +6,7 @@ All the packaged libraries are in one place.
 '''
 
 __project__ = 'Model Railroad Lighting Automation'
-__version__ = '20261001.1.5'
+__version__ = '20261201.2.1'
 __repo__ = 'https://github.com/gar-codespace/Diorama_Lighting_Automation'
 
 # packaged libraries are kept to a minimum
@@ -217,32 +217,16 @@ WAYPOINT_RUN_TIME = 0 # Time the waypoint actually ran (seconds)
 
 MACHINE_STATE:str  = None
 STANDBY_TOGGLE:str = None
+
 ########### MACHINE_STATE: WELCOME
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
+
 ########### MACHINE_STATE: EFFECTS
-EFFECTS_MENU = { #     Name             Type    Index
-             0: ('Maintenance',  'SINGLES',  1),
-             1: ('Daytime',      'SINGLES',  2),
-             2: ('Overcast',     'SINGLES',  3),
-             3: ('Twilight',     'SINGLES',  5),
-             4: ('Nightime',     'SINGLES',  4),
-             5: ('11PM',         'ALL_DAY',  0),
-             6: ('3AM',          'ALL_DAY',  2),
-             7: ('7AM',          'ALL_DAY',  4),
-             8: ('11AM',         'ALL_DAY',  6),
-             9: ('3PM',          'ALL_DAY',  8),
-            10: ('7PM',          'ALL_DAY', 10),
-            11: ('A Cloudy Day',  'CLOUDY',  0),
-            12: ('Stormy Night',  'STORMY',  0)
-            } # In the order they show on the display
-
-
-
-EFFECTS_MENU2 = {# Name            Definition   Index
-             0: ('Maintenance',   'MAINTENENCE',0),
+EFFECTS_MENU = {# Name            Definition   Index
+             0: ('Maintenance',   'MAINT',0),
              1: ('Daytime',       'DAY',        0),
              2: ('Overcast',      'OVERCAST',   0),
-             3: ('Twilight',      'TWLIGHT',    0),
+             3: ('Twilight',      'TWILIGHT',    0),
              4: ('Nightime',      'NIGHT',      0),
              5: ('11PM',          'ALL_DAY',    0),
              6: ('3AM',           'ALL_DAY',    2),
@@ -254,8 +238,6 @@ EFFECTS_MENU2 = {# Name            Definition   Index
             12: ('A Stormy Night','STORMY',     0),
             }
 
-
-
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
 EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
 EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
@@ -263,9 +245,11 @@ EFFECTS_MENU_STATIC_SYMBOL = '|'
 EFFECTS_MENU_ANIMATED_SYMBOL = '>'
 CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Must be a STATIC effect. Also used as the default effect.
 EFFECTS_RECT = [0, 'y', 128, 12, 1]
+
 ########### MACHINE_STATE: STATIC
 STATIC_SELECT_ROW = 3 # In STATIC state, the encoder moves the rectangle up and down
 STATIC_RECT = [0, 'y', 128, 12, 1]
+
 ########### MACHINE_STATE: EDIT
 EDIT_ROUNDING_VALUE = 4
 EDIT_SCREEN_ITEMS = [
@@ -277,14 +261,10 @@ EDIT_SCREEN_ITEMS = [
                  'COOL'
                 ]
 EDIT_RECT = [54, 'y', 74, 12, 1]
-EDIT_PWM_TICKS = 10 # How many ticks per indent of the rotary encoder when changing color values.
+EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when changing color values.
                     # Smaller is finer control.
 
-################## BUFFERS ######################
-
-WORKING_BUFFER = {} # Either the static dictionary or one of the animated dictionaries is copied into this.
-
-################## EFFECT BUFFER ######################
+################## BEGIN EFFECTS BUFFER ######################
 
 CLOCK_CYCLE = 500 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
 CLOCK_OFFSET = 1 # Adjusts for asyncio overhead. Smaller = faster.
@@ -294,121 +274,118 @@ GREEN   :int = 32500
 BLUE    :int = 32500
 WARM    :int = 32500
 COOL    :int = 32500
-BANK_0  :int = 1 # 1 is on, 0 is off
-BANK_1  :int = 1
-BANK_2  :int = 1
-BANK_3  :int = 1
-BANK_4  :int = 1
-SCENIC  :int = 1
-CUR_WP  :int = None
-WP_DUR  :int = 1
-NEXT_WP :int = 0 # Index of the next waypoint
-WP_NAME :str = 'name'
-HOUR  :float = 0.0 # Fast time clock display
-TIME    :int = 0
-CLIP  :tuple = None # sound clip
-CLIP_G  :str = None # the name of the group, not the members
 STEP_R  :int = 0 # how much in pwm steps does each color change per CLOCK_CYCLE. pos or neg
 STEP_G  :int = 0
 STEP_B  :int = 0
 STEP_W  :int = 0
 STEP_C  :int = 0
 STEP_H:float = 0.0 # Increment the hour
-################## EFFECT BUFFER ######################
+SCENIC  :int = 1
+
+EFF_NAME:str = 'Name'
+CUR_WP  :int = None
+NEXT_WP :int = 0 # Index of the next waypoint
+WP_DUR  :int = 1
+WP_NAME :str = 'name'
+HOUR  :float = 0.0 # Fast time clock display
+CLIP_G  :str = None # the name of the group, not the members
+CLIP  :tuple = None # sound clip
+
+################## END EFFECTS BUFFER ######################
 
 
-################## LIGHTING EFFECT DEFINITIONS ######################
+# ################## LIGHTING EFFECT DEFINITIONS ######################
 
-SINGLES = {
-'EFFECT_NAME': 'Static Effect Collection',
-'CLOCK_CYCLE'  : 250,
-'CLOCK_OFFSET' : 1,
-'NAME':   ('Black','Maintenance','Day','Overcast','Night','Twilight'), # Waypoint name
-'GROUP':  (   'A1',         'A1', 'B1',      'B1',   'D1',      'C1'), # sound effects group
-'HOUR':   (      0,            0,    0,         0,      0,         0),
-'TIME':   (   .083,         .083, .083,      .083,   .083,      .083), # duration of waypoint
-'RANDOM': (     .0,           .0,   .0,        .0,     .0,        .0),
-'RED':    [      0,            0,    0,         0,      0,      .002],
-'GREEN':  [      0,            0,    0,         0,      0,      .016],
-'BLUE':   [      0,            0,    0,         0,  .0038,      .003],
-'WARM':   [      0,          .99,  .22,      .004,      0,      .005],
-'COOL':   [      0,          .99,  .02,      .008,   .001,      .001],
-'BANK_0': [      0,            1,    1,         1,      0,        0,],
-'BANK_1': [      0,            1,    0,         0,      0,        0,],
-'BANK_2': [      0,            1,    1,         1,      0,        0,],
-'BANK_3': [      0,            0,    1,         0,      0,        0,],
-'BANK_4': [      0,            1,    1,         1,      1,        1,],
-'SCENIC': [      0,            1,    0,         1,      1,        1,],
-}
+# SINGLES = {
+# 'EFFECT_NAME': 'Static Effect Collection',
+# 'CLOCK_CYCLE'  : 250,
+# 'CLOCK_OFFSET' : 1,
+# 'NAME':   ('Black','Maintenance','Day','Overcast','Night','Twilight'), # Waypoint name
+# 'GROUP':  (   'A1',         'A1', 'B1',      'B1',   'D1',      'C1'), # sound effects group
+# 'HOUR':   (      0,            0,    0,         0,      0,         0),
+# 'TIME':   (   .083,         .083, .083,      .083,   .083,      .083), # duration of waypoint
+# 'RANDOM': (     .0,           .0,   .0,        .0,     .0,        .0),
+# 'RED':    [      0,            0,    0,         0,      0,      .002],
+# 'GREEN':  [      0,            0,    0,         0,      0,      .016],
+# 'BLUE':   [      0,            0,    0,         0,  .0038,      .003],
+# 'WARM':   [      0,          .99,  .22,      .004,      0,      .005],
+# 'COOL':   [      0,          .99,  .02,      .008,   .001,      .001],
+# 'BANK_0': [      0,            1,    1,         1,      0,        0,],
+# 'BANK_1': [      0,            1,    0,         0,      0,        0,],
+# 'BANK_2': [      0,            1,    1,         1,      0,        0,],
+# 'BANK_3': [      0,            0,    1,         0,      0,        0,],
+# 'BANK_4': [      0,            1,    1,         1,      1,        1,],
+# 'SCENIC': [      0,            1,    0,         1,      1,        1,],
+# }
 
-################## ANIMATED LIGHTING EFFECTS ######################
+# ################## ANIMATED LIGHTING EFFECTS ######################
 
-# Each column of an animated effect is being called a waypoint
-ALL_DAY = {
-'EFFECT_NAME': 'A Complete Day',
-'CLOCK_CYCLE'  : 250,
-'CLOCK_OFFSET' : .860, # Smaller is faster
-'NAME':   ( '23:00', '01:00', '03:00', '05:00', '07:00', '09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'), # Waypoint name
-'GROUP':  (    'D1',    'D1',    'D1',    'C1',    'B1',    'B1',    'B1',    'B1',    'B1',    'C1',    'C1',    'D1'), # sound effects group
-'HOUR':   (      23,       1,       3,       5,       7,       9,      11,      13,      15,      17,      19,      21), # the time of day
-'TIME':   (     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120), # duration of waypoint in real time minutes
-'RANDOM': (      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0), 
-'RED':    [    0.00,    0.00,    0.00,    .000,    .004,    0.02,    0.00,    0.00,    0.00,    .003,    .006,    .003],
-'GREEN':  [    0.00,    0.00,    0.00,    0.00,    .006,    0.02,    0.00,    0.00,    0.00,    .002,    .004,    .002],
-'BLUE':   [    .001,   .0005,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00],
-'WARM':   [    0.00,    0.00,    0.00,    .000,    .005,    0.12,    0.18,    0.18,    0.22,    0.10,    .005,    .003],
-'COOL':   [    .001,    .001,    .001,    0.00,    0.00,    0.01,    0.02,    0.03,    0.02,    .001,    0.00,    .000],
-'BANK_0': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-'BANK_1': [       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0],
-'BANK_2': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-'BANK_3': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-'BANK_4': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-'SCENIC': [       1,       1,       1,       1,       1,       0,       0,       0,       0,       1,       1,       1],
-}
+# # Each column of an animated effect is being called a waypoint
+# ALL_DAY = {
+# 'EFFECT_NAME': 'A Complete Day',
+# 'CLOCK_CYCLE'  : 250,
+# 'CLOCK_OFFSET' : .860, # Smaller is faster
+# 'NAME':   ( '23:00', '01:00', '03:00', '05:00', '07:00', '09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'), # Waypoint name
+# 'GROUP':  (    'D1',    'D1',    'D1',    'C1',    'B1',    'B1',    'B1',    'B1',    'B1',    'C1',    'C1',    'D1'), # sound effects group
+# 'HOUR':   (      23,       1,       3,       5,       7,       9,      11,      13,      15,      17,      19,      21), # the time of day
+# 'TIME':   (     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120), # duration of waypoint in real time minutes
+# 'RANDOM': (      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0), 
+# 'RED':    [    0.00,    0.00,    0.00,    .000,    .004,    0.02,    0.00,    0.00,    0.00,    .003,    .006,    .003],
+# 'GREEN':  [    0.00,    0.00,    0.00,    0.00,    .006,    0.02,    0.00,    0.00,    0.00,    .002,    .004,    .002],
+# 'BLUE':   [    .001,   .0005,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00],
+# 'WARM':   [    0.00,    0.00,    0.00,    .000,    .005,    0.12,    0.18,    0.18,    0.22,    0.10,    .005,    .003],
+# 'COOL':   [    .001,    .001,    .001,    0.00,    0.00,    0.01,    0.02,    0.03,    0.02,    .001,    0.00,    .000],
+# 'BANK_0': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
+# 'BANK_1': [       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0],
+# 'BANK_2': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
+# 'BANK_3': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
+# 'BANK_4': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
+# 'SCENIC': [       1,       1,       1,       1,       1,       0,       0,       0,       0,       1,       1,       1],
+# }
 
-STORMY = {
-'EFFECT_NAME': 'A Stormy Night',
-'CLOCK_CYCLE'  : 8,
-'CLOCK_OFFSET' : 1,
-'NAME':   ( 'Stormy','Roll Out',  'Clear', 'Roll In'), # Waypoint name
-'GROUP':  (    'E1',       'E1',     'E1',      'E1'), # sound effects group
-'HOUR':   (       0,          0,        0,         0),
-'TIME':   (     1.0,        1.2,      1.0,       1.2), # duration of waypoint in minutes
-'RANDOM': (      .8,         .8,       .8,        .8),
-'RED':    [    0.00,       0.00,     0.00,      0.00],
-'GREEN':  [    0.00,       0.00,     0.00,      0.00],
-'BLUE':   [   .0035,      .0035,    .0035,     .0035],
-'WARM':   [    0.00,       0.00,     0.00,      0.00],
-'COOL':   [    .000,       .000,    .0009,     .0009],
-'BANK_0': [       0,          0,        0,         0],
-'BANK_1': [       0,          0,        0,         0],
-'BANK_2': [       0,          0,        0,         0],
-'BANK_3': [       0,          0,        0,         0],
-'BANK_4': [       1,          1,        1,         1],
-'SCENIC': [       1,          1,        1,         1],
-}
+# STORMY = {
+# 'EFFECT_NAME': 'A Stormy Night',
+# 'CLOCK_CYCLE'  : 8,
+# 'CLOCK_OFFSET' : 1,
+# 'NAME':   ( 'Stormy','Roll Out',  'Clear', 'Roll In'), # Waypoint name
+# 'GROUP':  (    'E1',       'E1',     'E1',      'E1'), # sound effects group
+# 'HOUR':   (       0,          0,        0,         0),
+# 'TIME':   (     1.0,        1.2,      1.0,       1.2), # duration of waypoint in minutes
+# 'RANDOM': (      .8,         .8,       .8,        .8),
+# 'RED':    [    0.00,       0.00,     0.00,      0.00],
+# 'GREEN':  [    0.00,       0.00,     0.00,      0.00],
+# 'BLUE':   [   .0035,      .0035,    .0035,     .0035],
+# 'WARM':   [    0.00,       0.00,     0.00,      0.00],
+# 'COOL':   [    .000,       .000,    .0009,     .0009],
+# 'BANK_0': [       0,          0,        0,         0],
+# 'BANK_1': [       0,          0,        0,         0],
+# 'BANK_2': [       0,          0,        0,         0],
+# 'BANK_3': [       0,          0,        0,         0],
+# 'BANK_4': [       1,          1,        1,         1],
+# 'SCENIC': [       1,          1,        1,         1],
+# }
 
-CLOUDY = {
-'EFFECT_NAME': 'A Cloudy Day',
-'CLOCK_CYCLE'  : 25,
-'CLOCK_OFFSET' : .8,
-'NAME':   ( 'Clear','Roll In', 'Cloudy','Roll Out'), # Waypoint name
-'GROUP':  (    'B1',     'B1',     'B1',      'B1'), # sound effects group
-'HOUR':   (       0,        0,        0,         0),
-'TIME':   (       4,      2.5,      2.9,       2.5), # duration of waypoint in real time minutes
-'RANDOM': (      .7,       .7,       .7,        .7),
-'RED':    [    0.00,     0.00,     0.00,      0.00],
-'GREEN':  [    0.00,     0.00,     0.00,      0.00],
-'BLUE':   [    0.00,     0.00,     0.00,      0.00],
-'WARM':   [     .22,      .22,     .035,      .035],
-'COOL':   [     .02,      .02,     .020,      .020],
-'BANK_0': [       1,        1,        1,         1],
-'BANK_1': [       0,        0,        0,         0],
-'BANK_2': [       1,        1,        1,         1],
-'BANK_3': [       1,        1,        1,         1],
-'BANK_4': [       1,        1,        1,         1],
-'SCENIC': [       0,        0,        0,         0],
-}
+# CLOUDY = {
+# 'EFFECT_NAME': 'A Cloudy Day',
+# 'CLOCK_CYCLE'  : 25,
+# 'CLOCK_OFFSET' : .8,
+# 'NAME':   ( 'Clear','Roll In', 'Cloudy','Roll Out'), # Waypoint name
+# 'GROUP':  (    'B1',     'B1',     'B1',      'B1'), # sound effects group
+# 'HOUR':   (       0,        0,        0,         0),
+# 'TIME':   (       4,      2.5,      2.9,       2.5), # duration of waypoint in real time minutes
+# 'RANDOM': (      .7,       .7,       .7,        .7),
+# 'RED':    [    0.00,     0.00,     0.00,      0.00],
+# 'GREEN':  [    0.00,     0.00,     0.00,      0.00],
+# 'BLUE':   [    0.00,     0.00,     0.00,      0.00],
+# 'WARM':   [     .22,      .22,     .035,      .035],
+# 'COOL':   [     .02,      .02,     .020,      .020],
+# 'BANK_0': [       1,        1,        1,         1],
+# 'BANK_1': [       0,        0,        0,         0],
+# 'BANK_2': [       1,        1,        1,         1],
+# 'BANK_3': [       1,        1,        1,         1],
+# 'BANK_4': [       1,        1,        1,         1],
+# 'SCENIC': [       0,        0,        0,         0],
+# }
 
 ################## AMBIENT SOUND DEFINITIONS ######################
 

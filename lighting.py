@@ -7,70 +7,43 @@ import elements
 import model
 
 
-def set_up_effect():
-    '''Load initial values into the Working Buffer.'''
+def set_up_lighting(index:int=0):
 
-    if entities.CURRENT_EFFECT[1] == 'SINGLES':
-        entities.WORKING_BUFFER = entities.SINGLES
-    else:
-        entities.WORKING_BUFFER = getattr(entities, entities.CURRENT_EFFECT[1])
-        entities.CLOCK_CYCLE = entities.WORKING_BUFFER['CLOCK_CYCLE']
-        entities.CLOCK_OFFSET = entities.WORKING_BUFFER['CLOCK_OFFSET']
+# Using effect definition
+    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+    entities.CUR_WP = index
+    entities.NEXT_WP = model.get_next_waypoint(effect_definition['ELEMENTS'])
+    entities.EFF_NAME = effect_definition['EFFECT_NAME']
+    entities.CLOCK_CYCLE = effect_definition['CLOCK_CYCLE']
+    entities.CLOCK_OFFSET = effect_definition['CLOCK_OFFSET']
+    entities.WP_DUR = model.get_waypoint_duration(effect=effect_definition, index=entities.CUR_WP)
+    entities.STEP_H = model.get_hour_step(effect=effect_definition, index=entities.CUR_WP)
+    set_bank_relays(banks=effect_definition['BANKS'])
 
-    entities.CUR_WP = entities.CURRENT_EFFECT[2]
-
-    _lighting_effect_boiler_plate(entities.CUR_WP)
-
-def set_next_waypoint():
-
-    _lighting_effect_boiler_plate(entities.NEXT_WP)
-
-def _lighting_effect_boiler_plate(index):
-    '''Common to set_up_effect and set_next_waypoint.'''
-
+# Using current element
+    current_element = getattr(elements, effect_definition['ELEMENTS'][entities.CUR_WP])
+    entities.CLIP_G = current_element['GROUP']
+    entities.HOUR = current_element['HOUR']
     current_waypoint_name = entities.WP_NAME
-    _get_waypoint_name(index)
-    _get_sfx_group(index)
-    _get_hour(index)
-
+    entities.WP_NAME = current_element['NAME']
     if not current_waypoint_name == entities.WP_NAME:
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
         entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
         entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
-
-    _set_color_values(index)
-    _set_up_banks(index)
-
-    model.get_waypoint_duration(index)
-    model.get_next_waypoint(index)
-    model.get_color_steps()
-    model.get_hour_steps()
-
-    set_bank_relays()
+    _set_color_values(current_element)
     set_pwm_values()
+    # TODO is this in the right spot?
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(current_element['SCENIC'])
 
-def _get_waypoint_name(index):
+# Using next element
+    next_element = getattr(elements, effect_definition['ELEMENTS'][entities.NEXT_WP])
+    entities.STEP_R = model.get_color_step(current_element['RED'], next_element['RED'])
+    entities.STEP_G = model.get_color_step(current_element['GREEN'], next_element['GREEN'])
+    entities.STEP_B = model.get_color_step(current_element['BLUE'], next_element['BLUE'])
+    entities.STEP_W = model.get_color_step(current_element['WARM'], next_element['WARM'])
+    entities.STEP_C = model.get_color_step(current_element['COOL'], next_element['COOL'])
 
-    entities.WP_NAME = entities.WORKING_BUFFER['NAME'][index]
-
-def _get_sfx_group(index):
-
-    entities.CLIP_G = entities.WORKING_BUFFER['GROUP'][index]
-
-def _get_hour(index):
-
-    entities.HOUR = entities.WORKING_BUFFER['HOUR'][index]
-    entities.TIME = entities.WORKING_BUFFER['TIME'][index]
-
-def _set_color_values(index):
-    
-    entities.RED   = int(entities.WORKING_BUFFER['RED'][index] * entities.PWM_STEPS)
-    entities.GREEN = int(entities.WORKING_BUFFER['GREEN'][index] * entities.PWM_STEPS)
-    entities.BLUE  = int(entities.WORKING_BUFFER['BLUE'][index] * entities.PWM_STEPS)
-    entities.WARM  = int(entities.WORKING_BUFFER['WARM'][index] * entities.PWM_STEPS)
-    entities.COOL  = int(entities.WORKING_BUFFER['COOL'][index] * entities.PWM_STEPS)
-
-def _set_color_values2(element):
+def _set_color_values(element):
 
     entities.RED   = int(element['RED'] * entities.PWM_STEPS)
     entities.GREEN = int(element['GREEN'] * entities.PWM_STEPS)
@@ -78,31 +51,13 @@ def _set_color_values2(element):
     entities.WARM  = int(element['WARM'] * entities.PWM_STEPS)
     entities.COOL  = int(element['COOL'] * entities.PWM_STEPS)
     
-def _set_up_banks(index):
+def set_bank_relays(banks:tuple):
 
-    entities.BANK_0 = entities.WORKING_BUFFER['BANK_0'][index]
-    entities.BANK_1 = entities.WORKING_BUFFER['BANK_1'][index]
-    entities.BANK_2 = entities.WORKING_BUFFER['BANK_2'][index]
-    entities.BANK_3 = entities.WORKING_BUFFER['BANK_3'][index]
-    entities.BANK_4 = entities.WORKING_BUFFER['BANK_4'][index]
-    entities.SCENIC = entities.WORKING_BUFFER['SCENIC'][index]
-
-def _set_up_banks2(banks:list):
-
-    entities.BANK_0 = banks[0]
-    entities.BANK_1 = banks[1]
-    entities.BANK_2 = banks[2]
-    entities.BANK_3 = banks[3]
-    entities.BANK_4 = banks[4]
-
-def set_bank_relays():
-
-    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(entities.BANK_0)
-    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(entities.BANK_1)
-    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(entities.BANK_2)
-    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(entities.BANK_3)
-    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(entities.BANK_4)
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(entities.SCENIC)
+    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(banks[0])
+    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(banks[1])
+    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(banks[2])
+    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(banks[3])
+    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(banks[4])
 
 def set_pwm_values():
 
@@ -126,31 +81,96 @@ def set_banks_to_0():
     entities.PIN(entities.PICO_PIN['BANK_4_R']).value(0)
     entities.PIN(entities.PICO_PIN['SCENIC_R']).value(0)
 
-################ visual effects methods #################
 
-# def fade_lights(begin:str='Black', end:str=None):
-#     '''
-#     Fades between two waypoints in the SINGLES dictionary only.
-#     Effect run time is the TIME value in the begin waypoint.
-#     '''
 
-#     entities.CUR_WP = entities.WORKING_BUFFER['NAME'].index(begin)
-#     entities.NEXT_WP = entities.WORKING_BUFFER['NAME'].index(end)
-#     start_duration = entities.WORKING_BUFFER['TIME'][entities.CUR_WP] * 60000  # minutes * 60 sec/min * 1000 ms/sec = milliseconds
-#     entities.WP_DUR = start_duration / entities.DEFAULT_CYCLE
 
-#     _set_color_values(entities.CUR_WP)
-#     set_pwm_values()
-#     _set_up_banks(entities.NEXT_WP)
-#     set_bank_relays()
 
+
+
+
+# def set_up_effect():
+#     '''Load initial values into the Working Buffer.'''
+
+#     if entities.CURRENT_EFFECT[1] == 'SINGLES':
+#         entities.WORKING_BUFFER = entities.SINGLES
+#     else:
+#         entities.WORKING_BUFFER = getattr(entities, entities.CURRENT_EFFECT[1])
+#         entities.CLOCK_CYCLE = entities.WORKING_BUFFER['CLOCK_CYCLE']
+#         entities.CLOCK_OFFSET = entities.WORKING_BUFFER['CLOCK_OFFSET']
+
+#     entities.CUR_WP = entities.CURRENT_EFFECT[2]
+
+#     _lighting_effect_boiler_plate(entities.CUR_WP)
+
+# def set_next_waypoint():
+
+#     _lighting_effect_boiler_plate(entities.NEXT_WP)
+
+# def _lighting_effect_boiler_plate(index):
+#     '''Common to set_up_effect and set_next_waypoint.'''
+
+#     current_waypoint_name = entities.WP_NAME
+#     _get_waypoint_name(index)
+#     _get_sfx_group(index)
+#     _get_hour(index)
+
+#     if not current_waypoint_name == entities.WP_NAME:
+#         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
+#         entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
+#         entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
+
+#     # _set_color_values(index)
+#     _set_up_banks(index)
+
+#     model.get_waypoint_duration(index)
+#     model.get_next_waypoint(index)
 #     model.get_color_steps()
-#     while entities.WP_DUR > 0:
+#     model.get_hour_steps()
 
-#         model.increment_waypoint()
-#         set_pwm_values()
+#     set_bank_relays()
+#     set_pwm_values()
 
-#         entities.UTIME.sleep_ms(entities.DEFAULT_CYCLE)
+# def _get_waypoint_name(index):
+
+#     entities.WP_NAME = entities.WORKING_BUFFER['NAME'][index]
+
+# def _get_sfx_group(index):
+
+#     entities.CLIP_G = entities.WORKING_BUFFER['GROUP'][index]
+
+# def _get_hour(index):
+
+#     entities.HOUR = entities.WORKING_BUFFER['HOUR'][index]
+#     entities.TIME = entities.WORKING_BUFFER['TIME'][index]
+
+# def _set_color_values(index):
+    
+#     entities.RED   = int(entities.WORKING_BUFFER['RED'][index] * entities.PWM_STEPS)
+#     entities.GREEN = int(entities.WORKING_BUFFER['GREEN'][index] * entities.PWM_STEPS)
+#     entities.BLUE  = int(entities.WORKING_BUFFER['BLUE'][index] * entities.PWM_STEPS)
+#     entities.WARM  = int(entities.WORKING_BUFFER['WARM'][index] * entities.PWM_STEPS)
+#     entities.COOL  = int(entities.WORKING_BUFFER['COOL'][index] * entities.PWM_STEPS)
+
+# def _set_up_banks(index):
+
+#     entities.BANK_0 = entities.WORKING_BUFFER['BANK_0'][index]
+#     entities.BANK_1 = entities.WORKING_BUFFER['BANK_1'][index]
+#     entities.BANK_2 = entities.WORKING_BUFFER['BANK_2'][index]
+#     entities.BANK_3 = entities.WORKING_BUFFER['BANK_3'][index]
+#     entities.BANK_4 = entities.WORKING_BUFFER['BANK_4'][index]
+#     entities.SCENIC = entities.WORKING_BUFFER['SCENIC'][index]
+
+# def _set_up_banks2(banks:tuple):
+
+#     entities.BANK_0 = banks[0]
+#     entities.BANK_1 = banks[1]
+#     entities.BANK_2 = banks[2]
+#     entities.BANK_3 = banks[3]
+#     entities.BANK_4 = banks[4]
+
+
+
+################ visual effects methods #################
 
 def fade_lights(begin:str, end:str, dur:int, banks:list):
     '''
@@ -166,9 +186,8 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     entities.WP_DUR = dur / entities.DEFAULT_CYCLE
     entities.SCENIC = finish['SCENIC']
 
-    _set_up_banks2(banks)
-    set_bank_relays()
-    _set_color_values2(start)
+    set_bank_relays(banks)
+    _set_color_values(start)
     set_pwm_values()
 
     entities.STEP_R = model.get_color_step(start['RED'], finish['RED'])
@@ -200,11 +219,11 @@ def run_vfx():
         pass
 
 ########## VISUAL EFFECTS ###########
-'''
-Putting the VFX in class VFX is the easy way to get getattr(VFX, attrib)() to work.
-'''
 
 class VFX:
+    '''
+    Putting the VFX in class VFX is the easy way to get getattr(VFX, attrib)() to work.
+    '''
 
     def run_bolt():
         '''

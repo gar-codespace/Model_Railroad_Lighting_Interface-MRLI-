@@ -10,17 +10,17 @@ BLACK = {
 'CLOCK_CYCLE': 250, # Duration of asyncio await
 'CLOCK_OFFSET':1, # Smaller is faster
 'ELEMENTS':    ['E01'],
-'DURATION':    [100], # Duration of waypoint
+'DURATION':    [0], # Real time minutes
 'RANDOM':      [0], # Decimal percent
 'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks
 }
 
-MAINTENENCE = {
+MAINT = {
 'EFFECT_NAME': 'Maintenance',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E02'],
-'DURATION':    [100],
+'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 1, 1, 1, 1),
 }
@@ -29,8 +29,8 @@ DAY = {
 'EFFECT_NAME': 'Daytime',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'ELEMENTS':    ['E09'],
-'DURATION':    [100],
+'ELEMENTS':    ['E15'],
+'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 1, 1),
 }
@@ -39,8 +39,8 @@ OVERCAST = {
 'EFFECT_NAME': 'Overcast',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'ELEMENTS':    ['E15'],
-'DURATION':    [100],
+'ELEMENTS':    ['E16'],
+'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
 }
@@ -50,7 +50,7 @@ TWILIGHT = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E13'],
-'DURATION':    [100],
+'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
 }
@@ -60,7 +60,7 @@ NIGHT = {
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E03'],
-'DURATION':    [100],
+'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
 }
@@ -79,7 +79,7 @@ STORMY = {
 'EFFECT_NAME': 'A Stormy Night',
 'CLOCK_CYCLE': 8,
 'CLOCK_OFFSET':1,
-'ELEMENTS':    ['E16','E16','E04','E04'],
+'ELEMENTS':    ['E17','E17','E18','E18'],
 'DURATION':    [  1.0,  1.2,  1.0,  1.2],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [0, 0, 0, 0, 1],
@@ -89,7 +89,7 @@ CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'CLOCK_CYCLE': 25,
 'CLOCK_OFFSET':.8,
-'ELEMENTS':    ['E09','E09','E15','E15'],
+'ELEMENTS':    ['E15','E15','E16','E16'],
 'DURATION':    [  4.0,  2.5,  2.9,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [1, 0, 1, 1, 1],
@@ -113,10 +113,11 @@ E02 = {
 'NAME'  :'Very Bright',
 'GROUP' :'A1',
 'RED'   :0,
+'HOUR'  :0,
 'GREEN' :0,
 'BLUE'  :0,
-'WARM'  :0.99,
-'COOL'  :0.99,
+'WARM'  :.99,
+'COOL'  :.99,
 'SCENIC':1,
 }
 
@@ -265,25 +266,49 @@ E14 = {
 }
 
 E15 = {
+'NAME'  :'Midday',
+'GROUP' :'B1',
+'HOUR'  :None,
+'RED'   :0.00,
+'GREEN' :0.00,
+'BLUE'  :0.00,
+'WARM'  :0.18,
+'COOL'  :0.02,
+'SCENIC':0,
+}
+
+E16 = {
 'NAME'  :'Overcast',
 'GROUP' :'B1',
-'HOUR'  :0,
+'HOUR'  :None,
 'RED'   :0,
 'GREEN' :0,
 'BLUE'  :0,
 'WARM'  :.004,
 'COOL'  :.008,
-'SCENIC':1,
+'SCENIC':0,
 }
 
-E16 = {
-'NAME'  :'Moonless',
-'GROUP' :'B1',
-'HOUR'  :0,
+E17 = {
+'NAME'  :'Stormy',
+'GROUP' :'E1',
+'HOUR'  :None,
 'RED'   :0,
 'GREEN' :0,
 'BLUE'  :.002,
 'WARM'  :.000,
 'COOL'  :.000,
+'SCENIC':1,
+}
+
+E18 = {
+'NAME'  :'Stormy',
+'GROUP' : 'E1',
+'HOUR'  :None,
+'RED'   : 0.00,
+'GREEN' : 0.00,
+'BLUE'  :.0005,
+'WARM'  : 0.00,
+'COOL'  : .001,
 'SCENIC':1,
 }

@@ -5,6 +5,7 @@ The rotary encoder driver library is imported from the parameters dictionary.
 '''
 
 import entities
+import elements
 import states
 
 
@@ -96,7 +97,10 @@ def get_effects_list() -> list:
     menu_list: list = []
     for i in range(entities.MAIN_FORMAT['ROWS']):
         line_prefix = entities.EFFECTS_MENU_ANIMATED_SYMBOL
-        if entities.EFFECTS_MENU.get(index_subset[i])[1] == 'SINGLES':
+
+        x = entities.EFFECTS_MENU.get(index_subset[i])[1]
+        y = getattr(elements, x)['ELEMENTS']
+        if len(y) == 1:
             line_prefix = entities.EFFECTS_MENU_STATIC_SYMBOL
         line = f'{line_prefix} {entities.EFFECTS_MENU.get(index_subset[i])[0]}'
         menu_list.append(line)
@@ -169,25 +173,20 @@ def get_pad() -> int:
 
     return entities.RANDINT(entities.PAD_MIN, entities.PAD_MAX)
 
-
 ################## LIGHTING EFFECTS ######################
 
-def get_waypoint_duration(index):
-    '''The duration of the waypoint is the number of times the 'while loop' is run.'''
+def get_waypoint_duration(effect:dict, index:int):
 
-    if entities.CURRENT_EFFECT[1] == 'SINGLES':
-        entities.WP_DUR = 1
-    else:
     # Convert duration to milliseconds
-        duration = entities.WORKING_BUFFER['TIME'][index] # real time minutes
+        duration = effect['DURATION'][index] # real time minutes
         duration *= 60 # real time seconds
         duration *= 1000 # real time milliseconds
 
     # Adjustment for asyncio overhead
-        duration *= entities.CLOCK_OFFSET 
+        duration *= entities.CLOCK_OFFSET
 
     # Apply the random factor
-        random = entities.WORKING_BUFFER['RANDOM'][index]
+        random = effect['RANDOM'][index]
         d_max = duration # milliseconds
         d_min = duration * (random) # milliseconds
         duration = entities.RANDINT(int(d_max - d_min), int(d_max)) # milliseconds
@@ -196,58 +195,35 @@ def get_waypoint_duration(index):
         duration /= entities.FAST_TIME_CLOCK # milliseconds
 
     # The waypoint duration expressed in cycles
-        entities.WP_DUR = int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
+        return int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
 
-def get_next_waypoint(index):
+def get_next_waypoint(elements:tuple):
 
-    if entities.CURRENT_EFFECT[1] == 'SINGLES':
-        entities.NEXT_WP = entities.CURRENT_EFFECT[2]
+    next_index = entities.CUR_WP + 1
+    if len(elements) - 1 < next_index:
+        next_index = 0
 
-    else:
-        next_index = index + 1
-        if next_index == len(entities.WORKING_BUFFER['TIME']):
-            next_index = 0
-
-        entities.CUR_WP = index
-        entities.NEXT_WP = int(next_index)
+    return next_index
 
 def  get_color_step(start:float, finish:float):
 
     step = start - finish # decimal percent
     step *= entities.PWM_STEPS # pwm steps
-    step /= entities.WP_DUR
+    try:
+        step /= entities.WP_DUR
+    except:
+        step = 0
 
     return step
 
-def get_color_steps():
-    '''How much each pwm color changes per cycle.'''
-    
-    entities.STEP_R = _get_color_delta('RED') / entities.WP_DUR
-    entities.STEP_G = _get_color_delta('GREEN') / entities.WP_DUR
-    entities.STEP_B = _get_color_delta('BLUE') / entities.WP_DUR
-    entities.STEP_W = _get_color_delta('WARM') / entities.WP_DUR
-    entities.STEP_C = _get_color_delta('COOL') / entities.WP_DUR
+def get_hour_step(effect:dict, index:float):
 
-def _get_color_delta(color:str):
-    '''
-    The value each color changes between waypoints expressed im PWM steps.
-    Can return zero, a positive or negative value.
-    '''
+    try:
+        step_h = (effect['DURATION'][index] / entities.WP_DUR) / 60
+    except:
+        step_h = 0
 
-    color_begin = entities.WORKING_BUFFER[color][entities.CUR_WP] # decimal percent
-    color_end = entities.WORKING_BUFFER[color][entities.NEXT_WP] # decimal percent
-    color_delta = color_begin - color_end # decimal percent
-    color_delta *= entities.PWM_STEPS # pwm steps
-
-    return int(color_delta)
-
-def get_hour_steps():
-    '''Display the time of day.'''
-
-    if entities.WORKING_BUFFER['HOUR'][entities.CUR_WP]:
-        entities.STEP_H = (entities.TIME / entities.WP_DUR) / 60
-    else:
-        entities.STEP_H = 0
+    return step_h
 
 def increment_waypoint():
 
@@ -259,6 +235,75 @@ def increment_waypoint():
 
         entities.HOUR += entities.STEP_H
         entities.WP_DUR -= 1
+
+# def get_waypoint_duration(index):
+#     '''The duration of the waypoint is the number of times the 'while loop' is run.'''
+
+#     if entities.CURRENT_EFFECT[1] == 'SINGLES':
+#         entities.WP_DUR = 1
+#     else:
+#     # Convert duration to milliseconds
+#         duration = entities.WORKING_BUFFER['TIME'][index] # real time minutes
+#         duration *= 60 # real time seconds
+#         duration *= 1000 # real time milliseconds
+
+#     # Adjustment for asyncio overhead
+#         duration *= entities.CLOCK_OFFSET 
+
+#     # Apply the random factor
+#         random = entities.WORKING_BUFFER['RANDOM'][index]
+#         d_max = duration # milliseconds
+#         d_min = duration * (random) # milliseconds
+#         duration = entities.RANDINT(int(d_max - d_min), int(d_max)) # milliseconds
+
+#     # Scale the duration for model railroads
+#         duration /= entities.FAST_TIME_CLOCK # milliseconds
+
+#     # The waypoint duration expressed in cycles
+#         entities.WP_DUR = int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
+
+# def get_next_waypoint(index):
+
+#     if entities.CURRENT_EFFECT[1] == 'SINGLES':
+#         entities.NEXT_WP = entities.CURRENT_EFFECT[2]
+
+#     else:
+#         next_index = index + 1
+#         if next_index == len(entities.WORKING_BUFFER['TIME']):
+#             next_index = 0
+
+#         entities.CUR_WP = index
+#         entities.NEXT_WP = int(next_index)
+
+# def get_color_steps():
+#     '''How much each pwm color changes per cycle.'''
+    
+#     entities.STEP_R = _get_color_delta('RED') / entities.WP_DUR
+#     entities.STEP_G = _get_color_delta('GREEN') / entities.WP_DUR
+#     entities.STEP_B = _get_color_delta('BLUE') / entities.WP_DUR
+#     entities.STEP_W = _get_color_delta('WARM') / entities.WP_DUR
+#     entities.STEP_C = _get_color_delta('COOL') / entities.WP_DUR
+
+# def _get_color_delta(color:str):
+#     '''
+#     The value each color changes between waypoints expressed im PWM steps.
+#     Can return zero, a positive or negative value.
+#     '''
+
+#     color_begin = entities.WORKING_BUFFER[color][entities.CUR_WP] # decimal percent
+#     color_end = entities.WORKING_BUFFER[color][entities.NEXT_WP] # decimal percent
+#     color_delta = color_begin - color_end # decimal percent
+#     color_delta *= entities.PWM_STEPS # pwm steps
+
+#     return int(color_delta)
+
+# def get_hour_steps():
+#     '''Display the time of day.'''
+
+#     if entities.WORKING_BUFFER['HOUR'][entities.CUR_WP]:
+#         entities.STEP_H = (entities.TIME / entities.WP_DUR) / 60
+#     else:
+#         entities.STEP_H = 0
 
 ################## SERIAL PROTOCOLS ######################
 

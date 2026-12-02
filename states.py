@@ -5,6 +5,7 @@ These are the functions called from controller.MRLI.
 '''
 
 import entities
+import elements
 import model
 import lighting
 
@@ -89,13 +90,15 @@ def effects_click():
     '''Select an effect.'''
 
     entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
-    entities.MACHINE_STATE = States.STATIC
-    if not entities.CURRENT_EFFECT[1] == 'SINGLES':
-        entities.MACHINE_STATE = States.ANIMATED
+    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
 
+    entities.MACHINE_STATE = States.STATIC
+    if len(effect_definition['ELEMENTS']) > 1:
+        entities.MACHINE_STATE = States.ANIMATED
+        entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
+
+    lighting.set_up_lighting(index=entities.CURRENT_EFFECT[2])
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
-    lighting.set_up_effect()
-    entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
 
     return model.get_status_list()
 
@@ -141,13 +144,17 @@ def animated_increment_waypoint():
 def animated_set_next_waypoint():
 
     if entities.WP_DUR <= 1:
+
+        effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+        next = model.get_next_waypoint(effect_definition['ELEMENTS'])
+        lighting.set_up_lighting(index=next)
             
-        entities.WAYPOINT_END = entities.UTIME.time()
-        entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
+        # entities.WAYPOINT_END = entities.UTIME.time()
+        # entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-        lighting.set_next_waypoint()
+        # lighting.set_next_waypoint()
 
-        entities.WAYPOINT_START = entities.UTIME.time()
+        # entities.WAYPOINT_START = entities.UTIME.time()
   
 def animated_toggle():
     '''Puts machine in standby.'''
@@ -168,7 +175,8 @@ def animated_first_line():
 
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
     line_format = f'^{char_per_row}s' # Center on screen
-    text = f'   WP: {entities.WP_NAME}'
+    
+    text = f'{entities.EFF_NAME:{line_format}}'
 
     if entities.HOUR:
 
@@ -180,9 +188,10 @@ def animated_first_line():
 
         text = f' Hour: {hour}:{minute}'
 
-    # return f'{text:{line_format}}'
     return text
 
+def animated_get_underscore():
+    '''Underscore the first line'''
 
 ########### MACHINE_STATE: STATIC
 
@@ -228,6 +237,9 @@ def static_get_hilight():
 
     return rect
 
+def static_get_underscore():
+    '''Underscore the first line'''
+
 def static_toggle():
     '''Puts machine in standby.'''
 
@@ -262,16 +274,15 @@ def static_first_line():
 def edit_anti_clockwise():
     '''Reduce the selected colors brightness.'''
 
-    index = entities.CURRENT_EFFECT[2]
+    # index = entities.CURRENT_EFFECT[2]
     color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
 
     pwm_color_value = getattr(entities, color) # PWM expression
     pwm_color_value -= entities.EDIT_PWM_TICKS # PWM expression
     pwm_color_value = max(pwm_color_value, 0) # PWM expression
-    setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
 
-    pwm_color_value = model.pwm_percent(pwm_color_value)
-    entities.WORKING_BUFFER[color][index] = pwm_color_value # writes the new value into the STATIC_BUFFER
+    setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
+    # pwm_color_value = model.pwm_percent(pwm_color_value)
     lighting.set_pwm_values()
 
     return model.get_status_list()
@@ -279,16 +290,17 @@ def edit_anti_clockwise():
 def edit_clockwise():
     '''Increase the selected colors brightness.'''
     
-    index = entities.CURRENT_EFFECT[2]
+    # index = entities.CURRENT_EFFECT[2]
     color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
 
     pwm_color_value = getattr(entities, color) # PWM expression
     pwm_color_value += entities.EDIT_PWM_TICKS # PWM expression
     pwm_color_value = min(pwm_color_value, entities.PWM_STEPS) # PWM expression
+
     setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
     
-    pwm_color_value = model.pwm_percent(pwm_color_value)
-    entities.WORKING_BUFFER[color][index] = pwm_color_value # writes the new value into the STATIC_BUFFER
+    # pwm_color_value = model.pwm_percent(pwm_color_value)
+    # entities.WORKING_BUFFER[color][index] = pwm_color_value # writes the new value into the STATIC_BUFFER
     lighting.set_pwm_values()
 
     return model.get_status_list()
@@ -309,6 +321,9 @@ def edit_get_hilight():
     rect[1] = hilight_row
 
     return rect
+
+def edit_get_underscore():
+    '''Underscore the first line'''
 
 def edit_toggle():
     '''Puts machine in standby.'''
@@ -358,12 +373,16 @@ def standby_toggle():
     '''Takes the machine out of standby.'''
 
     entities.CLIP = entities.STANDBY_OUT_CLIP
-    lighting.set_bank_relays()
+
+    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+
+    print(entities.CURRENT_EFFECT)
+
+    lighting.set_bank_relays(effect_definition['BANKS'])
     entities.MACHINE_STATE = entities.STANDBY_TOGGLE
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 
     if entities.MACHINE_STATE == 'effects':
         return model.get_effects_list()
-
     else:
          return model.get_status_list()
