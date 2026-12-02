@@ -28,7 +28,7 @@ entities.STANDBY_TOGGLE = States.WELCOME
 def _into_standby():
 
     entities.CLIP = entities.STANDBY_IN_CLIP
-    lighting.set_banks_to_0()
+    model.set_relays_to_0()
 
     entities.STANDBY_TOGGLE = entities.MACHINE_STATE
     entities.MACHINE_STATE = States.STANDBY
@@ -283,7 +283,7 @@ def edit_anti_clockwise():
     pwm_color_value = max(pwm_color_value, 0) # PWM expression
 
     setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
-    lighting.set_pwm_values()
+    model.set_pwm_values()
 
     return model.get_status_list()
 
@@ -298,7 +298,7 @@ def edit_clockwise():
 
     setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
 
-    lighting.set_pwm_values()
+    model.set_pwm_values()
 
     return model.get_status_list()
 
@@ -373,9 +373,7 @@ def standby_toggle():
 
     effect = getattr(elements, entities.CURRENT_EFFECT[1])
 
-    print(entities.CURRENT_EFFECT)
-
-    lighting.set_bank_relays(effect['BANKS'])
+    model.set_relay_values(effect['BANKS'])
     entities.MACHINE_STATE = entities.STANDBY_TOGGLE
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 

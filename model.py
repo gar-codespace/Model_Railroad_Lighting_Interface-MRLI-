@@ -40,6 +40,40 @@ def set_pwm_led_pins():
     entities.PWM(entities.PIN(entities.PICO_PIN['WARM']), freq=entities.PWM_FREQ)
     entities.PWM(entities.PIN(entities.PICO_PIN['COOL']), freq=entities.PWM_FREQ)
 
+def set_relay_values(banks:tuple):
+
+    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(banks[0])
+    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(banks[1])
+    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(banks[2])
+    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(banks[3])
+    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(banks[4])
+
+def set_scenic_value(value:int=0):
+
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(value)
+
+def set_relays_to_0():
+
+    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(0)
+    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(0)
+    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(0)
+    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(0)
+    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(0)
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(0)
+
+def set_pwm_values():
+
+    pin = entities.PICO_PIN['RED']
+    entities.PWM(pin).duty_u16(int(entities.RED))
+    pin = entities.PICO_PIN['GREEN']
+    entities.PWM(pin).duty_u16(int(entities.GREEN))
+    pin = entities.PICO_PIN['BLUE']
+    entities.PWM(pin).duty_u16(int(entities.BLUE))
+    pin = entities.PICO_PIN['WARM']
+    entities.PWM(pin).duty_u16(int(entities.WARM))
+    pin = entities.PICO_PIN['COOL']
+    entities.PWM(pin).duty_u16(int(entities.COOL))
+
 def get_button(pico_pin:int, params:dict, name:str) ->object:
 
     mode = getattr(entities.PIN, params['MODE'])

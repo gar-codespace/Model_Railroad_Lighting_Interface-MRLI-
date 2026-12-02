@@ -17,7 +17,7 @@ def set_up_lighting(index:int=0):
     entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
     entities.WP_DUR = model.get_waypoint_duration(effect=entities.EFFECT, index=entities.CUR_WP)
     entities.STEP_H = model.get_hour_step(effect=entities.EFFECT, index=entities.CUR_WP)
-    set_bank_relays(banks=entities.EFFECT['BANKS'])
+    model.set_relay_values(banks=entities.EFFECT['BANKS'])
 
 # Using current element
     waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.CUR_WP])
@@ -27,9 +27,8 @@ def set_up_lighting(index:int=0):
     entities.HOUR = waypoint['HOUR']
     entities.WP_NAME = waypoint['NAME']
     _set_color_values(waypoint)
-    set_pwm_values()
-    # TODO is this in the right spot?
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(waypoint['SCENIC'])
+    model.set_pwm_values()
+    model.set_scenic_value(waypoint['SCENIC'])
 
 # Using next element
     next_waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.NEXT_WP])
@@ -46,36 +45,6 @@ def _set_color_values(element):
     entities.BLUE  = int(element['BLUE'] * entities.PWM_STEPS)
     entities.WARM  = int(element['WARM'] * entities.PWM_STEPS)
     entities.COOL  = int(element['COOL'] * entities.PWM_STEPS)
-    
-def set_bank_relays(banks:tuple):
-
-    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(banks[0])
-    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(banks[1])
-    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(banks[2])
-    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(banks[3])
-    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(banks[4])
-
-def set_pwm_values():
-
-    pin = entities.PICO_PIN['RED']
-    entities.PWM(pin).duty_u16(int(entities.RED))
-    pin = entities.PICO_PIN['GREEN']
-    entities.PWM(pin).duty_u16(int(entities.GREEN))
-    pin = entities.PICO_PIN['BLUE']
-    entities.PWM(pin).duty_u16(int(entities.BLUE))
-    pin = entities.PICO_PIN['WARM']
-    entities.PWM(pin).duty_u16(int(entities.WARM))
-    pin = entities.PICO_PIN['COOL']
-    entities.PWM(pin).duty_u16(int(entities.COOL))
-
-def set_banks_to_0():
-
-    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(0)
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(0)
 
 ################ visual effects methods #################
 
@@ -93,9 +62,9 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     entities.WP_DUR = dur / entities.DEFAULT_CYCLE
     entities.SCENIC = finish['SCENIC']
 
-    set_bank_relays(banks)
+    model.set_relay_values(banks)
     _set_color_values(start)
-    set_pwm_values()
+    model.set_pwm_values()
 
     entities.STEP_R = model.get_color_step(start['RED'], finish['RED'])
     entities.STEP_G = model.get_color_step(start['GREEN'], finish['GREEN'])
@@ -106,7 +75,7 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     while entities.WP_DUR > 0:
 
         model.increment_waypoint()
-        set_pwm_values()
+        model.set_pwm_values()
 
         entities.UTIME.sleep_ms(entities.DEFAULT_CYCLE)
 
