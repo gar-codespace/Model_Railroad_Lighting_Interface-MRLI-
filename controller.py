@@ -81,6 +81,7 @@ class MRLI:
                 pass
 
             model.logger()
+            # print(entities.WP_DUR)
             await entities.UASYNCIO.sleep_ms(entities.CLOCK_CYCLE)
 
     def play_ambient_effects(self):

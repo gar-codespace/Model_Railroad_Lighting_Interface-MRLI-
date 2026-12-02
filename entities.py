@@ -293,102 +293,6 @@ CLIP  :tuple = None # sound clip
 
 ################## END EFFECTS BUFFER ######################
 
-
-# ################## LIGHTING EFFECT DEFINITIONS ######################
-
-# SINGLES = {
-# 'EFFECT_NAME': 'Static Effect Collection',
-# 'CLOCK_CYCLE'  : 250,
-# 'CLOCK_OFFSET' : 1,
-# 'NAME':   ('Black','Maintenance','Day','Overcast','Night','Twilight'), # Waypoint name
-# 'GROUP':  (   'A1',         'A1', 'B1',      'B1',   'D1',      'C1'), # sound effects group
-# 'HOUR':   (      0,            0,    0,         0,      0,         0),
-# 'TIME':   (   .083,         .083, .083,      .083,   .083,      .083), # duration of waypoint
-# 'RANDOM': (     .0,           .0,   .0,        .0,     .0,        .0),
-# 'RED':    [      0,            0,    0,         0,      0,      .002],
-# 'GREEN':  [      0,            0,    0,         0,      0,      .016],
-# 'BLUE':   [      0,            0,    0,         0,  .0038,      .003],
-# 'WARM':   [      0,          .99,  .22,      .004,      0,      .005],
-# 'COOL':   [      0,          .99,  .02,      .008,   .001,      .001],
-# 'BANK_0': [      0,            1,    1,         1,      0,        0,],
-# 'BANK_1': [      0,            1,    0,         0,      0,        0,],
-# 'BANK_2': [      0,            1,    1,         1,      0,        0,],
-# 'BANK_3': [      0,            0,    1,         0,      0,        0,],
-# 'BANK_4': [      0,            1,    1,         1,      1,        1,],
-# 'SCENIC': [      0,            1,    0,         1,      1,        1,],
-# }
-
-# ################## ANIMATED LIGHTING EFFECTS ######################
-
-# # Each column of an animated effect is being called a waypoint
-# ALL_DAY = {
-# 'EFFECT_NAME': 'A Complete Day',
-# 'CLOCK_CYCLE'  : 250,
-# 'CLOCK_OFFSET' : .860, # Smaller is faster
-# 'NAME':   ( '23:00', '01:00', '03:00', '05:00', '07:00', '09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'), # Waypoint name
-# 'GROUP':  (    'D1',    'D1',    'D1',    'C1',    'B1',    'B1',    'B1',    'B1',    'B1',    'C1',    'C1',    'D1'), # sound effects group
-# 'HOUR':   (      23,       1,       3,       5,       7,       9,      11,      13,      15,      17,      19,      21), # the time of day
-# 'TIME':   (     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120,     120), # duration of waypoint in real time minutes
-# 'RANDOM': (      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0,      .0), 
-# 'RED':    [    0.00,    0.00,    0.00,    .000,    .004,    0.02,    0.00,    0.00,    0.00,    .003,    .006,    .003],
-# 'GREEN':  [    0.00,    0.00,    0.00,    0.00,    .006,    0.02,    0.00,    0.00,    0.00,    .002,    .004,    .002],
-# 'BLUE':   [    .001,   .0005,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00],
-# 'WARM':   [    0.00,    0.00,    0.00,    .000,    .005,    0.12,    0.18,    0.18,    0.22,    0.10,    .005,    .003],
-# 'COOL':   [    .001,    .001,    .001,    0.00,    0.00,    0.01,    0.02,    0.03,    0.02,    .001,    0.00,    .000],
-# 'BANK_0': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-# 'BANK_1': [       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0],
-# 'BANK_2': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-# 'BANK_3': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-# 'BANK_4': [       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1,       1],
-# 'SCENIC': [       1,       1,       1,       1,       1,       0,       0,       0,       0,       1,       1,       1],
-# }
-
-# STORMY = {
-# 'EFFECT_NAME': 'A Stormy Night',
-# 'CLOCK_CYCLE'  : 8,
-# 'CLOCK_OFFSET' : 1,
-# 'NAME':   ( 'Stormy','Roll Out',  'Clear', 'Roll In'), # Waypoint name
-# 'GROUP':  (    'E1',       'E1',     'E1',      'E1'), # sound effects group
-# 'HOUR':   (       0,          0,        0,         0),
-# 'TIME':   (     1.0,        1.2,      1.0,       1.2), # duration of waypoint in minutes
-# 'RANDOM': (      .8,         .8,       .8,        .8),
-# 'RED':    [    0.00,       0.00,     0.00,      0.00],
-# 'GREEN':  [    0.00,       0.00,     0.00,      0.00],
-# 'BLUE':   [   .0035,      .0035,    .0035,     .0035],
-# 'WARM':   [    0.00,       0.00,     0.00,      0.00],
-# 'COOL':   [    .000,       .000,    .0009,     .0009],
-# 'BANK_0': [       0,          0,        0,         0],
-# 'BANK_1': [       0,          0,        0,         0],
-# 'BANK_2': [       0,          0,        0,         0],
-# 'BANK_3': [       0,          0,        0,         0],
-# 'BANK_4': [       1,          1,        1,         1],
-# 'SCENIC': [       1,          1,        1,         1],
-# }
-
-# CLOUDY = {
-# 'EFFECT_NAME': 'A Cloudy Day',
-# 'CLOCK_CYCLE'  : 25,
-# 'CLOCK_OFFSET' : .8,
-# 'NAME':   ( 'Clear','Roll In', 'Cloudy','Roll Out'), # Waypoint name
-# 'GROUP':  (    'B1',     'B1',     'B1',      'B1'), # sound effects group
-# 'HOUR':   (       0,        0,        0,         0),
-# 'TIME':   (       4,      2.5,      2.9,       2.5), # duration of waypoint in real time minutes
-# 'RANDOM': (      .7,       .7,       .7,        .7),
-# 'RED':    [    0.00,     0.00,     0.00,      0.00],
-# 'GREEN':  [    0.00,     0.00,     0.00,      0.00],
-# 'BLUE':   [    0.00,     0.00,     0.00,      0.00],
-# 'WARM':   [     .22,      .22,     .035,      .035],
-# 'COOL':   [     .02,      .02,     .020,      .020],
-# 'BANK_0': [       1,        1,        1,         1],
-# 'BANK_1': [       0,        0,        0,         0],
-# 'BANK_2': [       1,        1,        1,         1],
-# 'BANK_3': [       1,        1,        1,         1],
-# 'BANK_4': [       1,        1,        1,         1],
-# 'SCENIC': [       0,        0,        0,         0],
-# }
-
-################## AMBIENT SOUND DEFINITIONS ######################
-
 PAD_MIN = 2000 # Pad is the time between ambient sound (ms)
 PAD_MAX = 20000 # maximum time between ambient sounds (ms)
 WELCOME_CLIP = 'clip10'
@@ -397,6 +301,8 @@ STANDBY_OUT_CLIP = 'clip09'
 PAUSE_CLIP = None
 UNPAUSE_CLIP = None
 CLIP = WELCOME_CLIP
+
+################## AMBIENT SOUND DEFINITIONS ######################
 
 AMBIENCE = { 
             'NAME': 'The library of sound effects',

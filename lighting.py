@@ -6,7 +6,6 @@ import entities
 import elements
 import model
 
-
 def set_up_lighting(index:int=0):
 
 # Using effect definition
@@ -26,10 +25,10 @@ def set_up_lighting(index:int=0):
     entities.HOUR = current_element['HOUR']
     current_waypoint_name = entities.WP_NAME
     entities.WP_NAME = current_element['NAME']
-    if not current_waypoint_name == entities.WP_NAME:
-        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
-        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
-        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
+    # if not current_waypoint_name == entities.WP_NAME:
+    #     entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
+    #     entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
+    #     entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
     _set_color_values(current_element)
     set_pwm_values()
     # TODO is this in the right spot?
@@ -80,95 +79,6 @@ def set_banks_to_0():
     entities.PIN(entities.PICO_PIN['BANK_3_R']).value(0)
     entities.PIN(entities.PICO_PIN['BANK_4_R']).value(0)
     entities.PIN(entities.PICO_PIN['SCENIC_R']).value(0)
-
-
-
-
-
-
-
-
-# def set_up_effect():
-#     '''Load initial values into the Working Buffer.'''
-
-#     if entities.CURRENT_EFFECT[1] == 'SINGLES':
-#         entities.WORKING_BUFFER = entities.SINGLES
-#     else:
-#         entities.WORKING_BUFFER = getattr(entities, entities.CURRENT_EFFECT[1])
-#         entities.CLOCK_CYCLE = entities.WORKING_BUFFER['CLOCK_CYCLE']
-#         entities.CLOCK_OFFSET = entities.WORKING_BUFFER['CLOCK_OFFSET']
-
-#     entities.CUR_WP = entities.CURRENT_EFFECT[2]
-
-#     _lighting_effect_boiler_plate(entities.CUR_WP)
-
-# def set_next_waypoint():
-
-#     _lighting_effect_boiler_plate(entities.NEXT_WP)
-
-# def _lighting_effect_boiler_plate(index):
-#     '''Common to set_up_effect and set_next_waypoint.'''
-
-#     current_waypoint_name = entities.WP_NAME
-#     _get_waypoint_name(index)
-#     _get_sfx_group(index)
-#     _get_hour(index)
-
-#     if not current_waypoint_name == entities.WP_NAME:
-#         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
-#         entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
-#         entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
-
-#     # _set_color_values(index)
-#     _set_up_banks(index)
-
-#     model.get_waypoint_duration(index)
-#     model.get_next_waypoint(index)
-#     model.get_color_steps()
-#     model.get_hour_steps()
-
-#     set_bank_relays()
-#     set_pwm_values()
-
-# def _get_waypoint_name(index):
-
-#     entities.WP_NAME = entities.WORKING_BUFFER['NAME'][index]
-
-# def _get_sfx_group(index):
-
-#     entities.CLIP_G = entities.WORKING_BUFFER['GROUP'][index]
-
-# def _get_hour(index):
-
-#     entities.HOUR = entities.WORKING_BUFFER['HOUR'][index]
-#     entities.TIME = entities.WORKING_BUFFER['TIME'][index]
-
-# def _set_color_values(index):
-    
-#     entities.RED   = int(entities.WORKING_BUFFER['RED'][index] * entities.PWM_STEPS)
-#     entities.GREEN = int(entities.WORKING_BUFFER['GREEN'][index] * entities.PWM_STEPS)
-#     entities.BLUE  = int(entities.WORKING_BUFFER['BLUE'][index] * entities.PWM_STEPS)
-#     entities.WARM  = int(entities.WORKING_BUFFER['WARM'][index] * entities.PWM_STEPS)
-#     entities.COOL  = int(entities.WORKING_BUFFER['COOL'][index] * entities.PWM_STEPS)
-
-# def _set_up_banks(index):
-
-#     entities.BANK_0 = entities.WORKING_BUFFER['BANK_0'][index]
-#     entities.BANK_1 = entities.WORKING_BUFFER['BANK_1'][index]
-#     entities.BANK_2 = entities.WORKING_BUFFER['BANK_2'][index]
-#     entities.BANK_3 = entities.WORKING_BUFFER['BANK_3'][index]
-#     entities.BANK_4 = entities.WORKING_BUFFER['BANK_4'][index]
-#     entities.SCENIC = entities.WORKING_BUFFER['SCENIC'][index]
-
-# def _set_up_banks2(banks:tuple):
-
-#     entities.BANK_0 = banks[0]
-#     entities.BANK_1 = banks[1]
-#     entities.BANK_2 = banks[2]
-#     entities.BANK_3 = banks[3]
-#     entities.BANK_4 = banks[4]
-
-
 
 ################ visual effects methods #################
 

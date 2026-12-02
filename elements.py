@@ -22,7 +22,7 @@ MAINT = {
 'ELEMENTS':    ['E02'],
 'DURATION':    [0],
 'RANDOM':      [0],
-'BANKS':       (1, 1, 1, 1, 1),
+'BANKS':       (1, 1, 1, 0, 1),
 }
 
 DAY = {
@@ -88,7 +88,7 @@ STORMY = {
 CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'CLOCK_CYCLE': 25,
-'CLOCK_OFFSET':.8,
+'CLOCK_OFFSET':1,
 'ELEMENTS':    ['E15','E15','E16','E16'],
 'DURATION':    [  4.0,  2.5,  2.9,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
@@ -268,7 +268,7 @@ E14 = {
 E15 = {
 'NAME'  :'Midday',
 'GROUP' :'B1',
-'HOUR'  :None,
+'HOUR'  :0,
 'RED'   :0.00,
 'GREEN' :0.00,
 'BLUE'  :0.00,
@@ -280,7 +280,7 @@ E15 = {
 E16 = {
 'NAME'  :'Overcast',
 'GROUP' :'B1',
-'HOUR'  :None,
+'HOUR'  :0,
 'RED'   :0,
 'GREEN' :0,
 'BLUE'  :0,
@@ -292,7 +292,7 @@ E16 = {
 E17 = {
 'NAME'  :'Stormy',
 'GROUP' :'E1',
-'HOUR'  :None,
+'HOUR'  :0,
 'RED'   :0,
 'GREEN' :0,
 'BLUE'  :.002,
@@ -302,9 +302,9 @@ E17 = {
 }
 
 E18 = {
-'NAME'  :'Stormy',
+'NAME'  :'Clearing',
 'GROUP' : 'E1',
-'HOUR'  :None,
+'HOUR'  :0,
 'RED'   : 0.00,
 'GREEN' : 0.00,
 'BLUE'  :.0005,

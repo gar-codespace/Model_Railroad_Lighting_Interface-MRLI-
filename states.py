@@ -95,10 +95,10 @@ def effects_click():
     entities.MACHINE_STATE = States.STATIC
     if len(effect_definition['ELEMENTS']) > 1:
         entities.MACHINE_STATE = States.ANIMATED
-        entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
 
     lighting.set_up_lighting(index=entities.CURRENT_EFFECT[2])
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
 
     return model.get_status_list()
 
@@ -145,17 +145,22 @@ def animated_set_next_waypoint():
 
     if entities.WP_DUR <= 1:
 
+
+        entities.WAYPOINT_END = entities.UTIME.time()
+        entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
+
+
         effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
         next = model.get_next_waypoint(effect_definition['ELEMENTS'])
         lighting.set_up_lighting(index=next)
-            
-        # entities.WAYPOINT_END = entities.UTIME.time()
-        # entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-        # lighting.set_next_waypoint()
+        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
+        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
+        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
 
-        # entities.WAYPOINT_START = entities.UTIME.time()
-  
+        entities.WAYPOINT_START = entities.UTIME.time()
+
+
 def animated_toggle():
     '''Puts machine in standby.'''
 
