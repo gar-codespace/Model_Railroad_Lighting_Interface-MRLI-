@@ -1,7 +1,7 @@
 '''
 Model Railroad Lighting Interface (MRLI)
 
-These are the functions called from controller.MRLI.
+These are the functions called from asyncio.gather in controller.MRLI.
 '''
 
 import entities
@@ -93,7 +93,7 @@ def effects_click():
     entities.EFFECT = getattr(elements, entities.CURRENT_EFFECT[1])
 
     entities.MACHINE_STATE = States.STATIC
-    if len(entities.EFFECT['ELEMENTS']) > 1:
+    if len(entities.EFFECT['WAYPOINTS']) > 1:
         entities.MACHINE_STATE = States.ANIMATED
 
     lighting.set_up_lighting(index=entities.CURRENT_EFFECT[2])
@@ -148,7 +148,7 @@ def animated_set_next_waypoint():
         entities.WAYPOINT_END = entities.UTIME.time()
         entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-        next = model.get_next_waypoint(entities.EFFECT['ELEMENTS'])
+        next = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
         lighting.set_up_lighting(index=next)
 
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')

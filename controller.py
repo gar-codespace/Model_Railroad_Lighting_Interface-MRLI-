@@ -86,8 +86,7 @@ class MRLI:
 
     def play_ambient_effects(self):
         '''
-        Ambient effects are designed to enhance the lighting effects.
-        Ambient sound clips only play when the state is ANIMATED, STATIC, or EDIT.
+        Ambient sound clips play when the state is ANIMATED, STATIC, or EDIT.
         '''
 
         while True:
@@ -122,7 +121,7 @@ class MRLI:
             self.b2.poll()
             self.b3.poll()
             self.b4.poll()
-            self.bS.poll() # that's an s not a 5
+            self.bS.poll() # that's an s not a five
 
             await entities.UASYNCIO.sleep_ms(entities.DEFAULT_CYCLE)
 

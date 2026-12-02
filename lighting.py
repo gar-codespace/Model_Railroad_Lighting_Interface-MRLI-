@@ -11,7 +11,7 @@ def set_up_lighting(index:int=0):
 # Using effect definition
 # entities.EFFECT is created at states.effects_click()
     entities.CUR_WP = index
-    entities.NEXT_WP = model.get_next_waypoint(entities.EFFECT['ELEMENTS'])
+    entities.NEXT_WP = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
     entities.EFF_NAME = entities.EFFECT['EFFECT_NAME']
     entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
     entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
@@ -20,8 +20,8 @@ def set_up_lighting(index:int=0):
     model.set_relay_values(banks=entities.EFFECT['BANKS'])
 
 # Using current element
-    waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.CUR_WP])
-    entities.WAYPOINT = getattr(elements, entities.EFFECT['ELEMENTS'][entities.CUR_WP])
+    waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
+    entities.WAYPOINT = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
 
     entities.CLIP_G = waypoint['GROUP']
     entities.HOUR = waypoint['HOUR']
@@ -31,7 +31,7 @@ def set_up_lighting(index:int=0):
     model.set_scenic_value(waypoint['SCENIC'])
 
 # Using next element
-    next_waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.NEXT_WP])
+    next_waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.NEXT_WP])
     entities.STEP_R = model.get_color_step(waypoint['RED'], next_waypoint['RED'])
     entities.STEP_G = model.get_color_step(waypoint['GREEN'], next_waypoint['GREEN'])
     entities.STEP_B = model.get_color_step(waypoint['BLUE'], next_waypoint['BLUE'])
@@ -50,8 +50,8 @@ def _set_color_values(element):
 
 def fade_lights(begin:str, end:str, dur:int, banks:list):
     '''
-    Linear fade between two lighting effect elements.
-    lighting.fade_lights2(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
+    Linear fade between two lighting effect waypoints.
+    lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
     '''
 
     start = getattr(elements, begin)

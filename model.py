@@ -133,7 +133,7 @@ def get_effects_list() -> list:
         line_prefix = entities.EFFECTS_MENU_ANIMATED_SYMBOL
 
         x = entities.EFFECTS_MENU.get(index_subset[i])[1]
-        y = getattr(elements, x)['ELEMENTS']
+        y = getattr(elements, x)['WAYPOINTS']
         if len(y) == 1:
             line_prefix = entities.EFFECTS_MENU_STATIC_SYMBOL
         line = f'{line_prefix} {entities.EFFECTS_MENU.get(index_subset[i])[0]}'
