@@ -95,7 +95,7 @@ CLOUDY = {
 'BANKS':       [1, 0, 1, 1, 1],
 }
 
-################## LIGHTING EFFECT ELEMENTS ######################
+################## LIGHTING EFFECT WAYPOINTS ######################
 
 E01 = {
 'NAME'  :'Black',

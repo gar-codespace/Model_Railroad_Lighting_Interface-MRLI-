@@ -9,38 +9,35 @@ import model
 def set_up_lighting(index:int=0):
 
 # Using effect definition
-    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+# entities.EFFECT is created at states.effects_click()
     entities.CUR_WP = index
-    entities.NEXT_WP = model.get_next_waypoint(effect_definition['ELEMENTS'])
-    entities.EFF_NAME = effect_definition['EFFECT_NAME']
-    entities.CLOCK_CYCLE = effect_definition['CLOCK_CYCLE']
-    entities.CLOCK_OFFSET = effect_definition['CLOCK_OFFSET']
-    entities.WP_DUR = model.get_waypoint_duration(effect=effect_definition, index=entities.CUR_WP)
-    entities.STEP_H = model.get_hour_step(effect=effect_definition, index=entities.CUR_WP)
-    set_bank_relays(banks=effect_definition['BANKS'])
+    entities.NEXT_WP = model.get_next_waypoint(entities.EFFECT['ELEMENTS'])
+    entities.EFF_NAME = entities.EFFECT['EFFECT_NAME']
+    entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
+    entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
+    entities.WP_DUR = model.get_waypoint_duration(effect=entities.EFFECT, index=entities.CUR_WP)
+    entities.STEP_H = model.get_hour_step(effect=entities.EFFECT, index=entities.CUR_WP)
+    set_bank_relays(banks=entities.EFFECT['BANKS'])
 
 # Using current element
-    current_element = getattr(elements, effect_definition['ELEMENTS'][entities.CUR_WP])
-    entities.CLIP_G = current_element['GROUP']
-    entities.HOUR = current_element['HOUR']
-    current_waypoint_name = entities.WP_NAME
-    entities.WP_NAME = current_element['NAME']
-    # if not current_waypoint_name == entities.WP_NAME:
-    #     entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
-    #     entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
-    #     entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
-    _set_color_values(current_element)
+    waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.CUR_WP])
+    entities.WAYPOINT = getattr(elements, entities.EFFECT['ELEMENTS'][entities.CUR_WP])
+
+    entities.CLIP_G = waypoint['GROUP']
+    entities.HOUR = waypoint['HOUR']
+    entities.WP_NAME = waypoint['NAME']
+    _set_color_values(waypoint)
     set_pwm_values()
     # TODO is this in the right spot?
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(current_element['SCENIC'])
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(waypoint['SCENIC'])
 
 # Using next element
-    next_element = getattr(elements, effect_definition['ELEMENTS'][entities.NEXT_WP])
-    entities.STEP_R = model.get_color_step(current_element['RED'], next_element['RED'])
-    entities.STEP_G = model.get_color_step(current_element['GREEN'], next_element['GREEN'])
-    entities.STEP_B = model.get_color_step(current_element['BLUE'], next_element['BLUE'])
-    entities.STEP_W = model.get_color_step(current_element['WARM'], next_element['WARM'])
-    entities.STEP_C = model.get_color_step(current_element['COOL'], next_element['COOL'])
+    next_waypoint = getattr(elements, entities.EFFECT['ELEMENTS'][entities.NEXT_WP])
+    entities.STEP_R = model.get_color_step(waypoint['RED'], next_waypoint['RED'])
+    entities.STEP_G = model.get_color_step(waypoint['GREEN'], next_waypoint['GREEN'])
+    entities.STEP_B = model.get_color_step(waypoint['BLUE'], next_waypoint['BLUE'])
+    entities.STEP_W = model.get_color_step(waypoint['WARM'], next_waypoint['WARM'])
+    entities.STEP_C = model.get_color_step(waypoint['COOL'], next_waypoint['COOL'])
 
 def _set_color_values(element):
 

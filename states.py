@@ -90,10 +90,10 @@ def effects_click():
     '''Select an effect.'''
 
     entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
-    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+    entities.EFFECT = getattr(elements, entities.CURRENT_EFFECT[1])
 
     entities.MACHINE_STATE = States.STATIC
-    if len(effect_definition['ELEMENTS']) > 1:
+    if len(entities.EFFECT['ELEMENTS']) > 1:
         entities.MACHINE_STATE = States.ANIMATED
 
     lighting.set_up_lighting(index=entities.CURRENT_EFFECT[2])
@@ -145,13 +145,10 @@ def animated_set_next_waypoint():
 
     if entities.WP_DUR <= 1:
 
-
         entities.WAYPOINT_END = entities.UTIME.time()
         entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-
-        effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
-        next = model.get_next_waypoint(effect_definition['ELEMENTS'])
+        next = model.get_next_waypoint(entities.EFFECT['ELEMENTS'])
         lighting.set_up_lighting(index=next)
 
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
@@ -159,7 +156,6 @@ def animated_set_next_waypoint():
         entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
 
         entities.WAYPOINT_START = entities.UTIME.time()
-
 
 def animated_toggle():
     '''Puts machine in standby.'''
@@ -183,7 +179,7 @@ def animated_first_line():
     
     text = f'{entities.EFF_NAME:{line_format}}'
 
-    if entities.HOUR:
+    if entities.WAYPOINT['HOUR'] != 0:
 
         if int(entities.HOUR) >= 24:
             entities.HOUR = 0
@@ -196,7 +192,8 @@ def animated_first_line():
     return text
 
 def animated_get_underscore():
-    '''Underscore the first line'''
+    '''Underscore the first line where appropriate.'''
+
 
 ########### MACHINE_STATE: STATIC
 
@@ -243,7 +240,7 @@ def static_get_hilight():
     return rect
 
 def static_get_underscore():
-    '''Underscore the first line'''
+    '''Underscore the first line where appropriate.'''
 
 def static_toggle():
     '''Puts machine in standby.'''
@@ -279,7 +276,6 @@ def static_first_line():
 def edit_anti_clockwise():
     '''Reduce the selected colors brightness.'''
 
-    # index = entities.CURRENT_EFFECT[2]
     color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
 
     pwm_color_value = getattr(entities, color) # PWM expression
@@ -287,7 +283,6 @@ def edit_anti_clockwise():
     pwm_color_value = max(pwm_color_value, 0) # PWM expression
 
     setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
-    # pwm_color_value = model.pwm_percent(pwm_color_value)
     lighting.set_pwm_values()
 
     return model.get_status_list()
@@ -295,7 +290,6 @@ def edit_anti_clockwise():
 def edit_clockwise():
     '''Increase the selected colors brightness.'''
     
-    # index = entities.CURRENT_EFFECT[2]
     color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
 
     pwm_color_value = getattr(entities, color) # PWM expression
@@ -303,9 +297,7 @@ def edit_clockwise():
     pwm_color_value = min(pwm_color_value, entities.PWM_STEPS) # PWM expression
 
     setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
-    
-    # pwm_color_value = model.pwm_percent(pwm_color_value)
-    # entities.WORKING_BUFFER[color][index] = pwm_color_value # writes the new value into the STATIC_BUFFER
+
     lighting.set_pwm_values()
 
     return model.get_status_list()
@@ -328,7 +320,7 @@ def edit_get_hilight():
     return rect
 
 def edit_get_underscore():
-    '''Underscore the first line'''
+    '''Underscore the first line where appropriate.'''
 
 def edit_toggle():
     '''Puts machine in standby.'''
@@ -379,11 +371,11 @@ def standby_toggle():
 
     entities.CLIP = entities.STANDBY_OUT_CLIP
 
-    effect_definition = getattr(elements, entities.CURRENT_EFFECT[1])
+    effect = getattr(elements, entities.CURRENT_EFFECT[1])
 
     print(entities.CURRENT_EFFECT)
 
-    lighting.set_bank_relays(effect_definition['BANKS'])
+    lighting.set_bank_relays(effect['BANKS'])
     entities.MACHINE_STATE = entities.STANDBY_TOGGLE
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 

@@ -243,7 +243,7 @@ EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
 EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
 EFFECTS_MENU_STATIC_SYMBOL = '|'
 EFFECTS_MENU_ANIMATED_SYMBOL = '>'
-CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Must be a STATIC effect. Also used as the default effect.
+CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
 EFFECTS_RECT = [0, 'y', 128, 12, 1]
 
 ########### MACHINE_STATE: STATIC
@@ -265,6 +265,9 @@ EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when chang
                     # Smaller is finer control.
 
 ################## BEGIN EFFECTS BUFFER ######################
+
+EFFECT:dict = None # The current effect definition
+WAYPOINT:dict = None # The current waypoint
 
 CLOCK_CYCLE = 500 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
 CLOCK_OFFSET = 1 # Adjusts for asyncio overhead. Smaller = faster.
