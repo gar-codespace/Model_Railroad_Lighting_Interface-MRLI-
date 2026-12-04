@@ -1,6 +1,8 @@
 '''
 Model Railroad Lighting Interface (MRLI)
+The elements and groups of elements that make up all the effects.
 Lighting effect waypoints are combined into an effect definition.
+Sound groups are made from the clips in AMBIENCE.
 '''
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
@@ -453,3 +455,28 @@ AMBIENCE = {
                 'clip38':('GEESE002OGG',  7, 'Geese 2',     None),
                 'clip39':('GULLS006OGG',  8, 'Seagulls 6',  None), # Same as Seagulls 1
                } # The name is conformed to the soundboard specification
+
+################## VISUAL EFFECTS ######################
+'''Possibly confusing: LIGHTING and LIGHTNING look very similar.'''
+
+LIGHTNING = [# pwm, MS
+             (1400, 40),
+             (1000, 40),
+             (800, 40),
+             (600, 40),
+             (400, 40),
+             (1400, 80),
+             (1000, 80),
+             (800, 80),
+             (600, 80),
+             (400, 80),
+             (1000, 80),
+             (600, 80),
+             (200, 80),
+             (0, 40),
+             (0, 80),
+             (0, 120),
+             (0, 160),
+             (0, 240),
+             (0, 280)
+             ]

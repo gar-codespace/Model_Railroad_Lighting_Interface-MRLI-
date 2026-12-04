@@ -105,13 +105,13 @@ class VFX:
         '''
 
     # create a list of random length
-        sample_count = len(entities.LIGHTNING) - 1 # The number of entries in entities.LIGHTNING
+        sample_count = len(elements.LIGHTNING) - 1 # The number of entries in entities.LIGHTNING
         sub_set_length = entities.RANDINT(5, 10) # A random number for the length of the subset
         sub_set = []
     # Populate the random list with randomly chosen tuples.
         for _ in range(sub_set_length):
             pick_one = entities.RANDINT(0, sample_count) # Random integer
-            sub_set.append(entities.LIGHTNING[pick_one]) # An entry from entities.LIGHTNING picked at random
+            sub_set.append(elements.LIGHTNING[pick_one]) # An entry from entities.LIGHTNING picked at random
     # Run the randomly created list
         c = entities.PICO_PIN['COOL']
         for i in sub_set:
