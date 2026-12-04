@@ -40,12 +40,12 @@ class MRLI:
         self.b4.on(event=self.b4.RELEASE, callback=self._cb_bank_release)
         self.bS.on(event=self.bS.RELEASE, callback=self._cb_bank_release)
     # Rotary Encoder
-        self.en = model.get_encoder(pico_tra=entities.PICO_PIN['TRA'], pico_trb=entities.PICO_PIN['TRB'], pico_psh=entities.PICO_PIN['PSH'], params=entities.ENCODER_0)
+        self.e0 = model.get_encoder(pico_tra=entities.PICO_PIN['TRA'], pico_trb=entities.PICO_PIN['TRB'], pico_psh=entities.PICO_PIN['PSH'], params=entities.ENCODER_0)
 
-        self.en.on(event=self.en.CW, callback=self._cb_clockwise)
-        self.en.on(event=self.en.ACW, callback=self._cb_anti_clockwise)
-        self.en.on(event=self.en.CLICK, callback=self._cb_click)
-        self.en.on(event=self.en.MULTI, callback=self._cb_multi)
+        self.e0.on(event=self.e0.CW, callback=self._cb_clockwise)
+        self.e0.on(event=self.e0.ACW, callback=self._cb_anti_clockwise)
+        self.e0.on(event=self.e0.CLICK, callback=self._cb_click)
+        self.e0.on(event=self.e0.MULTI, callback=self._cb_multi)
 
     def boot(self):
 # Initialize the interface
@@ -114,7 +114,7 @@ class MRLI:
 
         while(True):
 
-            self.en.poll()
+            self.e0.poll()
             self.bC.poll()
             self.b0.poll()
             self.b1.poll()
