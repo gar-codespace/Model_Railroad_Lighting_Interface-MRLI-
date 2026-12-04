@@ -22,7 +22,7 @@ async def main():
         
         await entities.UASYNCIO.gather(
                                       mrli.run_lighting_effect(),
-                                      mrli.play_ambient_effects(),
+                                      mrli.run_ambient_effect(),
                                       mrli.poll_the_controls(),
                                       )
 

@@ -22,7 +22,7 @@ def logger():
 
 ################## MACHINE ######################
 
-def set_relay_pins():
+def assign_relay_pins():
     '''The STEMMA relay from Adafruit.'''
 
     entities.PIN(entities.PICO_PIN['BANK_0_R'], entities.PIN.OUT)
@@ -32,7 +32,7 @@ def set_relay_pins():
     entities.PIN(entities.PICO_PIN['BANK_4_R'], entities.PIN.OUT)
     entities.PIN(entities.PICO_PIN['SCENIC_R'], entities.PIN.OUT)
 
-def set_pwm_led_pins():
+def assign_pwm_pins():
 
     entities.PWM(entities.PIN(entities.PICO_PIN['RED']), freq=entities.PWM_FREQ)
     entities.PWM(entities.PIN(entities.PICO_PIN['GREEN']), freq=entities.PWM_FREQ)
@@ -40,7 +40,7 @@ def set_pwm_led_pins():
     entities.PWM(entities.PIN(entities.PICO_PIN['WARM']), freq=entities.PWM_FREQ)
     entities.PWM(entities.PIN(entities.PICO_PIN['COOL']), freq=entities.PWM_FREQ)
 
-def set_relay_values(banks:tuple):
+def set_bank_values(banks:tuple):
 
     entities.PIN(entities.PICO_PIN['BANK_0_R']).value(banks[0])
     entities.PIN(entities.PICO_PIN['BANK_1_R']).value(banks[1])
@@ -51,15 +51,6 @@ def set_relay_values(banks:tuple):
 def set_scenic_value(value:int=0):
 
     entities.PIN(entities.PICO_PIN['SCENIC_R']).value(value)
-
-def set_relays_to_0():
-
-    entities.PIN(entities.PICO_PIN['BANK_0_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_1_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_2_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_3_R']).value(0)
-    entities.PIN(entities.PICO_PIN['BANK_4_R']).value(0)
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(0)
 
 def set_pwm_values():
 

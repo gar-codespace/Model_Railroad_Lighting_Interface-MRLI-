@@ -17,7 +17,7 @@ def set_up_lighting(index:int=0):
     entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
     entities.WP_DUR = model.get_waypoint_duration(effect=entities.EFFECT, index=entities.CUR_WP)
     entities.STEP_H = model.get_hour_step(effect=entities.EFFECT, index=entities.CUR_WP)
-    model.set_relay_values(banks=entities.EFFECT['BANKS'])
+    model.set_bank_values(banks=entities.EFFECT['BANKS'])
 
 # Using current element
     waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
@@ -62,7 +62,7 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     entities.WP_DUR = dur / entities.DEFAULT_CYCLE
     entities.SCENIC = finish['SCENIC']
 
-    model.set_relay_values(banks)
+    model.set_bank_values(banks)
     _set_color_values(start)
     model.set_pwm_values()
 

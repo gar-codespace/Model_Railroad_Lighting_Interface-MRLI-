@@ -20,9 +20,9 @@ class MRLI:
 
 # Initialize The Pico
     # The relays that turn the led banks on or off
-        model.set_relay_pins()
+        model.assign_relay_pins()
     # Sets pico pins to pwm
-        model.set_pwm_led_pins()
+        model.assign_pwm_pins()
     # Front panel buttons
         self.bC = model.get_button(pico_pin=entities.PICO_PIN['CONF_0_B'], params=entities.BUTTON_0, name='STANDBY')
         self.b0 = model.get_button(pico_pin=entities.PICO_PIN['BANK_0_B'], params=entities.BUTTON_0, name='BANK_0')
@@ -84,7 +84,7 @@ class MRLI:
             
             await entities.UASYNCIO.sleep_ms(entities.CLOCK_CYCLE)
 
-    def play_ambient_effects(self):
+    def run_ambient_effect(self):
         '''
         Ambient sound clips play when the state is ANIMATED, STATIC, or EDIT.
         '''
