@@ -48,9 +48,9 @@ def set_bank_values(banks:tuple):
     entities.PIN(entities.PICO_PIN['BANK_3_R']).value(banks[3])
     entities.PIN(entities.PICO_PIN['BANK_4_R']).value(banks[4])
 
-def set_scenic_value(value:int=0):
+def set_scenic_value():
 
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(value)
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(entities.WAYPOINT['SCENIC'])
 
 def set_pwm_values():
 
@@ -182,16 +182,16 @@ def _get_index_double() ->tuple:
 def get_ambient_clip() -> str:
     '''Randomly pick a sound clip from the ambient sounds group.'''
     
-    ambient_group = getattr(entities, entities.WAYPOINT['GROUP'])
+    ambient_group = getattr(elements, entities.WAYPOINT['GROUP'])
     select = entities.RANDINT(0, len(ambient_group) - 1)
 
     entities.CLIP = ambient_group[select]
-    entities.LOGGING_MESSAGE.append(f'Sound Clip: {entities.AMBIENCE[entities.CLIP][2]}')
+    entities.LOGGING_MESSAGE.append(f'Sound Clip: {elements.AMBIENCE[entities.CLIP][2]}')
 
 def get_clip_duration() -> int:
     '''Clip length in milliseconds.'''
 
-    return entities.AMBIENCE[entities.CLIP][1] * 1000
+    return elements.AMBIENCE[entities.CLIP][1] * 1000
 
 def get_pad() -> int:
     '''A random ammount of time between sound clips (ms).'''

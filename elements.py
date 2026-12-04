@@ -9,7 +9,7 @@ BLACK = {
 'EFFECT_NAME': 'All Off',
 'CLOCK_CYCLE': 250, # Duration of asyncio await in milliseconds. Can be different for each effect definition.
 'CLOCK_OFFSET':1, # Adjusts for asyncio overhead. Smaller = faster.
-'WAYPOINTS':    ['E01'],
+'WAYPOINTS':   ['E01'],
 'DURATION':    [0], # Real time minutes
 'RANDOM':      [0], # Decimal percent
 'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks
@@ -312,3 +312,144 @@ E18 = {
 'COOL'  : .001,
 'SCENIC':1,
 }
+
+################## AMBIENT SOUND GROUPS ######################
+
+A1 = [ # silence
+      'clip00'
+      ]
+
+B1 = [ # Daytime
+      'clip01', # Seagulls
+      'clip02', # Seagulls
+      'clip03', # Seagulls
+      'clip04', # Seagulls
+      'clip05', # Seagulls
+      'clip06', # Bells
+      'clip07', # Bells
+      'clip08', # Bells
+      'clip09', # Whistle
+      'clip11', # Brody 
+      'clip12', # Train 
+      'clip13', # Train 
+      'clip14', # Train 
+      'clip39', # Seagulls
+      'clip16', # Horn
+      'clip17', # Horn
+      'clip35', # Horn
+      'clip36', # Horn
+      ]
+
+C1 = [ # Twlight, same as day + crickets + morning + geese - gulls
+      'clip06', # Bells
+      'clip07', # Bells
+      'clip08', # Bells
+      'clip09', # Whistle
+      'clip11', # Brody 
+      'clip12', # Train 
+      'clip13', # Train 
+      'clip14', # Train 
+      'clip39', # Seagulls
+      'clip16', # Horn
+      'clip17', # Horn
+      'clip18', # Cricket
+      'clip19', # Cricket
+      'clip20', # Morning
+      'clip21', # Morning
+      'clip35', # Horn
+      'clip36', # Horn
+      'clip37', # Geese
+      'clip38'  # Geese
+      ]
+
+D1 = [ # Night time, daytime - gulls + crickets + owles
+      'clip06', # Bell
+      'clip07', # Bell
+      'clip08', # Bell
+      'clip09', # Whistle
+      'clip11', # Brody
+      'clip12', # Train
+      'clip13', # Train
+      'clip14', # Train
+      'clip16', # Horn
+      'clip17', # Horn
+      'clip18', # Cricket
+      'clip19', # Cricket
+      'clip19', # Cricket
+      'clip22', # Night
+      'clip23', # Owl
+      'clip24', # Owl
+      'clip36', # Horn
+      ]
+
+E2 = [ # Stormy
+      'clip27', # Thunder
+      'clip27', # Thunder
+      'clip28', # Thunder
+      'clip28', # Thunder
+      'clip29', # Thunder
+      'clip30', # Wind
+      'clip31', # Wind
+      'clip31', # Wind
+      'clip32', # Bells 
+      'clip33', # Bells 
+      'clip12', # Train
+      'clip13', # Train
+      'clip14', # Train
+      'clip11', # Brody
+      'clip35', # Horn
+      'clip36', # Horn
+      ]
+
+E1 = [ # Stormy test
+      'clip27',
+      'clip28',
+      'clip29',
+      ]
+
+################## AMBIENT SOUND CLIPS ######################
+
+AMBIENCE = { 
+            'NAME': 'The library of sound effects',
+              #  File      Name,    Duration, Description   VFX   Vol flag
+                'clip00':('SILENCE0OGG', 10, 'Silence',     None),
+                'clip01':('GULLS001OGG', 16, 'Seagulls 1',  None),
+                'clip02':('GULLS002OGG',  9, 'Seagulls 2',  None),
+                'clip03':('GULLS003OGG',  8, 'Seagulls 3',  None),
+                'clip04':('GULLS004OGG', 13, 'Seagulls 4',  None),
+                'clip05':('GULLS005OGG', 20, 'Seagulls 5',  None),
+                'clip06':('BELL0001OGG',  6, 'Bells 1',     None, 1),
+                'clip07':('BELL0002OGG',  5, 'Bells 2',     None, 1),
+                'clip08':('BELL0003OGG',  3, 'Bells 3',     None, 1),
+                'clip09':('WHISTLE1OGG',  3, 'Whistle 1',   None, 1),
+                'clip10':('WELCOME1OGG',  6, 'Welcome',     None),
+                'clip11':('BRODY001OGG',  2, 'Brody 1',     None, 1),
+                'clip12':('TRAIN001OGG', 12, 'Train 1',     None),
+                'clip13':('TRAIN002OGG', 12, 'Train 2',     None),
+                'clip14':('TRAIN002OGG',  9, 'Train 3',     None),
+                'clip15':('HORN0001OGG',  5, 'Horn 1',      None), # Not used
+                'clip16':('HORN0002OGG',  5, 'Horn 2',      None),
+                'clip17':('HORN0003OGG',  5, 'Horn 3',      None),
+                'clip18':('CRICKET1OGG',  8, 'Cricket 1',   None),
+                'clip19':('CRICKET2OGG',  7, 'Cricket 2',   None),
+                'clip20':('MORNING1OGG', 12, 'Morning 1',   None),
+                'clip21':('MORNING2OGG', 19, 'Morning 2',   None),
+                'clip22':('NIGHT001OGG', 11, 'Night 1',     None),
+                'clip23':('OWL00001OGG',  1, 'Owl 1',       None, 1),
+                'clip24':('OWL00002OGG',  3, 'Owl 2',       None, 1),
+                'clip25':('THUNDER0OGG',  9, 'Thunder 0',   None),
+                'clip26':('THUNDER1OGG', 12, 'Thunder 1',   None),
+                'clip27':('THUNDER2OGG', 18, 'Thunder 2', 'bolt'),
+                'clip28':('THUNDER3OGG', 11, 'Thunder 3', 'bolt'),
+                'clip29':('THUNDER4OGG', 19, 'Thunder 4', 'bolt'),
+                'clip30':('WIND0001OGG', 19, 'Wind 1',      None),
+                'clip31':('WIND0002OGG', 19, 'Wind 2',      None),
+                'clip32':('BELLS004OGG',  7, 'Bells 4',     None, 1),
+                'clip33':('BELLS005OGG',  7, 'Bells 5',     None, 1),
+                'clip34':('BELLS006OGG',  6, 'Bells 6',     None, 1),
+                'clip35':('HORN0004OGG',  5, 'Horn 4',      None, 1),
+                'clip36':('HORN0005OGG',  5, 'Horn 5',      None, 1),
+                'clip37':('GEESE001OGG',  7, 'Geese 1',     None),
+                'clip38':('GEESE002OGG',  7, 'Geese 2',     None),
+                'clip39':('GULLS006OGG',  8, 'Seagulls 6',  None), # Same as Seagulls 1
+               } # The name is conformed to the soundboard specification

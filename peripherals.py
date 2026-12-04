@@ -5,6 +5,7 @@ The sound driver library is imported from the parameters dictionary.
 '''
 
 import entities
+import elements
 import model
 import states
 
@@ -127,13 +128,13 @@ class Sound:
 
     def play_sound(self) ->int:
 
-        clip = entities.AMBIENCE[entities.CLIP][0]
+        clip = elements.AMBIENCE[entities.CLIP][0]
 
         self.sound_board.play(clip)
 
     def play_sound_now(self) ->int:
 
-        clip = entities.AMBIENCE[entities.CLIP][0]
+        clip = elements.AMBIENCE[entities.CLIP][0]
 
         self.sound_board.play_now(clip)
 

@@ -19,12 +19,12 @@ def set_up_lighting():
 
 # Using current element
     waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
-    entities.WAYPOINT = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
+    entities.WAYPOINT = waypoint
 
     entities.HOUR = waypoint['HOUR']
     _set_color_values(waypoint)
     model.set_pwm_values()
-    model.set_scenic_value(waypoint['SCENIC'])
+    model.set_scenic_value()
 
 # Using next element
     next_waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.NEXT_WP])
@@ -81,7 +81,7 @@ def run_vfx():
     Sound effects trigger visual effects.
     '''
 
-    vfx = entities.AMBIENCE[entities.CLIP][3]
+    vfx = elements.AMBIENCE[entities.CLIP][3]
 
     try:
         attrib = f'run_{vfx}'
