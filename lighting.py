@@ -6,17 +6,16 @@ import entities
 import elements
 import model
 
-def set_up_lighting(index:int=0):
+def set_up_lighting():
 
 # Using effect definition
 # entities.EFFECT is created at states.effects_click()
-    entities.CUR_WP = index
     entities.NEXT_WP = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
     entities.EFF_NAME = entities.EFFECT['EFFECT_NAME']
     entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
     entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
-    entities.WP_DUR = model.get_waypoint_duration(effect=entities.EFFECT, index=entities.CUR_WP)
-    entities.STEP_H = model.get_hour_step(effect=entities.EFFECT, index=entities.CUR_WP)
+    entities.WP_DUR = model.get_waypoint_duration()
+    entities.STEP_H = model.get_hour_step()
     model.set_bank_values(banks=entities.EFFECT['BANKS'])
 
 # Using current element

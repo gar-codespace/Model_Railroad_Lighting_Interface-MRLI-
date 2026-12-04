@@ -91,13 +91,15 @@ def effects_click():
 
     entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
     entities.EFFECT = getattr(elements, entities.CURRENT_EFFECT[1])
+    entities.CUR_WP = entities.CURRENT_EFFECT[2]
 
     entities.MACHINE_STATE = States.STATIC
     if len(entities.EFFECT['WAYPOINTS']) > 1:
         entities.MACHINE_STATE = States.ANIMATED
 
-    lighting.set_up_lighting(index=entities.CURRENT_EFFECT[2])
+    lighting.set_up_lighting()
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    entities.LOGGING_MESSAGE.append(f'Selected Effect: {entities.EFFECT['EFFECT_NAME']}')
     entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
 
     return model.get_status_list()
@@ -148,8 +150,8 @@ def animated_set_next_waypoint():
         entities.WAYPOINT_END = entities.UTIME.time()
         entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-        next = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
-        lighting.set_up_lighting(index=next)
+        entities.CUR_WP = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
+        lighting.set_up_lighting()
 
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
         entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')

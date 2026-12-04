@@ -200,27 +200,30 @@ def get_pad() -> int:
 
 ################## LIGHTING EFFECTS ######################
 
-def get_waypoint_duration(effect:dict, index:int):
+def get_waypoint_duration():
 
-    # Convert duration to milliseconds
-        duration = effect['DURATION'][index] # real time minutes
-        duration *= 60 # real time seconds
-        duration *= 1000 # real time milliseconds
+    effect = entities.EFFECT
+    index = entities.CUR_WP
 
-    # Adjustment for asyncio overhead
-        duration *= entities.CLOCK_OFFSET
+# Convert duration to milliseconds
+    duration = effect['DURATION'][index] # real time minutes
+    duration *= 60 # real time seconds
+    duration *= 1000 # real time milliseconds
 
-    # Apply the random factor
-        random = effect['RANDOM'][index]
-        d_max = duration # milliseconds
-        d_min = duration * (random) # milliseconds
-        duration = entities.RANDINT(int(d_max - d_min), int(d_max)) # milliseconds
+# Adjustment for asyncio overhead
+    duration *= entities.CLOCK_OFFSET
 
-    # Scale the duration for model railroads
-        duration /= entities.FAST_TIME_CLOCK # milliseconds
+# Apply the random factor
+    random = effect['RANDOM'][index]
+    d_max = duration # milliseconds
+    d_min = duration * (random) # milliseconds
+    duration = entities.RANDINT(int(d_max - d_min), int(d_max)) # milliseconds
 
-    # The waypoint duration expressed in cycles
-        return int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
+# Scale the duration for model railroads
+    duration /= entities.FAST_TIME_CLOCK # milliseconds
+
+# The waypoint duration expressed in cycles
+    return int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
 
 def get_next_waypoint(elements:tuple):
 
@@ -241,7 +244,10 @@ def  get_color_step(start:float, finish:float):
 
     return step
 
-def get_hour_step(effect:dict, index:float):
+def get_hour_step():
+
+    effect = entities.EFFECT
+    index = entities.CUR_WP
 
     try:
         step_h = (effect['DURATION'][index] / entities.WP_DUR) / 60
