@@ -9,9 +9,9 @@ import model
 def set_up_lighting():
 
 # Using effect definition
-# entities.EFFECT is created at states.effects_click()
-    entities.NEXT_WP = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
-    entities.EFF_NAME = entities.EFFECT['EFFECT_NAME']
+  # entities.EFFECT is created at states.effects_click()
+  # entities.CUR_WP is created at states.effects_click()
+    entities.NEXT_WP = model.get_next_waypoint()
     entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
     entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
     entities.WP_DUR = model.get_waypoint_duration()
@@ -22,9 +22,7 @@ def set_up_lighting():
     waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
     entities.WAYPOINT = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
 
-    entities.CLIP_G = waypoint['GROUP']
     entities.HOUR = waypoint['HOUR']
-    entities.WP_NAME = waypoint['NAME']
     _set_color_values(waypoint)
     model.set_pwm_values()
     model.set_scenic_value(waypoint['SCENIC'])

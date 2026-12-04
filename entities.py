@@ -285,13 +285,11 @@ STEP_C  :int = 0
 STEP_H:float = 0.0 # Increment the hour
 SCENIC  :int = 1
 
-EFF_NAME:str = 'Name'
 CUR_WP  :int = None
 NEXT_WP :int = 0 # Index of the next waypoint
 WP_DUR  :int = 1
 WP_NAME :str = 'name'
 HOUR  :float = 0.0 # Fast time clock display
-CLIP_G  :str = None # the name of the group, not the members
 CLIP  :tuple = None # sound clip
 
 ################## END EFFECTS BUFFER ######################

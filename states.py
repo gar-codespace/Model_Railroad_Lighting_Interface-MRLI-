@@ -150,12 +150,12 @@ def animated_set_next_waypoint():
         entities.WAYPOINT_END = entities.UTIME.time()
         entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
-        entities.CUR_WP = model.get_next_waypoint(entities.EFFECT['WAYPOINTS'])
+        entities.CUR_WP = model.get_next_waypoint()
         lighting.set_up_lighting()
 
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
-        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WP_NAME}')
-        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.CLIP_G}')
+        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['NAME']}')
+        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.WAYPOINT['GROUP']}')
 
         entities.WAYPOINT_START = entities.UTIME.time()
 
@@ -179,7 +179,7 @@ def animated_first_line():
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
     line_format = f'^{char_per_row}s' # Center on screen
     
-    text = f'{entities.EFF_NAME:{line_format}}'
+    text = f'{entities.EFFECT['EFFECT_NAME']:{line_format}}'
 
     if entities.WAYPOINT['HOUR'] != 0:
 

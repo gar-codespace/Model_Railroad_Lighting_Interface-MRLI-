@@ -182,7 +182,7 @@ def _get_index_double() ->tuple:
 def get_ambient_clip() -> str:
     '''Randomly pick a sound clip from the ambient sounds group.'''
     
-    ambient_group = getattr(entities, entities.CLIP_G)
+    ambient_group = getattr(entities, entities.WAYPOINT['GROUP'])
     select = entities.RANDINT(0, len(ambient_group) - 1)
 
     entities.CLIP = ambient_group[select]
@@ -225,10 +225,12 @@ def get_waypoint_duration():
 # The waypoint duration expressed in cycles
     return int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
 
-def get_next_waypoint(elements:tuple):
+def get_next_waypoint():
+
+    waypoints = entities.EFFECT['WAYPOINTS']
 
     next_index = entities.CUR_WP + 1
-    if len(elements) - 1 < next_index:
+    if len(waypoints) - 1 < next_index:
         next_index = 0
 
     return next_index
