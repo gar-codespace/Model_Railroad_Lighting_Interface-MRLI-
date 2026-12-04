@@ -7,8 +7,8 @@ Lighting effect waypoints are combined into an effect definition.
 
 BLACK = {
 'EFFECT_NAME': 'All Off',
-'CLOCK_CYCLE': 250, # Duration of asyncio await
-'CLOCK_OFFSET':1, # Smaller is faster
+'CLOCK_CYCLE': 250, # Duration of asyncio await in milliseconds. Can be different for each effect definition.
+'CLOCK_OFFSET':1, # Adjusts for asyncio overhead. Smaller = faster.
 'WAYPOINTS':    ['E01'],
 'DURATION':    [0], # Real time minutes
 'RANDOM':      [0], # Decimal percent
@@ -19,7 +19,7 @@ MAINT = {
 'EFFECT_NAME': 'Maintenance',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E02'],
+'WAYPOINTS':   ['E02'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 1, 1, 0, 1),
@@ -29,7 +29,7 @@ DAY = {
 'EFFECT_NAME': 'Daytime',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E15'],
+'WAYPOINTS':   ['E15'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 1, 1),
@@ -39,7 +39,7 @@ OVERCAST = {
 'EFFECT_NAME': 'Overcast',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E16'],
+'WAYPOINTS':   ['E16'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -49,7 +49,7 @@ TWILIGHT = {
 'EFFECT_NAME': 'Twlight',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E13'],
+'WAYPOINTS':   ['E13'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -59,7 +59,7 @@ NIGHT = {
 'EFFECT_NAME': 'Nighttime',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E03'],
+'WAYPOINTS':   ['E03'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -69,7 +69,7 @@ ALL_DAY = {
 'EFFECT_NAME': 'A Complete Day',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':.860,
-'WAYPOINTS':    ['E03','E04','E05','E06','E07','E08','E09','E10','E11','E12','E13','E14'],
+'WAYPOINTS':   ['E03','E04','E05','E06','E07','E08','E09','E10','E11','E12','E13','E14'],
 'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
 'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
 'BANKS':       (1, 0, 1, 1, 1),
@@ -79,7 +79,7 @@ STORMY = {
 'EFFECT_NAME': 'A Stormy Night',
 'CLOCK_CYCLE': 8,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E17','E17','E18','E18'],
+'WAYPOINTS':   ['E17','E17','E18','E18'],
 'DURATION':    [  1.0,  1.2,  1.0,  1.2],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [0, 0, 0, 0, 1],
@@ -89,7 +89,7 @@ CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'CLOCK_CYCLE': 25,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':    ['E15','E15','E16','E16'],
+'WAYPOINTS':   ['E15','E15','E16','E16'],
 'DURATION':    [  4.0,  2.5,  2.9,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [1, 0, 1, 1, 1],

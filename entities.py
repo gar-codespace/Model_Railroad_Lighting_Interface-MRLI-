@@ -264,14 +264,21 @@ EDIT_RECT = [54, 'y', 74, 12, 1]
 EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when changing color values.
                     # Smaller is finer control.
 
-################## BEGIN EFFECTS BUFFER ######################
 
+
+################## BEGIN EFFECTS BUFFER ######################
+                 
 EFFECT:dict = None # The current effect definition
 WAYPOINT:dict = None # The current waypoint
 
-CLOCK_CYCLE = 500 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
-CLOCK_OFFSET = 1 # Adjusts for asyncio overhead. Smaller = faster.
-                 
+CLOCK_CYCLE = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
+CUR_WP  :int = None
+NEXT_WP :int = 0 # Index of the next waypoint
+WP_DUR  :int = 1
+WP_NAME :str = 'name'
+HOUR  :float = 0.0 # Fast time clock display
+SCENIC  :int = 1
+
 RED     :int = 32500 # PWM value
 GREEN   :int = 32500
 BLUE    :int = 32500
@@ -283,13 +290,7 @@ STEP_B  :int = 0
 STEP_W  :int = 0
 STEP_C  :int = 0
 STEP_H:float = 0.0 # Increment the hour
-SCENIC  :int = 1
 
-CUR_WP  :int = None
-NEXT_WP :int = 0 # Index of the next waypoint
-WP_DUR  :int = 1
-WP_NAME :str = 'name'
-HOUR  :float = 0.0 # Fast time clock display
 CLIP  :tuple = None # sound clip
 
 ################## END EFFECTS BUFFER ######################

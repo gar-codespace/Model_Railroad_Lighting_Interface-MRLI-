@@ -211,7 +211,7 @@ def get_waypoint_duration():
     duration *= 1000 # real time milliseconds
 
 # Adjustment for asyncio overhead
-    duration *= entities.CLOCK_OFFSET
+    duration *= entities.EFFECT['CLOCK_OFFSET']
 
 # Apply the random factor
     random = effect['RANDOM'][index]
@@ -223,7 +223,7 @@ def get_waypoint_duration():
     duration /= entities.FAST_TIME_CLOCK # milliseconds
 
 # The waypoint duration expressed in cycles
-    return int(duration / entities.CLOCK_CYCLE) # milliseconds / ms per cycle = cycles
+    return int(duration / entities.EFFECT['CLOCK_CYCLE']) # milliseconds / ms per cycle = cycles
 
 def get_next_waypoint():
 

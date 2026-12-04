@@ -13,7 +13,6 @@ def set_up_lighting():
   # entities.CUR_WP is created at states.effects_click()
     entities.NEXT_WP = model.get_next_waypoint()
     entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
-    entities.CLOCK_OFFSET = entities.EFFECT['CLOCK_OFFSET']
     entities.WP_DUR = model.get_waypoint_duration()
     entities.STEP_H = model.get_hour_step()
     model.set_bank_values(banks=entities.EFFECT['BANKS'])
