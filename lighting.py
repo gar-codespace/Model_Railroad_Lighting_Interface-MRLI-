@@ -17,7 +17,7 @@ def set_up_lighting():
     entities.STEP_H = model.get_hour_step()
     model.set_bank_values(banks=entities.EFFECT['BANKS'])
 
-# Using current element
+# Using current waypoint
     waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.CUR_WP])
     entities.WAYPOINT = waypoint
 
@@ -26,7 +26,7 @@ def set_up_lighting():
     model.set_pwm_values()
     model.set_scenic_value()
 
-# Using next element
+# Using next waypoint
     next_waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.NEXT_WP])
     entities.STEP_R = model.get_color_step(waypoint['RED'], next_waypoint['RED'])
     entities.STEP_G = model.get_color_step(waypoint['GREEN'], next_waypoint['GREEN'])
@@ -53,7 +53,6 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     start = getattr(elements, begin)
     finish = getattr(elements, end)
 
-    entities.HOUR = 0
     entities.STEP_H = 0
     entities.WP_DUR = dur / entities.DEFAULT_CYCLE
     entities.SCENIC = finish['SCENIC']

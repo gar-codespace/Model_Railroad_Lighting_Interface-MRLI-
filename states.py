@@ -1,7 +1,7 @@
 '''
 Model Railroad Lighting Interface (MRLI)
 
-These are the functions called from asyncio.gather in controller.MRLI.
+These are the functions called from run_lighting_effect and run_ambient_effect in controller.MRLI.
 '''
 
 import entities

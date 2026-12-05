@@ -183,13 +183,8 @@ BUTTON_0 = {
             'LONG_MSG':'long press'
             }
 
-################## SOFTWARE ######################
+################## SOFTWARE CONSTANTS ######################
 
-################## LOGGING ######################
-
-LOGGING_MESSAGE:list = []
-LOGGING_MESSAGE.append(f'Project: {__project__}')
-LOGGING_MESSAGE.append(f'Version: {__version__}')
 
 ################## DISPLAY SETTINGS ######################
 
@@ -209,14 +204,8 @@ MAIN_FORMAT =  {
 
 FAST_TIME_CLOCK = 8 # used in model railroading to compress time.
 DEFAULT_CYCLE = 20 # milliseconds used for other awaits
-WAYPOINT_START = 0 # Used for the waypoint duration measurement.
-WAYPOINT_END = 0 # Used for the waypoint duration measurement.
-WAYPOINT_RUN_TIME = 0 # Time the waypoint actually ran (seconds)
 
-################## NAVIGATION ######################
-
-MACHINE_STATE:str  = None
-STANDBY_TOGGLE:str = None
+# ################## NAVIGATION ######################
 
 ########### MACHINE_STATE: WELCOME
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
@@ -239,11 +228,8 @@ EFFECTS_MENU = {# Name            Definition   Index
             }
 
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
-EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
-EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
 EFFECTS_MENU_STATIC_SYMBOL = '|'
 EFFECTS_MENU_ANIMATED_SYMBOL = '>'
-CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
 EFFECTS_RECT = [0, 'y', 128, 12, 1]
 
 ########### MACHINE_STATE: STATIC
@@ -273,8 +259,26 @@ STANDBY_IN_CLIP = 'clip23'
 STANDBY_OUT_CLIP = 'clip09'
 PAUSE_CLIP = None
 UNPAUSE_CLIP = None
-                 
-################## BEGIN EFFECTS BUFFER ######################
+
+
+################## PROGRAM VARIABLES ######################
+'''These values are changed by the program as it runs.'''
+
+MACHINE_STATE:str  = None
+STANDBY_TOGGLE:str = None
+
+LOGGING_MESSAGE:list = []
+LOGGING_MESSAGE.append(f'Project: {__project__}')
+LOGGING_MESSAGE.append(f'Version: {__version__}')
+
+EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
+EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
+CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
+
+WAYPOINT_START = 0 # Used for the waypoint duration measurement.
+WAYPOINT_END = 0 # Used for the waypoint duration measurement.
+WAYPOINT_RUN_TIME = 0 # Time the waypoint actually ran (seconds)
+
 WAYPOINT:dict = None # The current waypoint
 EFFECT:dict   = None # The current effect definition
 
@@ -299,170 +303,3 @@ STEP_C  :int  = 0
 STEP_H:float  = 0.0 # Increment the hour
 
 CLIP  :tuple = WELCOME_CLIP # sound clip
-################## END EFFECTS BUFFER ######################
-
-# ################## AMBIENT SOUND CLIPS ######################
-
-# AMBIENCE = { 
-#             'NAME': 'The library of sound effects',
-#               #  File      Name,    Duration, Description   VFX   Vol flag
-#                 'clip00':('SILENCE0OGG', 10, 'Silence',     None),
-#                 'clip01':('GULLS001OGG', 16, 'Seagulls 1',  None),
-#                 'clip02':('GULLS002OGG',  9, 'Seagulls 2',  None),
-#                 'clip03':('GULLS003OGG',  8, 'Seagulls 3',  None),
-#                 'clip04':('GULLS004OGG', 13, 'Seagulls 4',  None),
-#                 'clip05':('GULLS005OGG', 20, 'Seagulls 5',  None),
-#                 'clip06':('BELL0001OGG',  6, 'Bells 1',     None, 1),
-#                 'clip07':('BELL0002OGG',  5, 'Bells 2',     None, 1),
-#                 'clip08':('BELL0003OGG',  3, 'Bells 3',     None, 1),
-#                 'clip09':('WHISTLE1OGG',  3, 'Whistle 1',   None, 1),
-#                 'clip10':('WELCOME1OGG',  6, 'Welcome',     None),
-#                 'clip11':('BRODY001OGG',  2, 'Brody 1',     None, 1),
-#                 'clip12':('TRAIN001OGG', 12, 'Train 1',     None),
-#                 'clip13':('TRAIN002OGG', 12, 'Train 2',     None),
-#                 'clip14':('TRAIN002OGG',  9, 'Train 3',     None),
-#                 'clip15':('HORN0001OGG',  5, 'Horn 1',      None), # Not used
-#                 'clip16':('HORN0002OGG',  5, 'Horn 2',      None),
-#                 'clip17':('HORN0003OGG',  5, 'Horn 3',      None),
-#                 'clip18':('CRICKET1OGG',  8, 'Cricket 1',   None),
-#                 'clip19':('CRICKET2OGG',  7, 'Cricket 2',   None),
-#                 'clip20':('MORNING1OGG', 12, 'Morning 1',   None),
-#                 'clip21':('MORNING2OGG', 19, 'Morning 2',   None),
-#                 'clip22':('NIGHT001OGG', 11, 'Night 1',     None),
-#                 'clip23':('OWL00001OGG',  1, 'Owl 1',       None, 1),
-#                 'clip24':('OWL00002OGG',  3, 'Owl 2',       None, 1),
-#                 'clip25':('THUNDER0OGG',  9, 'Thunder 0',   None),
-#                 'clip26':('THUNDER1OGG', 12, 'Thunder 1',   None),
-#                 'clip27':('THUNDER2OGG', 18, 'Thunder 2', 'bolt'),
-#                 'clip28':('THUNDER3OGG', 11, 'Thunder 3', 'bolt'),
-#                 'clip29':('THUNDER4OGG', 19, 'Thunder 4', 'bolt'),
-#                 'clip30':('WIND0001OGG', 19, 'Wind 1',      None),
-#                 'clip31':('WIND0002OGG', 19, 'Wind 2',      None),
-#                 'clip32':('BELLS004OGG',  7, 'Bells 4',     None, 1),
-#                 'clip33':('BELLS005OGG',  7, 'Bells 5',     None, 1),
-#                 'clip34':('BELLS006OGG',  6, 'Bells 6',     None, 1),
-#                 'clip35':('HORN0004OGG',  5, 'Horn 4',      None, 1),
-#                 'clip36':('HORN0005OGG',  5, 'Horn 5',      None, 1),
-#                 'clip37':('GEESE001OGG',  7, 'Geese 1',     None),
-#                 'clip38':('GEESE002OGG',  7, 'Geese 2',     None),
-#                 'clip39':('GULLS006OGG',  8, 'Seagulls 6',  None), # Same as Seagulls 1
-#                } # The name is conformed to the soundboard specification
-
-# ################## AMBIENT SOUND DEFINITIONS ######################
-
-# A1 = [ # silence
-#       'clip00'
-#       ]
-
-# B1 = [ # Daytime
-#       'clip01', # Seagulls
-#       'clip02', # Seagulls
-#       'clip03', # Seagulls
-#       'clip04', # Seagulls
-#       'clip05', # Seagulls
-#       'clip06', # Bells
-#       'clip07', # Bells
-#       'clip08', # Bells
-#       'clip09', # Whistle
-#       'clip11', # Brody 
-#       'clip12', # Train 
-#       'clip13', # Train 
-#       'clip14', # Train 
-#       'clip39', # Seagulls
-#       'clip16', # Horn
-#       'clip17', # Horn
-#       'clip35', # Horn
-#       'clip36', # Horn
-#       ]
-
-# C1 = [ # Twlight, same as day + crickets + morning + geese - gulls
-#       'clip06', # Bells
-#       'clip07', # Bells
-#       'clip08', # Bells
-#       'clip09', # Whistle
-#       'clip11', # Brody 
-#       'clip12', # Train 
-#       'clip13', # Train 
-#       'clip14', # Train 
-#       'clip39', # Seagulls
-#       'clip16', # Horn
-#       'clip17', # Horn
-#       'clip18', # Cricket
-#       'clip19', # Cricket
-#       'clip20', # Morning
-#       'clip21', # Morning
-#       'clip35', # Horn
-#       'clip36', # Horn
-#       'clip37', # Geese
-#       'clip38'  # Geese
-#       ]
-
-# D1 = [ # Night time, daytime - gulls + crickets + owles
-#       'clip06', # Bell
-#       'clip07', # Bell
-#       'clip08', # Bell
-#       'clip09', # Whistle
-#       'clip11', # Brody
-#       'clip12', # Train
-#       'clip13', # Train
-#       'clip14', # Train
-#       'clip16', # Horn
-#       'clip17', # Horn
-#       'clip18', # Cricket
-#       'clip19', # Cricket
-#       'clip19', # Cricket
-#       'clip22', # Night
-#       'clip23', # Owl
-#       'clip24', # Owl
-#       'clip36', # Horn
-#       ]
-
-# E2 = [ # Stormy
-#       'clip27', # Thunder
-#       'clip27', # Thunder
-#       'clip28', # Thunder
-#       'clip28', # Thunder
-#       'clip29', # Thunder
-#       'clip30', # Wind
-#       'clip31', # Wind
-#       'clip31', # Wind
-#       'clip32', # Bells 
-#       'clip33', # Bells 
-#       'clip12', # Train
-#       'clip13', # Train
-#       'clip14', # Train
-#       'clip11', # Brody
-#       'clip35', # Horn
-#       'clip36', # Horn
-#       ]
-
-# E1 = [ # Stormy test
-#       'clip27',
-#       'clip28',
-#       'clip29',
-#       ]
-
-# ################## VISUAL EFFECTS ######################
-# '''Possibly confusing: LIGHTING and LIGHTNING look very similar.'''
-
-# LIGHTNING = [# pwm, MS
-#              (1400, 40),
-#              (1000, 40),
-#              (800, 40),
-#              (600, 40),
-#              (400, 40),
-#              (1400, 80),
-#              (1000, 80),
-#              (800, 80),
-#              (600, 80),
-#              (400, 80),
-#              (1000, 80),
-#              (600, 80),
-#              (200, 80),
-#              (0, 40),
-#              (0, 80),
-#              (0, 120),
-#              (0, 160),
-#              (0, 240),
-#              (0, 280)
-#              ]
