@@ -56,7 +56,7 @@ class MRLI:
 # Start the interface
         model.get_menu_first_item()
         self.main_display.update_display(model.get_welcome_list())
-        self.sound.play_sound() # Plays entities.CLIP, default is 'Welcome'
+        self.sound.play_track(track_name=entities.WELCOME_CLIP)
         lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
 
 ################ methods in main - await entities.UASYNCIO.gather ##################
@@ -94,8 +94,7 @@ class MRLI:
             try: # Play a sound clip
                 attrib = f'{entities.MACHINE_STATE}_play_sound'
                 getattr(states, attrib)() # IE states.animated_play_sound(), used as a boolean
-                model.get_ambient_clip()
-                self.sound.play_sound()
+                self.sound.play_track()
             except:
                 pass
 
@@ -175,7 +174,7 @@ class MRLI:
         except:
             pass
 
-        self.sound.play_sound_now() # Plays the standby clips
+        self.sound.play_track_now() # Plays the standby clips
 
     def _cb_back_release(self, name, message):
         '''The 'back' button on the display module.'''

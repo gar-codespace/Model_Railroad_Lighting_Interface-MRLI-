@@ -318,146 +318,381 @@ E18 = {
 ################## AMBIENT SOUND GROUPS ######################
 
 A1 = [ # silence
-      'clip00'
+      'TRACK00'
       ]
 
 B1 = [ # Daytime
-      'clip01', # Seagulls
-      'clip02', # Seagulls
-      'clip03', # Seagulls
-      'clip04', # Seagulls
-      'clip05', # Seagulls
-      'clip06', # Bells
-      'clip07', # Bells
-      'clip08', # Bells
-      'clip09', # Whistle
-      'clip11', # Brody 
-      'clip12', # Train 
-      'clip13', # Train 
-      'clip14', # Train 
-      'clip39', # Seagulls
-      'clip16', # Horn
-      'clip17', # Horn
-      'clip35', # Horn
-      'clip36', # Horn
+      'TRACK01', # Seagulls
+      'TRACK02', # Seagulls
+      'TRACK03', # Seagulls
+      'TRACK04', # Seagulls
+      'TRACK05', # Seagulls
+      'TRACK06', # Bells
+      'TRACK07', # Bells
+      'TRACK08', # Bells
+      'TRACK09', # Whistle
+      'TRACK11', # Brody 
+      'TRACK12', # Train 
+      'TRACK13', # Train 
+      'TRACK14', # Train 
+      'TRACK39', # Seagulls
+      'TRACK16', # Horn
+      'TRACK17', # Horn
+      'TRACK35', # Horn
+      'TRACK36', # Horn
       ]
 
 C1 = [ # Twlight, same as day + crickets + morning + geese - gulls
-      'clip06', # Bells
-      'clip07', # Bells
-      'clip08', # Bells
-      'clip09', # Whistle
-      'clip11', # Brody 
-      'clip12', # Train 
-      'clip13', # Train 
-      'clip14', # Train 
-      'clip39', # Seagulls
-      'clip16', # Horn
-      'clip17', # Horn
-      'clip18', # Cricket
-      'clip19', # Cricket
-      'clip20', # Morning
-      'clip21', # Morning
-      'clip35', # Horn
-      'clip36', # Horn
-      'clip37', # Geese
-      'clip38'  # Geese
+      'TRACK06', # Bells
+      'TRACK07', # Bells
+      'TRACK08', # Bells
+      'TRACK09', # Whistle
+      'TRACK11', # Brody 
+      'TRACK12', # Train 
+      'TRACK13', # Train 
+      'TRACK14', # Train 
+      'TRACK39', # Seagulls
+      'TRACK16', # Horn
+      'TRACK17', # Horn
+      'TRACK18', # Cricket
+      'TRACK19', # Cricket
+      'TRACK20', # Morning
+      'TRACK21', # Morning
+      'TRACK35', # Horn
+      'TRACK36', # Horn
+      'TRACK37', # Geese
+      'TRACK38'  # Geese
       ]
 
 D1 = [ # Night time, daytime - gulls + crickets + owles
-      'clip06', # Bell
-      'clip07', # Bell
-      'clip08', # Bell
-      'clip09', # Whistle
-      'clip11', # Brody
-      'clip12', # Train
-      'clip13', # Train
-      'clip14', # Train
-      'clip16', # Horn
-      'clip17', # Horn
-      'clip18', # Cricket
-      'clip19', # Cricket
-      'clip19', # Cricket
-      'clip22', # Night
-      'clip23', # Owl
-      'clip24', # Owl
-      'clip36', # Horn
+      'TRACK06', # Bell
+      'TRACK07', # Bell
+      'TRACK08', # Bell
+      'TRACK09', # Whistle
+      'TRACK11', # Brody
+      'TRACK12', # Train
+      'TRACK13', # Train
+      'TRACK14', # Train
+      'TRACK16', # Horn
+      'TRACK17', # Horn
+      'TRACK18', # Cricket
+      'TRACK19', # Cricket
+      'TRACK19', # Cricket
+      'TRACK22', # Night
+      'TRACK23', # Owl
+      'TRACK24', # Owl
+      'TRACK36', # Horn
       ]
 
 E2 = [ # Stormy
-      'clip27', # Thunder
-      'clip27', # Thunder
-      'clip28', # Thunder
-      'clip28', # Thunder
-      'clip29', # Thunder
-      'clip30', # Wind
-      'clip31', # Wind
-      'clip31', # Wind
-      'clip32', # Bells 
-      'clip33', # Bells 
-      'clip12', # Train
-      'clip13', # Train
-      'clip14', # Train
-      'clip11', # Brody
-      'clip35', # Horn
-      'clip36', # Horn
+      'TRACK27', # Thunder
+      'TRACK27', # Thunder
+      'TRACK28', # Thunder
+      'TRACK28', # Thunder
+      'TRACK29', # Thunder
+      'TRACK30', # Wind
+      'TRACK31', # Wind
+      'TRACK31', # Wind
+      'TRACK32', # Bells 
+      'TRACK33', # Bells 
+      'TRACK12', # Train
+      'TRACK13', # Train
+      'TRACK14', # Train
+      'TRACK11', # Brody
+      'TRACK35', # Horn
+      'TRACK36', # Horn
       ]
 
 E1 = [ # Stormy test
-      'clip27',
-      'clip28',
-      'clip29',
+      'TRACK27',
+      'TRACK28',
+      'TRACK29',
       ]
 
-################## AMBIENT SOUND CLIPS ######################
+################## AMBIENT SOUND TRACKS ######################
 
-AMBIENCE = { 
-            'NAME': 'The library of sound effects',
-              #  File      Name,    Duration, Description   VFX   Vol flag
-                'clip00':('SILENCE0OGG', 10, 'Silence',     None),
-                'clip01':('GULLS001OGG', 16, 'Seagulls 1',  None),
-                'clip02':('GULLS002OGG',  9, 'Seagulls 2',  None),
-                'clip03':('GULLS003OGG',  8, 'Seagulls 3',  None),
-                'clip04':('GULLS004OGG', 13, 'Seagulls 4',  None),
-                'clip05':('GULLS005OGG', 20, 'Seagulls 5',  None),
-                'clip06':('BELL0001OGG',  6, 'Bells 1',     None, 1),
-                'clip07':('BELL0002OGG',  5, 'Bells 2',     None, 1),
-                'clip08':('BELL0003OGG',  3, 'Bells 3',     None, 1),
-                'clip09':('WHISTLE1OGG',  3, 'Whistle 1',   None, 1),
-                'clip10':('WELCOME1OGG',  6, 'Welcome',     None),
-                'clip11':('BRODY001OGG',  2, 'Brody 1',     None, 1),
-                'clip12':('TRAIN001OGG', 12, 'Train 1',     None),
-                'clip13':('TRAIN002OGG', 12, 'Train 2',     None),
-                'clip14':('TRAIN002OGG',  9, 'Train 3',     None),
-                'clip15':('HORN0001OGG',  5, 'Horn 1',      None), # Not used
-                'clip16':('HORN0002OGG',  5, 'Horn 2',      None),
-                'clip17':('HORN0003OGG',  5, 'Horn 3',      None),
-                'clip18':('CRICKET1OGG',  8, 'Cricket 1',   None),
-                'clip19':('CRICKET2OGG',  7, 'Cricket 2',   None),
-                'clip20':('MORNING1OGG', 12, 'Morning 1',   None),
-                'clip21':('MORNING2OGG', 19, 'Morning 2',   None),
-                'clip22':('NIGHT001OGG', 11, 'Night 1',     None),
-                'clip23':('OWL00001OGG',  1, 'Owl 1',       None, 1),
-                'clip24':('OWL00002OGG',  3, 'Owl 2',       None, 1),
-                'clip25':('THUNDER0OGG',  9, 'Thunder 0',   None),
-                'clip26':('THUNDER1OGG', 12, 'Thunder 1',   None),
-                'clip27':('THUNDER2OGG', 18, 'Thunder 2', 'bolt'),
-                'clip28':('THUNDER3OGG', 11, 'Thunder 3', 'bolt'),
-                'clip29':('THUNDER4OGG', 19, 'Thunder 4', 'bolt'),
-                'clip30':('WIND0001OGG', 19, 'Wind 1',      None),
-                'clip31':('WIND0002OGG', 19, 'Wind 2',      None),
-                'clip32':('BELLS004OGG',  7, 'Bells 4',     None, 1),
-                'clip33':('BELLS005OGG',  7, 'Bells 5',     None, 1),
-                'clip34':('BELLS006OGG',  6, 'Bells 6',     None, 1),
-                'clip35':('HORN0004OGG',  5, 'Horn 4',      None, 1),
-                'clip36':('HORN0005OGG',  5, 'Horn 5',      None, 1),
-                'clip37':('GEESE001OGG',  7, 'Geese 1',     None),
-                'clip38':('GEESE002OGG',  7, 'Geese 2',     None),
-                'clip39':('GULLS006OGG',  8, 'Seagulls 6',  None), # Same as Seagulls 1
-               } # The name is conformed to the soundboard specification
+TRACK00 = {'NAME':'Silence',
+           'DURATION':10,
+           'ADAFRUIT':'SILENCE1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK01 = {'NAME':'Seagulls 1',
+           'DURATION':16,
+           'ADAFRUIT':'GULLS001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK02 = {'NAME':'Seagulls 2',
+           'DURATION':9,
+           'ADAFRUIT':'GULLS002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK03 = {'NAME':'Seagulls 3',
+           'DURATION':8,
+           'ADAFRUIT':'GULLS003OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK04 = {'NAME':'Seagulls 4',
+           'DURATION':13,
+           'ADAFRUIT':'GULLS004OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK05 = {'NAME':'Seagulls 5',
+           'DURATION':20,
+           'ADAFRUIT':'GULLS005OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK06 = {'NAME':'Bells 1',
+           'DURATION':6,
+           'ADAFRUIT':'BELL0001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK07 = {'NAME':'Bells 2',
+           'DURATION':5,
+           'ADAFRUIT':'BELL0002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK08 = {'NAME':'Bells 3',
+           'DURATION':3,
+           'ADAFRUIT':'BELL0003OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK09 = {'NAME':'Whistle 1',
+           'DURATION':3,
+           'ADAFRUIT':'WHISTLE1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK10 = {'NAME':'Welcome',
+           'DURATION':6,
+           'ADAFRUIT':'WELCOME1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK11 = {'NAME':'Brody',
+           'DURATION':2,
+           'ADAFRUIT':'BRODY001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK12 = {'NAME':'Train 1',
+           'DURATION':12,
+           'ADAFRUIT':'TRAIN001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK13 = {'NAME':'Train 2',
+           'DURATION':12,
+           'ADAFRUIT':'TRAIN002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK14 = {'NAME':'Train 3',
+           'DURATION':9,
+           'ADAFRUIT':'TRAIN003OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK15 = {'NAME':'Horn 1',
+           'DURATION':5,
+           'ADAFRUIT':'HORN0001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          } # Not used
+
+TRACK16 = {'NAME':'Horn 2',
+           'DURATION':5,
+           'ADAFRUIT':'HORN0002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK17 = {'NAME':'Horn 3',
+           'DURATION':5,
+           'ADAFRUIT':'HORN0003OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK18 = {'NAME':'Cricket 1',
+           'DURATION':8,
+           'ADAFRUIT':'CRICKET1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK19 = {'NAME':'Cricket 2',
+           'DURATION':7,
+           'ADAFRUIT':'CRICKET2OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK20 = {'NAME':'Morning 1',
+           'DURATION':12,
+           'ADAFRUIT':'MORNING1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK21 = {'NAME':'Morning 2',
+           'DURATION':10,
+           'ADAFRUIT':'MORNING2OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK22 = {'NAME':'Night 1',
+           'DURATION':11,
+           'ADAFRUIT':'NIGHT001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK23 = {'NAME':'Owl 1',
+           'DURATION':1,
+           'ADAFRUIT':'OWL00001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK24 = {'NAME':'Owl 2',
+           'DURATION':3,
+           'ADAFRUIT':'OWL00002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK25 = {'NAME':'Thunder 0',
+           'DURATION':9,
+           'ADAFRUIT':'THUNDER0OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK26 = {'NAME':'Thunder 1',
+           'DURATION':12,
+           'ADAFRUIT':'THUNDER1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK27 = {'NAME':'Thunder 2',
+           'DURATION':18,
+           'ADAFRUIT':'THUNDER2OGG',
+           'VFX':'bolt',
+           'VOLUME':1,
+          }
+
+TRACK28 = {'NAME':'Thunder 3',
+           'DURATION':11,
+           'ADAFRUIT':'THUNDER3OGG',
+           'VFX':'bolt',
+           'VOLUME':1,
+          }
+
+TRACK29 = {'NAME':'Thunder 4',
+           'DURATION':19,
+           'ADAFRUIT':'THUNDER4OGG',
+           'VFX':'bolt',
+           'VOLUME':1,
+          }
+
+TRACK30 = {'NAME':'Wind 1',
+           'DURATION':19,
+           'ADAFRUIT':'WIND0001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK31 = {'NAME':'Wind 2',
+           'DURATION':19,
+           'ADAFRUIT':'WIND0002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK32 = {'NAME':'Bells 4',
+           'DURATION':7,
+           'ADAFRUIT':'BELLS004OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK33 = {'NAME':'Bells 5',
+           'DURATION':7,
+           'ADAFRUIT':'BELLS005OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+TRACK34 = {'NAME':'Bells 6',
+           'DURATION':6,
+           'ADAFRUIT':'BELLS006OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK35 = {'NAME':'Horn 4',
+           'DURATION':5,
+           'ADAFRUIT':'HORN0004OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK36 = {'NAME':'Horn 5',
+           'DURATION':5,
+           'ADAFRUIT':'HORN0005OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK37 = {'NAME':'Geese 1',
+           'DURATION':7,
+           'ADAFRUIT':'GEESE001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK38 = {'NAME':'Geese 2',
+           'DURATION':7,
+           'ADAFRUIT':'GEESE002OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK39 = {'NAME':'Seagulls 6',
+           'DURATION':16,
+           'ADAFRUIT':'GULLS006OGG',
+           'VFX':None,
+           'VOLUME':1,
+          } # Same as Seagulls 1
+
 
 ################## VISUAL EFFECTS ######################
-'''Possibly confusing: LIGHTING and LIGHTNING look very similar.'''
+'''Possible confusion: LIGHTING and LIGHTNING look very similar.'''
 
 LIGHTNING = [# pwm, MS
              (1400, 40),

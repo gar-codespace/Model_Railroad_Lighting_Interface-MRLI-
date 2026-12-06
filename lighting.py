@@ -80,7 +80,8 @@ def run_vfx():
     Sound effects trigger visual effects.
     '''
 
-    vfx = elements.AMBIENCE[entities.CLIP][3]
+    # vfx = elements.AMBIENCE[entities.CLIP][3]
+    vfx = entities.TRACK['VFX']
 
     try:
         attrib = f'run_{vfx}'

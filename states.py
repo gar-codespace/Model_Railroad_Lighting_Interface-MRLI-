@@ -27,7 +27,8 @@ entities.STANDBY_TOGGLE = States.WELCOME
 
 def _into_standby():
 
-    entities.CLIP = entities.STANDBY_IN_CLIP
+    # entities.CLIP = elements.AMBIENCE.get(entities.STANDBY_IN_CLIP)
+    # entities.TRACK = getattr(elements, entities.STANDBY_IN_CLIP)
     model.set_bank_values((0, 0, 0, 0, 0))
 
     entities.STANDBY_TOGGLE = entities.MACHINE_STATE
@@ -148,12 +149,12 @@ def animated_set_next_waypoint():
     if entities.WP_DUR <= 1:
 
         entities.WAYPOINT_END = entities.UTIME.time()
-        entities.WAYPOINT_RUN_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
+        entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
 
         entities.CUR_WP = model.get_next_waypoint()
         lighting.set_up_lighting()
 
-        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_RUN_TIME} seconds')
+        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
         entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['NAME']}')
         entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.WAYPOINT['GROUP']}')
 
@@ -370,8 +371,9 @@ def paused_click():
 
 def standby_toggle():
     '''Takes the machine out of standby.'''
-
-    entities.CLIP = entities.STANDBY_OUT_CLIP
+    
+    # entities.CLIP = elements.AMBIENCE.get(entities.STANDBY_OUT_CLIP)
+    # entities.TRACK = getattr(elements, entities.STANDBY_OUT_CLIP)
 
     effect = getattr(elements, entities.CURRENT_EFFECT[1])
 

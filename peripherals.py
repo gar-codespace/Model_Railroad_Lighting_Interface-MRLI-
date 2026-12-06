@@ -5,7 +5,6 @@ The sound driver library is imported from the parameters dictionary.
 '''
 
 import entities
-import elements
 import model
 import states
 
@@ -122,23 +121,24 @@ class Sound:
             reset = entities.PIN(entities.PICO_PIN['RESET'], entities.PIN.IN)
 
         self.sound_board = driver(params=params, bus=bus, reset=reset)
+        self.file_format = params['FORMAT']
 
     def reset_sound_board(self):
         ...
 
-    def play_sound(self) ->int:
+    def play_track(self, track_name:str=None):
 
-        clip = elements.AMBIENCE[entities.CLIP][0]
+        clip_name = model.get_audio_track(track_name, format=self.file_format)
 
-        self.sound_board.play(clip)
+        self.sound_board.play(clip_name)
 
-    def play_sound_now(self) ->int:
+    def play_track_now(self, track_name:str=None):
 
-        clip = elements.AMBIENCE[entities.CLIP][0]
+        clip_name = model.get_audio_track(track_name, format=self.file_format)
 
-        self.sound_board.play_now(clip)
+        self.sound_board.play_now(clip_name)
 
-    def stop_sound(self):
+    def stop_track(self):
 
         self.sound_board.stop()
 

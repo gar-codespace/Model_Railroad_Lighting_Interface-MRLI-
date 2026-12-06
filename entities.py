@@ -25,7 +25,7 @@ import uasyncio as UASYNCIO
 
 LED = PIN('LED', PIN.OUT)
 PWM_FREQ = 480
-PWM_STEPS = 65535
+PWM_STEPS = 65535 # 2**16 - 1
 
 ################## RASPI PICO PIN ASSIGNMENTS ######################
 
@@ -137,6 +137,7 @@ SB_0 = {
        'MAKE': 'Adafruit',
        'MODEL': 'Sound FX Board',
        'DRIVER': 'hw_adafruit_audio_fx',
+       'FORMAT': 'ADAFRUIT',
        'SIZE':'16mB',
        'BUS':'UART',
        'WAIT':50,
@@ -183,8 +184,8 @@ BUTTON_0 = {
             'LONG_MSG':'long press'
             }
 
-################## SOFTWARE CONSTANTS ######################
 
+################## SOFTWARE CONSTANTS ######################
 
 ################## DISPLAY SETTINGS ######################
 
@@ -203,7 +204,7 @@ MAIN_FORMAT =  {
 ################## TIME BASE ######################
 
 FAST_TIME_CLOCK = 8 # used in model railroading to compress time.
-DEFAULT_CYCLE = 20 # milliseconds used for other awaits
+DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 
 # ################## NAVIGATION ######################
 
@@ -254,9 +255,9 @@ EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when chang
 
 PAD_MIN = 2000 # Pad is the time between ambient sound (ms)
 PAD_MAX = 20000 # maximum time between ambient sounds (ms)
-WELCOME_CLIP = 'clip10'
-STANDBY_IN_CLIP = 'clip23'
-STANDBY_OUT_CLIP = 'clip09'
+WELCOME_CLIP = 'TRACK10'
+STANDBY_IN_CLIP = 'TRACK23'
+STANDBY_OUT_CLIP = 'TRACK09'
 PAUSE_CLIP = None
 UNPAUSE_CLIP = None
 
@@ -276,16 +277,16 @@ EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item
 CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
-WAYPOINT_END = 0 # Used for the waypoint duration measurement.
-WAYPOINT_RUN_TIME = 0 # Time the waypoint actually ran (seconds)
+WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
+WAYPOINT_TIME  = 0 # Time the waypoint actually ran (seconds)
 
-WAYPOINT:dict = None # The current waypoint
-EFFECT:dict   = None # The current effect definition
+EFFECT  :dict = None # The current effect definition dictionary
+WAYPOINT:dict = None # The current waypoint dictionary
 
 CLOCK_CYCLE   = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
 CUR_WP  :int  = None
 NEXT_WP :int  = 0 # Index of the next waypoint
-WP_NAME :str  = 'Waypoint Name'
+WP_NAME :str  = 'Current Waypoint Name'
 HOUR  :float  = 0.0 # Fast time clock display
 SCENIC  :int  = 1
 WP_DUR  :int  = 1
@@ -295,11 +296,11 @@ GREEN   :int  = 32500
 BLUE    :int  = 32500
 WARM    :int  = 32500
 COOL    :int  = 32500
-STEP_R  :int  = 0 # how much in pwm steps does each color change per CLOCK_CYCLE. pos or neg
-STEP_G  :int  = 0
+STEP_R  :int  = 0 # How much in pwm steps does each color change per CLOCK_CYCLE. pos or neg
+STEP_G  :int  = 0 # Increment a color
 STEP_B  :int  = 0
 STEP_W  :int  = 0
 STEP_C  :int  = 0
 STEP_H:float  = 0.0 # Increment the hour
 
-CLIP  :tuple = WELCOME_CLIP # sound clip
+TRACK  :dict  = None # current sound clip dictionary

@@ -179,19 +179,26 @@ def _get_index_double() ->tuple:
 
 ################## SOUND CLIPS ######################
 
-def get_ambient_clip() -> str:
-    '''Randomly pick a sound clip from the ambient sounds group.'''
-    
-    ambient_group = getattr(elements, entities.WAYPOINT['GROUP'])
-    select = entities.RANDINT(0, len(ambient_group) - 1)
+def get_audio_track(track_name:str=None, format:str=None) -> dict:
+    '''Randomly pick a sound track from the current ambient sounds group.'''
 
-    entities.CLIP = ambient_group[select]
-    entities.LOGGING_MESSAGE.append(f'Sound Clip: {elements.AMBIENCE[entities.CLIP][2]}')
+    if not track_name:
+        ambient_group = getattr(elements, entities.WAYPOINT['GROUP'])
+        pick_one = entities.RANDINT(0, len(ambient_group) - 1)
+        track_name = ambient_group[pick_one]
+
+    track = getattr(elements, track_name)
+    clip_name = track.get(format)
+    entities.TRACK = track
+
+    entities.LOGGING_MESSAGE.append(f'Sound Clip: {track['NAME']}')
+    
+    return clip_name
 
 def get_clip_duration() -> int:
     '''Clip length in milliseconds.'''
 
-    return elements.AMBIENCE[entities.CLIP][1] * 1000
+    return entities.TRACK['DURATION'] * 1000
 
 def get_pad() -> int:
     '''A random ammount of time between sound clips (ms).'''

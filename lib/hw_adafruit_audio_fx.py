@@ -16,13 +16,14 @@ SB_0 = {
        'NAME':'Sound Card',
        'MAKE': 'Adafruit',
        'MODEL': 'Sound FX Board',
+       'FORMAT': 'ADAFRUIT',
        'DRIVER': 'hw_adafruit_audio_fx',
        'SIZE':'16mB',
        'BUS':'UART',
        'WAIT':50,
        'DUPLEX':False,
        'RESET':False,
-       }
+       }}
 '''
 
 __fork__ = 'https://github.com/mmabey/Adafruit_Soundboard_uPy/tree/master'
@@ -96,23 +97,23 @@ class Driver:
 
         pass
 
-    def play(self, track=None):
+    def play(self, clip_name:str=None):
 
-        if isinstance(track, int):
+        if isinstance(clip_name, int):
             command = CMD.NUMBER
 
-        if isinstance(track, str):
+        if isinstance(clip_name, str):
             command = CMD.NAME
 
-        self._send_simple(f'{command}{track}')
+        self._send_simple(f'{command}{clip_name}')
 
         return self._get_reply()
         
-    def play_now(self, track):
+    def play_now(self, clip_name):
 
         self.stop()
         entities.UTIME.sleep_ms(self.wait)
-        self.play(track)          
+        self.play(clip_name)          
 
         return self._get_reply()
 
