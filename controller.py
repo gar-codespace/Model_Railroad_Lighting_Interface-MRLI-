@@ -174,9 +174,7 @@ class MRLI:
         except:
             pass
 
-        # self.sound.play_track(track=entities.STANDBY_IN_CLIP) # Plays the standby clips
         self.sound.play_track_now(track_name=entities.STBY_TRACK)
-        
 
     def _cb_back_release(self, name, message):
         '''The 'back' button on the display module.'''
