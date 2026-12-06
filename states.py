@@ -27,8 +27,8 @@ entities.STANDBY_TOGGLE = States.WELCOME
 
 def _into_standby():
 
-    # entities.CLIP = elements.AMBIENCE.get(entities.STANDBY_IN_CLIP)
-    # entities.TRACK = getattr(elements, entities.STANDBY_IN_CLIP)
+    entities.STBY_TRACK = entities.STANDBY_IN_CLIP
+
     model.set_bank_values((0, 0, 0, 0, 0))
 
     entities.STANDBY_TOGGLE = entities.MACHINE_STATE
@@ -371,9 +371,8 @@ def paused_click():
 
 def standby_toggle():
     '''Takes the machine out of standby.'''
-    
-    # entities.CLIP = elements.AMBIENCE.get(entities.STANDBY_OUT_CLIP)
-    # entities.TRACK = getattr(elements, entities.STANDBY_OUT_CLIP)
+
+    entities.STBY_TRACK = entities.STANDBY_OUT_CLIP
 
     effect = getattr(elements, entities.CURRENT_EFFECT[1])
 
