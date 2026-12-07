@@ -49,6 +49,8 @@ class MRLI:
 
     def boot(self):
 # Initialize the interface
+        entities.LOGGING_MESSAGE.append(f'Project: {entities.__project__}')
+        entities.LOGGING_MESSAGE.append(f'Version: {entities.__version__}')
         self.main_display = peripherals.Display(entities.DISPLAY_0) # Big OLED
         # self.main_display = peripherals.Display(entities.DISPLAY_1) # Small OLED
         self.sound = peripherals.Sound(entities.SOUND_CARD_0)

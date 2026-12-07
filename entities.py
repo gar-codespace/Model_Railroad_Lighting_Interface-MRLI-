@@ -5,8 +5,8 @@ All the settings for the program are here.
 All the packaged libraries are in one place.
 '''
 
-__project__ = 'Model Railroad Lighting Automation'
-__version__ = '20261201.2.1'
+__project__ = 'Model Railroad Lighting Interface'
+__version__ = '20261201.2.2'
 __repo__ = 'https://github.com/gar-codespace/Diorama_Lighting_Automation'
 
 # packaged libraries are kept to a minimum
@@ -272,12 +272,10 @@ MACHINE_STATE:str  = None
 STANDBY_TOGGLE:str = None
 
 LOGGING_MESSAGE:list = []
-LOGGING_MESSAGE.append(f'Project: {__project__}')
-LOGGING_MESSAGE.append(f'Version: {__version__}')
 
 EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect.
 EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item().
-# CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
+CURRENT_EFFECT:tuple = None
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
 WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
