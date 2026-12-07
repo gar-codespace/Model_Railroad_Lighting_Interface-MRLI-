@@ -81,7 +81,7 @@ STORMY = {
 'EFFECT_NAME': 'A Stormy Night',
 'CLOCK_CYCLE': 8,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E17','E17','E18','E18'],
+'WAYPOINTS':   ['E17','E18','E19','E20'],
 'DURATION':    [  1.0,  1.2,  1.0,  1.2],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [0, 0, 0, 0, 1],
@@ -91,7 +91,7 @@ CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'CLOCK_CYCLE': 25,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E15','E15','E16','E16'],
+'WAYPOINTS':   ['E21','E22','E23','E24'],
 'DURATION':    [  4.0,  2.5,  2.9,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [1, 0, 1, 1, 1],
@@ -305,6 +305,18 @@ E17 = {
 
 E18 = {
 'NAME'  :'Clearing',
+'GROUP' :'E1',
+'HOUR'  :0,
+'RED'   :0,
+'GREEN' :0,
+'BLUE'  :.002,
+'WARM'  :.000,
+'COOL'  :.000,
+'SCENIC':1,
+}
+
+E19 = {
+'NAME'  :'Clear Skies',
 'GROUP' : 'E1',
 'HOUR'  :0,
 'RED'   : 0.00,
@@ -315,6 +327,65 @@ E18 = {
 'SCENIC':1,
 }
 
+E20 = {
+'NAME'  :'Clouds Roll In',
+'GROUP' : 'E1',
+'HOUR'  :0,
+'RED'   : 0.00,
+'GREEN' : 0.00,
+'BLUE'  :.0005,
+'WARM'  : 0.00,
+'COOL'  : .001,
+'SCENIC':1,
+}
+
+E21 = {
+'NAME'  :'Clear Skies',
+'GROUP' :'B1',
+'HOUR'  :0,
+'RED'   :0.00,
+'GREEN' :0.00,
+'BLUE'  :0.00,
+'WARM'  :0.18,
+'COOL'  :0.02,
+'SCENIC':0,
+}
+
+E22 = {
+'NAME'  :'Clouds Roll In',
+'GROUP' :'B1',
+'HOUR'  :0,
+'RED'   :0.00,
+'GREEN' :0.00,
+'BLUE'  :0.00,
+'WARM'  :0.18,
+'COOL'  :0.02,
+'SCENIC':0,
+}
+
+E23 = {
+'NAME'  :'Cloudy',
+'GROUP' :'B1',
+'HOUR'  :0,
+'RED'   :0,
+'GREEN' :0,
+'BLUE'  :0,
+'WARM'  :.004,
+'COOL'  :.008,
+'SCENIC':0,
+}
+
+E24 = {
+'NAME'  :'Clouds Roll Out',
+'GROUP' :'B1',
+'HOUR'  :0,
+'RED'   :0,
+'GREEN' :0,
+'BLUE'  :0,
+'WARM'  :.004,
+'COOL'  :.008,
+'SCENIC':0,
+}
 ################## AMBIENT SOUND GROUPS ######################
 
 A1 = [ # silence
