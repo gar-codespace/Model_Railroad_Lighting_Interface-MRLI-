@@ -56,7 +56,7 @@ class MRLI:
 # Start the interface
         model.get_menu_first_item()
         self.main_display.update_display(model.get_welcome_list())
-        self.sound.play_track(track_name=entities.WELCOME_CLIP)
+        self.sound.play_track(track_name=entities.EVENT_TRACK)
         lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
 
 ################ methods in main - await entities.UASYNCIO.gather ##################
@@ -147,6 +147,13 @@ class MRLI:
     def _cb_click(self, clicks):
         '''Encoder single click.'''
 
+        try: # Play the pause or unpaused sound clip
+            attrib = f'{entities.MACHINE_STATE}_select_clip'
+            display_content = getattr(states, attrib)() # IE states.animated_select_clip()
+            self.sound.play_track_now(track_name=entities.EVENT_TRACK)
+        except:
+            pass
+
         try:
             attrib = f'{entities.MACHINE_STATE}_click'
             display_content = getattr(states, attrib)() # IE states.welcome_click()
@@ -174,7 +181,7 @@ class MRLI:
         except:
             pass
 
-        self.sound.play_track_now(track_name=entities.STBY_TRACK)
+        self.sound.play_track_now(track_name=entities.EVENT_TRACK)
 
     def _cb_back_release(self, name, message):
         '''The 'back' button on the display module.'''

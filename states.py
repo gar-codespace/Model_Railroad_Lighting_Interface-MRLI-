@@ -27,7 +27,7 @@ entities.STANDBY_TOGGLE = States.WELCOME
 
 def _into_standby():
 
-    entities.STBY_TRACK = entities.STANDBY_IN_CLIP
+    entities.EVENT_TRACK = entities.STANDBY_IN_CLIP
 
     model.set_bank_values((0, 0, 0, 0, 0))
 
@@ -124,6 +124,11 @@ def effects_toggle():
 
 ########### MACHINE_STATE: ANIMATED
 
+
+def animated_select_clip():
+    '''Selects the paused sound clip.'''
+
+    entities.EVENT_TRACK = entities.PAUSE_CLIP
 
 def animated_click():
     '''Pause effect.'''
@@ -356,6 +361,10 @@ def edit_first_line():
 ########### MACHINE_STATE: PAUSED
 
 
+def paused_select_clip():
+
+    entities.EVENT_TRACK = entities.UNPAUSE_CLIP
+
 def paused_click():
     '''Unpause animated effect.'''
 
@@ -365,14 +374,13 @@ def paused_click():
 
     return model.get_status_list()
 
-
 ########### MACHINE_STATE: STANDBY
 
 
 def standby_toggle():
     '''Takes the machine out of standby.'''
 
-    entities.STBY_TRACK = entities.STANDBY_OUT_CLIP
+    entities.EVENT_TRACK = entities.STANDBY_OUT_CLIP
 
     effect = getattr(elements, entities.CURRENT_EFFECT[1])
 

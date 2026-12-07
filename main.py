@@ -13,7 +13,7 @@ import entities
 import controller
 
 
-async def main():
+async def interface():
 
     mrli = controller.MRLI()
     mrli.boot()
@@ -26,4 +26,4 @@ async def main():
                                       mrli.poll_the_controls(),
                                       )
 
-entities.UASYNCIO.run(main())
+entities.UASYNCIO.run(interface())

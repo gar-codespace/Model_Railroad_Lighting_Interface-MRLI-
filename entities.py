@@ -254,12 +254,12 @@ EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when chang
 ################## AUDIO SETTINGS ######################
 
 PAD_MIN = 2000 # Pad is the time between ambient sound (ms)
-PAD_MAX = 20000 # maximum time between ambient sounds (ms)
+PAD_MAX = 15000 # maximum time between ambient sounds (ms)
 WELCOME_CLIP = 'TRACK10'
 STANDBY_IN_CLIP = 'TRACK23'
 STANDBY_OUT_CLIP = 'TRACK09'
-PAUSE_CLIP = None
-UNPAUSE_CLIP = None
+PAUSE_CLIP = 'TRACK23'
+UNPAUSE_CLIP = 'TRACK09'
 
 
 ################## PROGRAM VARIABLES ######################
@@ -303,4 +303,5 @@ STEP_W  :int  = 0
 STEP_C  :int  = 0
 STEP_H:float  = 0.0 # Increment the hour
 
-TRACK  :dict  = None # current sound clip dictionary
+TRACK    :dict = None # current sound clip dictionary
+EVENT_TRACK:str = WELCOME_CLIP # Tracks played one time on event
