@@ -11,7 +11,7 @@ BLACK = {
 'EFFECT_NAME': 'All Off',
 'CLOCK_CYCLE': 250, # Duration of asyncio await in milliseconds. Can be different for each effect definition.
 'CLOCK_OFFSET':1, # Adjusts for asyncio overhead. Smaller = faster.
-'WAYPOINTS':   ['E01'],
+'WAYPOINTS':   ['W01'],
 'DURATION':    [0], # Real time minutes
 'RANDOM':      [0], # Decimal percent
 'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks
@@ -21,7 +21,7 @@ MAINT = {
 'EFFECT_NAME': 'Maintenance',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E02'],
+'WAYPOINTS':   ['W02'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 1, 1, 0, 1),
@@ -31,7 +31,7 @@ DAY = {
 'EFFECT_NAME': 'Daytime',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E15'],
+'WAYPOINTS':   ['W15'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 1, 1),
@@ -41,7 +41,7 @@ OVERCAST = {
 'EFFECT_NAME': 'Overcast',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E16'],
+'WAYPOINTS':   ['W16'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -51,7 +51,7 @@ TWILIGHT = {
 'EFFECT_NAME': 'Twlight',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E13'],
+'WAYPOINTS':   ['W25'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -61,7 +61,7 @@ NIGHT = {
 'EFFECT_NAME': 'Nighttime',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E03'],
+'WAYPOINTS':   ['W26'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'BANKS':       (1, 0, 1, 0, 1),
@@ -71,7 +71,7 @@ ALL_DAY = {
 'EFFECT_NAME': 'A Complete Day',
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':.860,
-'WAYPOINTS':   ['E03','E04','E05','E06','E07','E08','E09','E10','E11','E12','E13','E14'],
+'WAYPOINTS':   ['W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14'],
 'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
 'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
 'BANKS':       (1, 0, 1, 1, 1),
@@ -81,7 +81,7 @@ STORMY = {
 'EFFECT_NAME': 'A Stormy Night',
 'CLOCK_CYCLE': 8,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E17','E18','E19','E20'],
+'WAYPOINTS':   ['W17','W18','W19','W20'],
 'DURATION':    [  1.0,  1.2,  1.0,  1.2],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [0, 0, 0, 0, 1],
@@ -91,7 +91,7 @@ CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'CLOCK_CYCLE': 25,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['E21','E22','E23','E24'],
+'WAYPOINTS':   ['W21','W22','W23','W24'],
 'DURATION':    [  4.0,  2.5,  2.9,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'BANKS':       [1, 0, 1, 1, 1],
@@ -99,7 +99,7 @@ CLOUDY = {
 
 ################## LIGHTING EFFECT WAYPOINTS ######################
 
-E01 = {
+W01 = {
 'NAME'  :'Black',
 'GROUP' :'A1', # Sound clip group
 'HOUR'  :0, # Time of day if used
@@ -111,7 +111,7 @@ E01 = {
 'SCENIC':0, # Toggle
 }
 
-E02 = {
+W02 = {
 'NAME'  :'Very Bright',
 'GROUP' :'A1',
 'RED'   :0,
@@ -123,7 +123,7 @@ E02 = {
 'SCENIC':1,
 }
 
-E03 = {
+W03 = {
 'NAME'  :'23:00',
 'GROUP' :'D1',
 'HOUR'  :23,
@@ -135,7 +135,7 @@ E03 = {
 'SCENIC':1,
 }
 
-E04 = {
+W04 = {
 'NAME'  :'01:00',
 'GROUP' : 'D1',
 'HOUR'  :1,
@@ -147,7 +147,7 @@ E04 = {
 'SCENIC':1,
 }
 
-E05 = {
+W05 = {
 'NAME'  :'03:00',
 'GROUP' :'D1',
 'HOUR'  :3,
@@ -159,7 +159,7 @@ E05 = {
 'SCENIC':1,
 }
 
-E06 = {
+W06 = {
 'NAME'  :'05:00',
 'GROUP' :'C1',
 'HOUR'  :5,
@@ -171,7 +171,7 @@ E06 = {
 'SCENIC':1,
 }
 
-E07 = {
+W07 = {
 'NAME'  :'07:00',
 'GROUP' :'B1',
 'HOUR'  :7,
@@ -183,7 +183,7 @@ E07 = {
 'SCENIC':1,
 }
 
-E08 = {
+W08 = {
 'NAME'  :'09:00',
 'GROUP' :'B1',
 'HOUR'  :9,
@@ -195,7 +195,7 @@ E08 = {
 'SCENIC':0,
 }
 
-E09 = {
+W09 = {
 'NAME'  :'11:00',
 'GROUP' :'B1',
 'HOUR'  :11,
@@ -207,7 +207,7 @@ E09 = {
 'SCENIC':0,
 }
 
-E10 = {
+W10 = {
 'NAME'  :'13:00',
 'GROUP' :'B1',
 'HOUR'  :.0, 
@@ -219,7 +219,7 @@ E10 = {
 'SCENIC':0,
 }
 
-E11 = {
+W11 = {
 'NAME'  :'15:00',
 'GROUP' :'B1',
 'HOUR'  :15,
@@ -231,7 +231,7 @@ E11 = {
 'SCENIC':0,
 }
 
-E12 = {
+W12 = {
 'NAME'  :'17:00',
 'GROUP' :'C1',
 'HOUR'  :17,
@@ -243,7 +243,7 @@ E12 = {
 'SCENIC':1,
 }
 
-E13 = {
+W13 = {
 'NAME'  :'19:00',
 'GROUP' :'C1',
 'HOUR'  :19,
@@ -255,7 +255,7 @@ E13 = {
 'SCENIC':1,
 }
 
-E14 = {
+W14 = {
 'NAME'  :'21:00',
 'GROUP' :'D1',
 'HOUR'  :21,
@@ -267,7 +267,7 @@ E14 = {
 'SCENIC':1,
 }
 
-E15 = {
+W15 = {
 'NAME'  :'Midday',
 'GROUP' :'B1',
 'HOUR'  :0,
@@ -279,7 +279,7 @@ E15 = {
 'SCENIC':0,
 }
 
-E16 = {
+W16 = {
 'NAME'  :'Overcast',
 'GROUP' :'B1',
 'HOUR'  :0,
@@ -291,8 +291,8 @@ E16 = {
 'SCENIC':0,
 }
 
-E17 = {
-'NAME'  :'Stormy',
+W17 = {
+'NAME'  :'A Stormy Night',
 'GROUP' :'E1',
 'HOUR'  :0,
 'RED'   :0,
@@ -303,8 +303,8 @@ E17 = {
 'SCENIC':1,
 }
 
-E18 = {
-'NAME'  :'Clearing',
+W18 = {
+'NAME'  :'Clearing Skies',
 'GROUP' :'E1',
 'HOUR'  :0,
 'RED'   :0,
@@ -315,7 +315,7 @@ E18 = {
 'SCENIC':1,
 }
 
-E19 = {
+W19 = {
 'NAME'  :'Clear Skies',
 'GROUP' : 'E1',
 'HOUR'  :0,
@@ -327,7 +327,7 @@ E19 = {
 'SCENIC':1,
 }
 
-E20 = {
+W20 = {
 'NAME'  :'Clouds Roll In',
 'GROUP' : 'E1',
 'HOUR'  :0,
@@ -339,7 +339,7 @@ E20 = {
 'SCENIC':1,
 }
 
-E21 = {
+W21 = {
 'NAME'  :'Clear Skies',
 'GROUP' :'B1',
 'HOUR'  :0,
@@ -351,7 +351,7 @@ E21 = {
 'SCENIC':0,
 }
 
-E22 = {
+W22 = {
 'NAME'  :'Clouds Roll In',
 'GROUP' :'B1',
 'HOUR'  :0,
@@ -363,8 +363,8 @@ E22 = {
 'SCENIC':0,
 }
 
-E23 = {
-'NAME'  :'Cloudy',
+W23 = {
+'NAME'  :'A Cloudy Day',
 'GROUP' :'B1',
 'HOUR'  :0,
 'RED'   :0,
@@ -375,7 +375,7 @@ E23 = {
 'SCENIC':0,
 }
 
-E24 = {
+W24 = {
 'NAME'  :'Clouds Roll Out',
 'GROUP' :'B1',
 'HOUR'  :0,
@@ -385,6 +385,30 @@ E24 = {
 'WARM'  :.004,
 'COOL'  :.008,
 'SCENIC':0,
+}
+
+W25 = {
+'NAME'  :'Twlight',
+'GROUP' :'C1',
+'HOUR'  :19,
+'RED'   :.006,
+'GREEN' :.004,
+'BLUE'  :0.00,
+'WARM'  :.005,
+'COOL'  :0.00,
+'SCENIC':1,
+}
+
+W26 = {
+'NAME'  :'Nighttime',
+'GROUP' :'D1',
+'HOUR'  :23,
+'RED'   :0.00,
+'GREEN' :0.00,
+'BLUE'  :.001,
+'WARM'  :0.00,
+'COOL'  :.001,
+'SCENIC':1,
 }
 ################## AMBIENT SOUND GROUPS ######################
 

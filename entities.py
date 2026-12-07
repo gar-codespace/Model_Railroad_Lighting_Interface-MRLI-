@@ -212,21 +212,24 @@ DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
 
 ########### MACHINE_STATE: EFFECTS
-EFFECTS_MENU = {# Name            Definition   Index
-             0: ('Maintenance',   'MAINT',0),
-             1: ('Daytime',       'DAY',        0),
-             2: ('Overcast',      'OVERCAST',   0),
-             3: ('Twilight',      'TWILIGHT',    0),
-             4: ('Nightime',      'NIGHT',      0),
-             5: ('11PM',          'ALL_DAY',    0),
-             6: ('3AM',           'ALL_DAY',    2),
-             7: ('7AM',           'ALL_DAY',    4),
-             8: ('11AM',          'ALL_DAY',    6),
-             9: ('3PM',           'ALL_DAY',    8),
-            10: ('7PM',           'ALL_DAY',   10),
-            11: ('A Cloudy Day',  'CLOUDY',     0),
-            12: ('A Stormy Night','STORMY',     0),
-            }
+# EFFECTS_MENU = {# Name            Definition   Index
+#              0: ('Maintenance',   'MAINT',0),
+#              1: ('Daytime',       'DAY',        0),
+#              2: ('Overcast',      'OVERCAST',   0),
+#              3: ('Twilight',      'TWILIGHT',    0),
+#              4: ('Nightime',      'NIGHT',      0),
+#              5: ('11PM',          'ALL_DAY',    0),
+#              6: ('3AM',           'ALL_DAY',    2),
+#              7: ('7AM',           'ALL_DAY',    4),
+#              8: ('11AM',          'ALL_DAY',    6),
+#              9: ('3PM',           'ALL_DAY',    8),
+#             10: ('7PM',           'ALL_DAY',   10),
+#             11: ('A Cloudy Day',  'CLOUDY',     0),
+#             12: ('A Stormy Night','STORMY',     0),
+#             }
+
+EFFECTS_MENU:dict = {}
+MENU_ITEMS = (('MAINT',0), ('DAY',0), ('OVERCAST',0), ('TWILIGHT',0), ('NIGHT',0), ('ALL_DAY',0), ('ALL_DAY',2), ('ALL_DAY',4), ('ALL_DAY',6), ('ALL_DAY',8), ('ALL_DAY',10), ('CLOUDY',2), ('STORMY',0))
 
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
 EFFECTS_MENU_STATIC_SYMBOL = '|'
@@ -274,7 +277,7 @@ LOGGING_MESSAGE.append(f'Version: {__version__}')
 
 EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect.
 EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item().
-CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
+# CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
 WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
