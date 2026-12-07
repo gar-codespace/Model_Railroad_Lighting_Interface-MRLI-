@@ -179,13 +179,16 @@ def animated_run_vfx():
     '''Visual effects run in this state.'''
 
 def animated_first_line():
-    '''The first line of the status screen is the time or waypoint name.'''
+    '''The first line of the status screen is the time or effect or waypoint name.'''
     '''Can't import datetime for some reason.'''
 
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
     line_format = f'^{char_per_row}s' # Center on screen
+
+    # name = entities.EFFECT['EFFECT_NAME'] # Either one can be used.
+    name = entities.WAYPOINT["NAME"]
     
-    text = f'{entities.EFFECT['EFFECT_NAME']:{line_format}}'
+    text = f'{name:{line_format}}'
 
     if entities.WAYPOINT['HOUR'] != 0:
 
@@ -269,7 +272,7 @@ def static_play_sound():
     '''Sound FX clips play in this state.'''
 
 def static_first_line():
-    '''The first line of the status screen is the waypoint name.'''
+    '''The first line of the status screen is the effect name.'''
 
     name = entities.CURRENT_EFFECT[0]
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
@@ -349,7 +352,7 @@ def edit_play_sound():
     '''Sound FX clips play in this state.'''
 
 def edit_first_line():
-    '''The first line of the status screen is the waypoint name.'''
+    '''The first line of the status screen is the effect name.'''
 
     name = entities.CURRENT_EFFECT[0]
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']

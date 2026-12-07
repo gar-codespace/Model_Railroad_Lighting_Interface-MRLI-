@@ -240,7 +240,7 @@ STATIC_RECT = [0, 'y', 128, 12, 1]
 ########### MACHINE_STATE: EDIT
 EDIT_ROUNDING_VALUE = 4
 EDIT_SCREEN_ITEMS = [
-                 'WP_NAME',
+                 'first line',
                  'RED',
                  'GREEN',
                  'BLUE',
@@ -272,36 +272,35 @@ LOGGING_MESSAGE:list = []
 LOGGING_MESSAGE.append(f'Project: {__project__}')
 LOGGING_MESSAGE.append(f'Version: {__version__}')
 
-EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect
-EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item()
+EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect.
+EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item().
 CURRENT_EFFECT = EFFECTS_MENU[EFFECTS_HILIGHTED_EFFECT] # Also used as the default effect.
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
 WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
-WAYPOINT_TIME  = 0 # Time the waypoint actually ran (seconds)
+WAYPOINT_TIME  = 0 # Time the waypoint actually ran (seconds).
 
-EFFECT  :dict = None # The current effect definition dictionary
-WAYPOINT:dict = None # The current waypoint dictionary
+EFFECT  :dict = None # The current effect definition dictionary.
+WAYPOINT:dict = None # The current waypoint dictionary.
 
-CLOCK_CYCLE   = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time
-CUR_WP  :int  = None
-NEXT_WP :int  = 0 # Index of the next waypoint
-WP_NAME :str  = 'Current Waypoint Name'
-HOUR  :float  = 0.0 # Fast time clock display
-SCENIC  :int  = 1
-WP_DUR  :int  = 1
+CLOCK_CYCLE   = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time.
+CUR_WP  :int  = None # Current waypoint (index).
+NEXT_WP :int  = 0 # Index of the next waypoint.
+HOUR  :float  = 0.0 # Fast time clock display.
+SCENIC  :int  = 1 # The scenic lights are on or off.
+WP_DUR  :int  = 1 # Waypoint duration (number of cycles).
  
 RED     :int  = 32500 # PWM value
 GREEN   :int  = 32500
 BLUE    :int  = 32500
 WARM    :int  = 32500
 COOL    :int  = 32500
-STEP_R  :int  = 0 # How much in pwm steps does each color change per CLOCK_CYCLE. pos or neg
-STEP_G  :int  = 0 # Increment a color
+STEP_R  :int  = 0 # How much in pwm steps does each color change per CLOCK_CYCLE.
+STEP_G  :int  = 0 # Can be positive, negative or zero.
 STEP_B  :int  = 0
 STEP_W  :int  = 0
 STEP_C  :int  = 0
-STEP_H:float  = 0.0 # Increment the hour
+STEP_H:float  = 0.0 # Increment the hour.
 
-TRACK    :dict = None # current sound clip dictionary
-EVENT_TRACK:str = WELCOME_CLIP # Tracks played one time on event
+TRACK    :dict = None # current sound clip dictionary.
+EVENT_TRACK:str = WELCOME_CLIP # Track played one time on event.
