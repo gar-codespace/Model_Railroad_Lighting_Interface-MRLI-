@@ -55,7 +55,6 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
 
     entities.STEP_H = 0
     entities.WP_DUR = dur / entities.DEFAULT_CYCLE
-    entities.SCENIC = finish['SCENIC']
 
     model.set_bank_values(banks)
     _set_color_values(start)

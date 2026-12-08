@@ -13,7 +13,7 @@ import entities
 import controller
 
 
-async def interface():
+def interface():
 
     mrli = controller.MRLI()
     mrli.boot()

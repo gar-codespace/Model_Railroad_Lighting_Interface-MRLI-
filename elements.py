@@ -1,8 +1,7 @@
 '''
 Model Railroad Lighting Interface (MRLI)
-The elements and groups of elements that make up all the effects.
+Elements organized into groups make up all the effects.
 Lighting effect waypoints are combined into an effect definition.
-Sound groups are made from the clips in AMBIENCE.
 '''
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
@@ -390,7 +389,7 @@ W24 = {
 W25 = {
 'NAME'  :'Twlight',
 'GROUP' :'C1',
-'HOUR'  :19,
+'HOUR'  :0,
 'RED'   :.006,
 'GREEN' :.004,
 'BLUE'  :0.00,
@@ -402,7 +401,7 @@ W25 = {
 W26 = {
 'NAME'  :'Nighttime',
 'GROUP' :'D1',
-'HOUR'  :23,
+'HOUR'  :0,
 'RED'   :0.00,
 'GREEN' :0.00,
 'BLUE'  :.001,

@@ -17,6 +17,7 @@ from random import randint as RANDINT
 import utime as UTIME
 import framebuf as FRAMEBUF
 import uasyncio as UASYNCIO
+# Hardwrae driver libraries are imported by the hardware interface.
 
 
 ################## HARDWARE ######################
@@ -185,7 +186,7 @@ BUTTON_0 = {
             }
 
 
-################## SOFTWARE CONSTANTS ######################
+################## PROGRAM CONSTANTS ######################
 
 ################## DISPLAY SETTINGS ######################
 
@@ -212,23 +213,7 @@ DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
 
 ########### MACHINE_STATE: EFFECTS
-# EFFECTS_MENU = {# Name            Definition   Index
-#              0: ('Maintenance',   'MAINT',0),
-#              1: ('Daytime',       'DAY',        0),
-#              2: ('Overcast',      'OVERCAST',   0),
-#              3: ('Twilight',      'TWILIGHT',    0),
-#              4: ('Nightime',      'NIGHT',      0),
-#              5: ('11PM',          'ALL_DAY',    0),
-#              6: ('3AM',           'ALL_DAY',    2),
-#              7: ('7AM',           'ALL_DAY',    4),
-#              8: ('11AM',          'ALL_DAY',    6),
-#              9: ('3PM',           'ALL_DAY',    8),
-#             10: ('7PM',           'ALL_DAY',   10),
-#             11: ('A Cloudy Day',  'CLOUDY',     0),
-#             12: ('A Stormy Night','STORMY',     0),
-#             }
 
-EFFECTS_MENU:dict = {}
 MENU_ITEMS = (('MAINT',0), ('DAY',0), ('OVERCAST',0), ('TWILIGHT',0), ('NIGHT',0), ('ALL_DAY',0), ('ALL_DAY',2), ('ALL_DAY',4), ('ALL_DAY',6), ('ALL_DAY',8), ('ALL_DAY',10), ('CLOUDY',2), ('STORMY',0))
 
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
@@ -243,7 +228,7 @@ STATIC_RECT = [0, 'y', 128, 12, 1]
 ########### MACHINE_STATE: EDIT
 EDIT_ROUNDING_VALUE = 4
 EDIT_SCREEN_ITEMS = [
-                 'first line',
+                 'place holder',
                  'RED',
                  'GREEN',
                  'BLUE',
@@ -266,7 +251,10 @@ UNPAUSE_CLIP = 'TRACK09'
 
 
 ################## PROGRAM VARIABLES ######################
-'''These values are changed by the program as it runs.'''
+'''These values are created by or changed by the program as it runs.'''
+
+EFFECTS_MENU:dict = {} # Created on startup by model.make_effects_menu().
+EFFECTS_MENU_FIRST_ITEM:int # Calculated on startup by model.get_menu_first_item().
 
 MACHINE_STATE:str  = None
 STANDBY_TOGGLE:str = None
@@ -274,8 +262,7 @@ STANDBY_TOGGLE:str = None
 LOGGING_MESSAGE:list = []
 
 EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect.
-EFFECTS_MENU_FIRST_ITEM:int # calculated on startup by model.get_menu_first_item().
-CURRENT_EFFECT:tuple = None
+CURRENT_EFFECT:tuple = None # A tuple from the effects menu.
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
 WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
@@ -288,7 +275,6 @@ CLOCK_CYCLE   = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time.
 CUR_WP  :int  = None # Current waypoint (index).
 NEXT_WP :int  = 0 # Index of the next waypoint.
 HOUR  :float  = 0.0 # Fast time clock display.
-SCENIC  :int  = 1 # The scenic lights are on or off.
 WP_DUR  :int  = 1 # Waypoint duration (number of cycles).
  
 RED     :int  = 32500 # PWM value

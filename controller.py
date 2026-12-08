@@ -67,7 +67,7 @@ class MRLI:
 
     def run_lighting_effect(self):
 
-        while True:
+        while(True):
 
             try: # set next waypoint only for animated effects
                 attrib = f'{entities.MACHINE_STATE}_set_next_waypoint'
@@ -88,11 +88,9 @@ class MRLI:
             await entities.UASYNCIO.sleep_ms(entities.CLOCK_CYCLE)
 
     def run_ambient_effect(self):
-        '''
-        Ambient sound clips play when the state is ANIMATED, STATIC, or EDIT.
-        '''
+        '''Ambient sound clips play when the state is ANIMATED, STATIC, or EDIT.'''
 
-        while True:
+        while(True):
 
             try: # Play a sound clip
                 attrib = f'{entities.MACHINE_STATE}_play_sound'
@@ -150,7 +148,7 @@ class MRLI:
     def _cb_click(self, clicks):
         '''Encoder single click.'''
 
-        try: # Play the pause or unpaused sound clip
+        try: # Plays either the pause or unpaused sound clip
             attrib = f'{entities.MACHINE_STATE}_select_clip'
             display_content = getattr(states, attrib)() # IE states.animated_select_clip()
             self.sound.play_track_now(track_name=entities.EVENT_TRACK)
@@ -178,8 +176,8 @@ class MRLI:
         '''The 'confirm' button on the display module toggles standby.'''
 
         try:
-            attrib = f'{entities.MACHINE_STATE}_toggle' # IE states.standby_toggle()
-            display_content = getattr(states, attrib)()
+            attrib = f'{entities.MACHINE_STATE}_toggle'
+            display_content = getattr(states, attrib)() # IE states.standby_toggle()
             self.main_display.update_display(display_content)
         except:
             pass
