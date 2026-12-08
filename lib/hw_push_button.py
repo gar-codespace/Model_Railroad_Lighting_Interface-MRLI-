@@ -61,15 +61,15 @@ class Button:
     self._current_debounced_state = pin.value()
     self._last_check_tick = entities.UTIME.ticks_ms()
 # IRQ polling
-    self.debounce_threshold = params['DEBOUNCE_TIME'] / entities.DEFAULT_CYCLE
+    self.debounce_threshold = params['DEBOUNCE_TIME'] / params['ASYNC_CYCLE']
     self._tick_increment = 0
     self._tick_count = 0
 # Parsing logic
-    self.multi_threshold = params['MULTI_TIME'] / entities.DEFAULT_CYCLE
+    self.multi_threshold = params['MULTI_TIME'] / params['ASYNC_CYCLE']
     self._multi_count:int = 0
     self._multi_tick:int = 0
     self._press_count:int = 0
-    self.long_threshold = params['LONG_TIME'] / entities.DEFAULT_CYCLE
+    self.long_threshold = params['LONG_TIME'] / params['ASYNC_CYCLE']
     self._long_count:int = 0
     self._long_tick:int = 0
 

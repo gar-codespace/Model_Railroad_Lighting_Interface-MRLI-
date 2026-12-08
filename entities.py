@@ -69,6 +69,11 @@ PICO_PIN = {
         'LED':'LED',
         }
 
+################## TIME BASE ######################
+
+FAST_TIME_CLOCK = 8 # used in model railroading to 'scale' time.
+DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
+
 ################## SERIAL COMMUNICATION PROTOCOLS ######################
 
 I2C_0 = {
@@ -177,6 +182,7 @@ BUTTON_0 = {
             'MODE': 'IN',
             'PULL': 'PULL_UP',
             'IRQ_TRIGGER':True, # False for asyncio trigger
+            'ASYNC_CYCLE':DEFAULT_CYCLE,
             'DEBOUNCE_TIME':40,
             'MULTI_TIME':350,
             'LONG_TIME':800,
@@ -202,10 +208,6 @@ MAIN_FORMAT =  {
                 'Y_OFFSET': 2, # Pixels
                 }
 
-################## TIME BASE ######################
-
-FAST_TIME_CLOCK = 8 # used in model railroading to compress time.
-DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 
 # ################## NAVIGATION ######################
 
