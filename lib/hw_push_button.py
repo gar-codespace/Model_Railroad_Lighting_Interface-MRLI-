@@ -6,7 +6,6 @@ Catches single release, multi release and long press.
 Button actions are triggered by either:
 a) an IRQ event: 'IRQ_TRIGGER':True
 b) continuous polling: 'IRQ_TRIGGER':False
-Moved imports to entities.
 
 params:
 BUTTON_0 = {

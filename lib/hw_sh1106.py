@@ -1,8 +1,7 @@
 '''
 Model Railroad Lighting Interface (MRLI)
 
-Hardware library for an SH1106 OLED, I2C interface
-Imports moved to entities.
+Hardware library for an SH1106 OLED, I2C interface.
 
 params:
 OLED_0 = {
@@ -19,8 +18,8 @@ OLED_0 = {
         'EXTERNAL_VCC':False,
         }
 '''
-__author__ = 'https://github.com/CrispStrobe/sh1106-py'
-__refactor__ = 'Greg Ritacco'
+__fork__ = 'https://github.com/CrispStrobe/sh1106-py'
+__author__ = 'Greg Ritacco'
 
 import entities
 

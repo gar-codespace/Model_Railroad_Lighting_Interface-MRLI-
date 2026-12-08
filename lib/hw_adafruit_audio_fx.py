@@ -29,7 +29,6 @@ SB_0 = {
 __fork__ = 'https://github.com/mmabey/Adafruit_Soundboard_uPy/tree/master'
 __author__ = 'Greg Ritacco'
 
-
 import entities
 
 

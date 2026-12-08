@@ -2,8 +2,7 @@
 Model Railroad Lighting Interface (MRLI)
 
 Hardware library for the rotary encoder.
-Rolled up rotary_encoder_rp2.py into this file
-Move imports to entities
+Rolled up rotary_encoder_rp2.py into this file.
 
 params:
 ENCODER_0 = {
@@ -22,7 +21,7 @@ ENCODER_0 = {
 '''
 
 __fork__ = 'https://github.com/TTitanUA/micropython_rotary_encoder/tree/main'
-__refactor__ = 'Greg Ritacco'
+__author__ = 'Greg Ritacco'
 
 import entities
 

@@ -150,7 +150,7 @@ class MRLI:
 
         try: # Plays either the pause or unpaused sound clip
             attrib = f'{entities.MACHINE_STATE}_select_clip'
-            display_content = getattr(states, attrib)() # IE states.animated_select_clip()
+            getattr(states, attrib)() # IE states.animated_select_clip()
             self.sound.play_track_now(track_name=entities.EVENT_TRACK)
         except:
             pass
