@@ -27,6 +27,7 @@ import uasyncio as UASYNCIO
 LED = PIN('LED', PIN.OUT)
 PWM_FREQ = 480
 PWM_STEPS = 65535 # 2**16 - 1
+DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 
 ################## RASPI PICO PIN ASSIGNMENTS ######################
 
@@ -68,11 +69,6 @@ PICO_PIN = {
         'RESERVED':24, # WiFi
         'LED':'LED',
         }
-
-################## TIME BASE ######################
-
-FAST_TIME_CLOCK = 8 # used in model railroading to 'scale' time.
-DEFAULT_CYCLE = 20 # milliseconds used for awaits ETC
 
 ################## SERIAL COMMUNICATION PROTOCOLS ######################
 
@@ -182,7 +178,7 @@ BUTTON_0 = {
             'MODE': 'IN',
             'PULL': 'PULL_UP',
             'IRQ_TRIGGER':True, # False for asyncio trigger
-            'ASYNC_CYCLE':DEFAULT_CYCLE,
+            'ASYNC_CYCLE':DEFAULT_CYCLE, # Milliseconds.
             'DEBOUNCE_TIME':40,
             'MULTI_TIME':350,
             'LONG_TIME':800,
@@ -193,6 +189,8 @@ BUTTON_0 = {
 
 
 ################## PROGRAM CONSTANTS ######################
+
+FAST_TIME_CLOCK = 8 # used in model railroading to 'scale' time.
 
 ################## DISPLAY SETTINGS ######################
 

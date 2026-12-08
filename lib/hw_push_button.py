@@ -13,6 +13,7 @@ BUTTON_0 = {
             'MODE': 'IN',
             'PULL': 'PULL_UP',
             'IRQ_TRIGGER':True, # False for asyncio trigger
+            'ASYNC_CYCLE':DEFAULT_CYCLE, # Milliseconds.
             'DEBOUNCE_TIME':40,
             'MULTI_TIME':350,
             'LONG_TIME':800,
