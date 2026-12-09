@@ -104,7 +104,7 @@ def make_effects_menu():
         effects_menu[index] = (waypoint['NAME'], item[0], item[1])
 
     entities.EFFECTS_MENU = effects_menu
-    # entities.CURRENT_EFFECT = effects_menu[entities.EFFECTS_HILIGHTED_EFFECT]
+    entities.CURRENT_EFFECT = effects_menu[entities.EFFECTS_HILIGHTED_EFFECT]
 
 def get_menu_first_item():
     '''Abstracted to adjust for effects menu layout changes.'''

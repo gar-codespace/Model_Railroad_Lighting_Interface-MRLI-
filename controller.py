@@ -176,8 +176,8 @@ class MRLI:
         '''The 'confirm' button on the display module toggles standby.'''
 
         try:
-            attrib = f'{entities.MACHINE_STATE}_toggle'
-            display_content = getattr(states, attrib)() # IE states.standby_toggle()
+            attrib = f'{entities.MACHINE_STATE}_toggle_standby'
+            display_content = getattr(states, attrib)() # IE states.standby_toggle_standby()
             self.main_display.update_display(display_content)
         except:
             pass

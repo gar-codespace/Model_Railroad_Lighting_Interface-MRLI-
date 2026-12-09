@@ -56,7 +56,7 @@ def welcome_click():
 
     return model.get_effects_list()
 
-def welcome_toggle():
+def welcome_toggle_standby():
     '''Puts machine in standby.'''
 
     entities.MACHINE_STATE = States.EFFECTS
@@ -113,7 +113,7 @@ def effects_get_hilight():
 
     return rect
 
-def effects_toggle():
+def effects_toggle_standby():
     '''Puts machine in standby.'''
 
     _into_standby()
@@ -164,7 +164,7 @@ def animated_set_next_waypoint():
 
         entities.WAYPOINT_START = entities.UTIME.time()
 
-def animated_toggle():
+def animated_toggle_standby():
     '''Puts machine in standby.'''
 
     _into_standby()
@@ -252,7 +252,7 @@ def static_get_hilight():
 def static_get_underscore():
     '''Underscore the first line where appropriate.'''
 
-def static_toggle():
+def static_toggle_standby():
     '''Puts machine in standby.'''
 
     _into_standby()
@@ -331,7 +331,7 @@ def edit_get_hilight():
 def edit_get_underscore():
     '''Underscore the first line where appropriate.'''
 
-def edit_toggle():
+def edit_toggle_standby():
     '''Puts machine in standby.'''
 
     _into_standby()
@@ -378,7 +378,7 @@ def paused_click():
 ########### MACHINE_STATE: STANDBY
 
 
-def standby_toggle():
+def standby_toggle_standby():
     '''Takes the machine out of standby.'''
 
     entities.EVENT_TRACK = entities.STANDBY_OUT_CLIP
