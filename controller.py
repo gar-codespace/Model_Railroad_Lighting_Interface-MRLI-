@@ -190,10 +190,8 @@ class MRLI:
     def _cb_bank_release(self, name, message):
         '''The scenic and 5 LED bank buttons.'''
 
-        index = entities.CURRENT_EFFECT[2]
-
         try:
             attrib = f'{entities.MACHINE_STATE}_bank' # IE states.edit_bank(name, index)
-            getattr(states, attrib)(name, index)
+            getattr(states, attrib)(name)
         except:
             pass

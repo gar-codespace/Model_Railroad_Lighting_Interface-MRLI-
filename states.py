@@ -259,13 +259,12 @@ def static_toggle():
 
     return model.get_empty_list()
 
-def static_bank(name, index):
+def static_bank(name):
     '''Toggles the named LED bank on or off.'''
 
     relay = f'{name}_R'
 
     entities.PIN(entities.PICO_PIN[relay]).toggle()
-    entities.SINGLES[name][index] = entities.PIN(entities.PICO_PIN[relay]).value()
 
 def static_play_sound():
     '''Sound FX clips play in this state.'''
@@ -339,13 +338,12 @@ def edit_toggle():
 
     return model.get_empty_list()
 
-def edit_bank(name, index):
+def edit_bank(name):
     '''Toggles the named LED bank on or off.'''
 
     relay = f'{name}_R'
 
     entities.PIN(entities.PICO_PIN[relay]).toggle()
-    entities.SINGLES[name][index] = entities.PIN(entities.PICO_PIN[relay]).value()
 
 def edit_play_sound():
     '''Sound FX clips play in this state.'''
@@ -375,6 +373,7 @@ def paused_click():
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_status_list()
+
 
 ########### MACHINE_STATE: STANDBY
 
