@@ -1,7 +1,8 @@
 '''
 Model Railroad Lighting Interface (MRLI)
-The display driver library is specified in the parameters dictionary.
-The sound driver library is specified in the parameters dictionary.
+
+The display driver library is specified its parameters dictionary.
+The sound driver library is specified its parameters dictionary.
 '''
 
 import entities
@@ -96,6 +97,7 @@ SB_0 = {
        'MAKE': 'Adafruit',
        'MODEL': 'Sound FX Board',
        'DRIVER': 'hw_adafruit_audio_fx',
+       'FORMAT': 'ADAFRUIT',
        'SIZE':'16mB',
        'BUS':'UART',
        'WAIT':50,
@@ -115,7 +117,7 @@ class Sound:
     # Make the bus type specified in params[BUS]
         attr = f'get_{com['TYPE']}'
         bus = getattr(model, attr)(com)
-    # For this board there is a reset pin, but not always
+    # For the Adafruit SFX board there is a reset pin, but not always
         reset = None
         if params['RESET']:
             reset = entities.PIN(entities.PICO_PIN['RESET'], entities.PIN.IN)

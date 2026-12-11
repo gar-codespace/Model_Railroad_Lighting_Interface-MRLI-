@@ -1,5 +1,6 @@
 '''
 Model Railroad Lighting Interface (MRLI)
+
 These are the functions called from run_lighting_effect and run_ambient_effect in controller.MRLI.
 '''
 
@@ -159,8 +160,8 @@ def animated_set_next_waypoint():
         lighting.set_up_lighting()
 
         entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
-        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['NAME']}')
-        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.WAYPOINT['GROUP']}')
+        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
+        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
 
         entities.WAYPOINT_START = entities.UTIME.time()
 

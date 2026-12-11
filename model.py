@@ -1,5 +1,6 @@
 '''
 Model Railroad Lighting Interface (MRLI)
+
 The push button driver library is specified in the parameters dictionary.
 The rotary encoder driver library is specified in the parameters dictionary.
 '''
@@ -107,7 +108,6 @@ def make_effects_menu():
         effects_menu[index] = (name, item[0], item[1])
 
     entities.EFFECTS_MENU = effects_menu
-    entities.CURRENT_EFFECT = effects_menu[entities.EFFECTS_HILIGHTED_EFFECT]
 
 def get_menu_first_item():
     '''Abstracted to adjust for effects menu layout changes.'''

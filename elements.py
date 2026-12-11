@@ -1,20 +1,22 @@
 '''
 Model Railroad Lighting Interface (MRLI)
+
 Lighting effect waypoints are grouped into effect definitions.
+Ambient sound tracks are grouped into ambient sound groups.
 '''
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
 
 BLACK = {
-'EFFECT_NAME': 'All Off',
-'USE_NAME':    True, # Use the effect name in the effects menu
+'EFFECT_NAME': 'All Off', # A display item.
+'USE_NAME':    True, # Use EFFECT_NAME (True) or NAMES[index] (False) in the effects menu.
 'CLOCK_CYCLE': 250, # Duration of asyncio await in milliseconds. Can be different for each effect definition.
 'CLOCK_OFFSET':1, # Adjusts for asyncio overhead. Smaller = faster.
 'WAYPOINTS':   ['W01'],
-'DURATION':    [0], # Real time minutes
-'RANDOM':      [0], # Decimal percent
-'NAMES':       ['Black'],
-'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks
+'DURATION':    [0], # Real time minutes.
+'RANDOM':      [0], # Decimal percent.
+'NAMES':       ['Black'], # Display items.
+'BANKS':       (0, 0, 0, 0, 0), # The 5 rgbwc led banks are on (1) or off (0).
 }
 
 MAINT = {
@@ -86,7 +88,7 @@ ALL_DAY = {
 'EFFECT_NAME': 'A Complete Day',
 'USE_NAME':    False, # Use an entry from the NAMES row
 'CLOCK_CYCLE': 250,
-'CLOCK_OFFSET':.860,
+'CLOCK_OFFSET':.859,
 'WAYPOINTS':   [  'W03',  'W05',  'W07',  'W09',  'W11',  'W13'],
 'DURATION':    [    240,    240,    240,    240,    240,    240],
 'RANDOM':      [     .0,     .0,     .0,     .0,     .0,     .0],
@@ -94,19 +96,6 @@ ALL_DAY = {
 'NAMES':       ['23:00','03:00','07:00','11:00','15:00','19:00'],
 'BANKS':       (1, 0, 1, 1, 1),
 }
-
-# ALL_DAY = {
-# 'EFFECT_NAME': 'A Complete Day',
-# 'USE_NAME':    False, # Use an entry from the NAMES row
-# 'CLOCK_CYCLE': 250,
-# 'CLOCK_OFFSET':.860,
-# 'WAYPOINTS':   ['W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14'],
-# 'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
-# 'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
-# 'GROUPS':      [ 'D1', 'D1', 'D1', 'C1', 'B1', 'B1', 'B1', 'B1', 'B1', 'C1', 'C1', 'D1'],
-# 'NAMES':       ['23:00','01:00','03:00','05:00','07:00','09:00','11:00','13:00','15:00','17:00','19:00','21:00'],
-# 'BANKS':       (1, 0, 1, 1, 1),
-# }
 
 CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
@@ -137,7 +126,7 @@ STORMY = {
 ################## LIGHTING EFFECT WAYPOINTS ######################
 
 W01 = {
-'DESC'  :'Black',
+'DESC'  :'Black', # Brief description, used in logging.
 'HOUR'  :0, # Time of day if used
 'RED'   :0, # Decinmal percent
 'GREEN' :0,
@@ -180,19 +169,8 @@ W05 = {
 'SCENIC':1,
 }
 
-W06 = {
-'DESC'  :'05:00',
-'HOUR'  :5,
-'RED'   :.000,
-'GREEN' :0.00,
-'BLUE'  :0.00,
-'WARM'  :.000,
-'COOL'  :0.00,
-'SCENIC':1,
-}
-
 W07 = {
-'DESC'  :'07:00',
+'DESC'  :'Morning',
 'HOUR'  :7,
 'RED'   :.0019,
 'GREEN' :.0077,
@@ -203,7 +181,7 @@ W07 = {
 }
 
 W09 = {
-'DESC'  :'11:00',
+'DESC'  :'Noontime',
 'HOUR'  :11,
 'RED'   :0.00,
 'GREEN' :0.00,
@@ -211,6 +189,28 @@ W09 = {
 'WARM'  :0.18,
 'COOL'  :0.02,
 'SCENIC':0,
+}
+
+W11 = {
+'DESC'  :'Afternoon',
+'HOUR'  :15,
+'RED'   :0.00,
+'GREEN' :0.00,
+'BLUE'  :0.00,
+'WARM'  :0.22,
+'COOL'  :0.02,
+'SCENIC':0,
+}
+
+W13 = {
+'DESC'  :'Evening',
+'HOUR'  :19,
+'RED'   :.006,
+'GREEN' :.004,
+'BLUE'  :0.00,
+'WARM'  :.005,
+'COOL'  :0.00,
+'SCENIC':1,
 }
 
 W15 = {
@@ -223,83 +223,6 @@ W15 = {
 'COOL'  :.02,
 'SCENIC':0,
 }
-
-W11 = {
-'DESC'  :'15:00',
-'HOUR'  :15,
-'RED'   :0.00,
-'GREEN' :0.00,
-'BLUE'  :0.00,
-'WARM'  :0.22,
-'COOL'  :0.02,
-'SCENIC':0,
-}
-
-W13 = {
-'DESC'  :'19:00',
-'HOUR'  :19,
-'RED'   :.006,
-'GREEN' :.004,
-'BLUE'  :0.00,
-'WARM'  :.005,
-'COOL'  :0.00,
-'SCENIC':1,
-}
-
-# W04 = {
-# 'DESC'  :'01:00',
-# 'HOUR'  :1,
-# 'RED'   : 0.00,
-# 'GREEN' : 0.00,
-# 'BLUE'  :.0005,
-# 'WARM'  : 0.00,
-# 'COOL'  : .001,
-# 'SCENIC':1,
-# }
-
-# W08 = {
-# 'DESC'  :'09:00',
-# 'HOUR'  :9,
-# 'RED'   :0.02,
-# 'GREEN' :0.02,
-# 'BLUE'  :0.00,
-# 'WARM'  :0.12,
-# 'COOL'  :0.01,
-# 'SCENIC':0,
-# }
-
-# W10 = {
-# 'DESC'  :'13:00',
-# 'HOUR'  :.0, 
-# 'RED'   :0.00,
-# 'GREEN' :0.00,
-# 'BLUE'  :0.00,
-# 'WARM'  :0.18,
-# 'COOL'  :0.03,
-# 'SCENIC':0,
-# }
-
-# W12 = {
-# 'DESC'  :'17:00',
-# 'HOUR'  :17,
-# 'RED'   :.003,
-# 'GREEN' :.002,
-# 'BLUE'  :0.00,
-# 'WARM'  :0.10,
-# 'COOL'  :.001,
-# 'SCENIC':1,
-# }
-
-# W14 = {
-# 'DESC'  :'21:00',
-# 'HOUR'  :21,
-# 'RED'   :.003,
-# 'GREEN' :.002,
-# 'BLUE'  :0.00,
-# 'WARM'  :.003,
-# 'COOL'  :.000,
-# 'SCENIC':1,
-# }
 
 ################## AMBIENT SOUND GROUPS ######################
 

@@ -58,6 +58,7 @@ class MRLI:
 # Start the interface
         model.make_effects_menu()
         model.get_menu_first_item()
+        entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
         self.main_display.update_display(model.get_welcome_list())
         self.sound.play_track(track_name=entities.EVENT_TRACK)
         lighting.fade_lights(begin='W01', end='W09', dur=5000, banks=[1, 0, 1, 1, 1])

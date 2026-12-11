@@ -241,9 +241,9 @@ EDIT_PWM_TICKS = 10 # How many ticks per indent of the rotary encoder when chang
 
 ################## AUDIO SETTINGS ######################
 
-PAD_MIN = 2000 # Pad is the time between ambient sound (ms)
-PAD_MAX = 15000 # maximum time between ambient sounds (ms)
-WELCOME_CLIP = 'TRACK10'
+PAD_MIN = 2000 # Pad is the time between ambient sound (ms).
+PAD_MAX = 15000 # maximum time between ambient sounds (ms).
+WELCOME_CLIP = 'TRACK10' # Played on start up.
 STANDBY_IN_CLIP = 'TRACK23'
 STANDBY_OUT_CLIP = 'TRACK09'
 PAUSE_CLIP = 'TRACK23'
@@ -273,11 +273,11 @@ WAYPOINT:dict = None # The current waypoint dictionary.
 
 CLOCK_CYCLE   = 250 # Milliseconds. WP_DUR * CLOCK_CYCLE = waypoint time.
 CUR_WP  :int  = None # Current waypoint (index).
-NEXT_WP :int  = 0 # Index of the next waypoint.
+NEXT_WP :int  = 0 # Next waypoint (index).
 HOUR  :float  = 0.0 # Fast time clock display.
 WP_DUR  :int  = 1 # Waypoint duration (number of cycles).
  
-RED     :int  = 32500 # PWM value
+RED     :int  = 32500 # PWM value.
 GREEN   :int  = 32500
 BLUE    :int  = 32500
 WARM    :int  = 32500
@@ -289,5 +289,5 @@ STEP_W  :int  = 0
 STEP_C  :int  = 0
 STEP_H:float  = 0.0 # Increment the hour.
 
-TRACK    :dict = None # current sound clip dictionary.
+TRACK      :dict = None # current sound clip dictionary.
 EVENT_TRACK:str = WELCOME_CLIP # Track played one time on event.
