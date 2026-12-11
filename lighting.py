@@ -47,7 +47,7 @@ def _set_color_values(element):
 def fade_lights(begin:str, end:str, dur:int, banks:list):
     '''
     Linear fade between two lighting effect waypoints.
-    lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
+    IE: lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
     '''
 
     start = getattr(elements, begin)
@@ -73,6 +73,28 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
 
         entities.UTIME.sleep_ms(entities.DEFAULT_CYCLE)
 
+def run_bolt():
+    '''
+    Simulated lightning.
+    sub_set is a list of random length between 5 and 10 made up
+    from randomly selected tuples from entities.LIGHTNING
+    '''
+
+# create a list of random length
+    sample_count = len(elements.LIGHTNING) - 1 # The number of entries in entities.LIGHTNING
+    sub_set_length = entities.RANDINT(5, 10) # A random number for the length of the subset
+    sub_set = []
+# Populate the random list with randomly chosen tuples.
+    for _ in range(sub_set_length):
+        pick_one = entities.RANDINT(0, sample_count) # Random integer
+        sub_set.append(elements.LIGHTNING[pick_one]) # An entry from entities.LIGHTNING picked at random
+# Run the randomly created list
+    c = entities.PICO_PIN['COOL']
+    for i in sub_set:
+
+        entities.PWM(c).duty_u16(int(i[0]))
+        entities.UTIME.sleep_ms(i[1])
+
 def run_vfx():
     '''
     Runs the associated visual effect if it exists.
@@ -83,37 +105,7 @@ def run_vfx():
 
     try:
         attrib = f'run_{vfx}'
-        getattr(VFX, attrib)() # IE run_bolt()
+        globals().get(attrib)()
         entities.LOGGING_MESSAGE.append(f'Visual Effect: {vfx}')
     except:
         pass
-
-########## VISUAL EFFECTS ###########
-
-class VFX:
-    '''
-    Putting the VFX in class VFX is the easy way to get getattr(VFX, attrib)() to work.
-    '''
-
-    def run_bolt():
-        '''
-        Simulated lightning.
-        sub_set is a list of random length between 5 and 10 made up
-        from randomly selected tuples from entities.LIGHTNING
-        '''
-
-    # create a list of random length
-        sample_count = len(elements.LIGHTNING) - 1 # The number of entries in entities.LIGHTNING
-        sub_set_length = entities.RANDINT(5, 10) # A random number for the length of the subset
-        sub_set = []
-    # Populate the random list with randomly chosen tuples.
-        for _ in range(sub_set_length):
-            pick_one = entities.RANDINT(0, sample_count) # Random integer
-            sub_set.append(elements.LIGHTNING[pick_one]) # An entry from entities.LIGHTNING picked at random
-    # Run the randomly created list
-        c = entities.PICO_PIN['COOL']
-        for i in sub_set:
-
-            entities.PWM(c).duty_u16(int(i[0]))
-            entities.UTIME.sleep_ms(i[1])
-    
