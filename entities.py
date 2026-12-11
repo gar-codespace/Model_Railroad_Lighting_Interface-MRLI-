@@ -214,7 +214,7 @@ WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] 
 
 ########### MACHINE_STATE: EFFECTS
 
-MENU_ITEMS = (('MAINT',0), ('DAY',0), ('OVERCAST',0), ('TWILIGHT',0), ('NIGHT',0), ('ALL_DAY',0), ('ALL_DAY',2), ('ALL_DAY',4), ('ALL_DAY',6), ('ALL_DAY',8), ('ALL_DAY',10), ('CLOUDY',0), ('STORMY',0))
+MENU_ITEMS = (('MAINT',0), ('DAY',0), ('OVERCAST',0), ('TWILIGHT',0), ('NIGHT',0), ('ALL_DAY',0), ('ALL_DAY',1), ('ALL_DAY',2), ('ALL_DAY',3), ('ALL_DAY',4), ('ALL_DAY',5), ('CLOUDY',0), ('STORMY',0))
 
 EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
 EFFECTS_MENU_STATIC_SYMBOL = '|'
@@ -236,7 +236,7 @@ EDIT_SCREEN_ITEMS = [
                  'COOL'
                 ]
 EDIT_RECT = [54, 'y', 74, 12, 1]
-EDIT_PWM_TICKS = 20 # How many ticks per indent of the rotary encoder when changing color values.
+EDIT_PWM_TICKS = 10 # How many ticks per indent of the rotary encoder when changing color values.
                     # Smaller is finer control.
 
 ################## AUDIO SETTINGS ######################

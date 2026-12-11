@@ -1,7 +1,6 @@
 '''
 Model Railroad Lighting Interface (MRLI)
-Elements organized into groups make up all the effects.
-Lighting effect waypoints are combined into an effect definition.
+Lighting effect waypoints are grouped into effect definitions.
 '''
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
@@ -36,7 +35,7 @@ DAY = {
 'USE_NAME':    True,
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W10'],
+'WAYPOINTS':   ['W09'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'GROUPS':      ['B1'],
@@ -62,7 +61,7 @@ TWILIGHT = {
 'USE_NAME':    True,
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W13'],
+'WAYPOINTS':   ['W13'], #W13
 'DURATION':    [0],
 'RANDOM':      [0],
 'GROUPS':      ['C1'],
@@ -75,7 +74,7 @@ NIGHT = {
 'USE_NAME':    True,
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W04'],
+'WAYPOINTS':   ['W03'],
 'DURATION':    [0],
 'RANDOM':      [0],
 'GROUPS':      ['D1'],
@@ -88,21 +87,34 @@ ALL_DAY = {
 'USE_NAME':    False, # Use an entry from the NAMES row
 'CLOCK_CYCLE': 250,
 'CLOCK_OFFSET':.860,
-'WAYPOINTS':   ['W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14'],
-'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
-'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
-'GROUPS':      [ 'D1', 'D1', 'D1', 'C1', 'B1', 'B1', 'B1', 'B1', 'B1', 'C1', 'C1', 'D1'],
-'NAMES':       ['23:00','01:00','03:00','05:00','07:00','09:00','11:00','13:00','15:00','17:00','19:00','21:00'],
+'WAYPOINTS':   [  'W03',  'W05',  'W07',  'W09',  'W11',  'W13'],
+'DURATION':    [    240,    240,    240,    240,    240,    240],
+'RANDOM':      [     .0,     .0,     .0,     .0,     .0,     .0],
+'GROUPS':      [   'D1',   'D1',   'B1',   'B1',   'B1',   'C1'],
+'NAMES':       ['23:00','03:00','07:00','11:00','15:00','19:00'],
 'BANKS':       (1, 0, 1, 1, 1),
 }
+
+# ALL_DAY = {
+# 'EFFECT_NAME': 'A Complete Day',
+# 'USE_NAME':    False, # Use an entry from the NAMES row
+# 'CLOCK_CYCLE': 250,
+# 'CLOCK_OFFSET':.860,
+# 'WAYPOINTS':   ['W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14'],
+# 'DURATION':    [  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120,  120],
+# 'RANDOM':      [   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0,   .0],
+# 'GROUPS':      [ 'D1', 'D1', 'D1', 'C1', 'B1', 'B1', 'B1', 'B1', 'B1', 'C1', 'C1', 'D1'],
+# 'NAMES':       ['23:00','01:00','03:00','05:00','07:00','09:00','11:00','13:00','15:00','17:00','19:00','21:00'],
+# 'BANKS':       (1, 0, 1, 1, 1),
+# }
 
 CLOUDY = {
 'EFFECT_NAME': 'A Cloudy Day',
 'USE_NAME':    True,
-'CLOCK_CYCLE': 25,
+'CLOCK_CYCLE': 15,
 'CLOCK_OFFSET':1,
 'WAYPOINTS':   ['W09','W09','W15','W15'],
-'DURATION':    [  4.0,  2.5,  2.9,  2.5],
+'DURATION':    [  1.0,  2.5,  1.0,  2.5],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'GROUPS':      [ 'B1', 'B1', 'B1', 'B1'],
 'NAMES':       ['Sunny', 'Roll In', 'Cloudy', 'Roll Out'],
@@ -112,10 +124,10 @@ CLOUDY = {
 STORMY = {
 'EFFECT_NAME': 'A Stormy Night',
 'USE_NAME':    True,
-'CLOCK_CYCLE': 8,
+'CLOCK_CYCLE': 4,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W03','W03','W04','W04'],
-'DURATION':    [  1.0,  1.2,  1.0,  1.2],
+'WAYPOINTS':   ['W05','W05','W03','W03'],
+'DURATION':    [  1.0,  3.2,  1.0,  3.2],
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'GROUPS':      [ 'E1', 'E1', 'E1', 'E1'],
 'NAMES':       ['Stormy', 'Roll Out', 'Clear', 'Roll In'],
@@ -125,7 +137,7 @@ STORMY = {
 ################## LIGHTING EFFECT WAYPOINTS ######################
 
 W01 = {
-'DESCRIPTION'  :'Black',
+'DESC'  :'Black',
 'HOUR'  :0, # Time of day if used
 'RED'   :0, # Decinmal percent
 'GREEN' :0,
@@ -136,7 +148,7 @@ W01 = {
 }
 
 W02 = {
-'DESCRIPTION'  :'Very Bright',
+'DESC'  :'Very Bright',
 'RED'   :0,
 'HOUR'  :0,
 'GREEN' :0,
@@ -147,40 +159,29 @@ W02 = {
 }
 
 W03 = {
-'DESCRIPTION'  :'Moonlight',
+'DESC'  :'Moonlight',
 'HOUR'  :23,
 'RED'   :0.00,
 'GREEN' :0.00,
-'BLUE'  :.001,
+'BLUE'  :.0038,
 'WARM'  :0.00,
-'COOL'  :.001,
-'SCENIC':1,
-}
-
-W04 = {
-'DESCRIPTION'  :'01:00',
-'HOUR'  :1,
-'RED'   : 0.00,
-'GREEN' : 0.00,
-'BLUE'  :.0005,
-'WARM'  : 0.00,
-'COOL'  : .001,
+'COOL'  :.0009,
 'SCENIC':1,
 }
 
 W05 = {
-'DESCRIPTION'  :'03:00',
+'DESC'  :'Moonless',
 'HOUR'  :3,
 'RED'   :0.00,
 'GREEN' :0.00,
-'BLUE'  :0.00,
+'BLUE'  :0.0038,
 'WARM'  :0.00,
-'COOL'  :.001,
+'COOL'  :.00,
 'SCENIC':1,
 }
 
 W06 = {
-'DESCRIPTION'  :'05:00',
+'DESC'  :'05:00',
 'HOUR'  :5,
 'RED'   :.000,
 'GREEN' :0.00,
@@ -191,29 +192,18 @@ W06 = {
 }
 
 W07 = {
-'DESCRIPTION'  :'07:00',
+'DESC'  :'07:00',
 'HOUR'  :7,
-'RED'   :.004,
-'GREEN' :.006,
+'RED'   :.0019,
+'GREEN' :.0077,
 'BLUE'  :0.00,
 'WARM'  :.005,
 'COOL'  :0.00,
 'SCENIC':1,
 }
 
-W08 = {
-'DESCRIPTION'  :'09:00',
-'HOUR'  :9,
-'RED'   :0.02,
-'GREEN' :0.02,
-'BLUE'  :0.00,
-'WARM'  :0.12,
-'COOL'  :0.01,
-'SCENIC':0,
-}
-
 W09 = {
-'DESCRIPTION'  :'11:00',
+'DESC'  :'11:00',
 'HOUR'  :11,
 'RED'   :0.00,
 'GREEN' :0.00,
@@ -223,19 +213,19 @@ W09 = {
 'SCENIC':0,
 }
 
-W10 = {
-'DESCRIPTION'  :'13:00',
-'HOUR'  :.0, 
-'RED'   :0.00,
-'GREEN' :0.00,
-'BLUE'  :0.00,
-'WARM'  :0.18,
-'COOL'  :0.03,
+W15 = {
+'DESC'  :'Overcast',
+'HOUR'  :0,
+'RED'   :0,
+'GREEN' :0,
+'BLUE'  :0,
+'WARM'  :.03,
+'COOL'  :.02,
 'SCENIC':0,
 }
 
 W11 = {
-'DESCRIPTION'  :'15:00',
+'DESC'  :'15:00',
 'HOUR'  :15,
 'RED'   :0.00,
 'GREEN' :0.00,
@@ -245,19 +235,8 @@ W11 = {
 'SCENIC':0,
 }
 
-W12 = {
-'DESCRIPTION'  :'17:00',
-'HOUR'  :17,
-'RED'   :.003,
-'GREEN' :.002,
-'BLUE'  :0.00,
-'WARM'  :0.10,
-'COOL'  :.001,
-'SCENIC':1,
-}
-
 W13 = {
-'DESCRIPTION'  :'19:00',
+'DESC'  :'19:00',
 'HOUR'  :19,
 'RED'   :.006,
 'GREEN' :.004,
@@ -267,27 +246,60 @@ W13 = {
 'SCENIC':1,
 }
 
-W14 = {
-'DESCRIPTION'  :'21:00',
-'HOUR'  :21,
-'RED'   :.003,
-'GREEN' :.002,
-'BLUE'  :0.00,
-'WARM'  :.003,
-'COOL'  :.000,
-'SCENIC':1,
-}
+# W04 = {
+# 'DESC'  :'01:00',
+# 'HOUR'  :1,
+# 'RED'   : 0.00,
+# 'GREEN' : 0.00,
+# 'BLUE'  :.0005,
+# 'WARM'  : 0.00,
+# 'COOL'  : .001,
+# 'SCENIC':1,
+# }
 
-W15 = {
-'DESCRIPTION'  :'Overcast',
-'HOUR'  :0,
-'RED'   :0,
-'GREEN' :0,
-'BLUE'  :0,
-'WARM'  :.004,
-'COOL'  :.008,
-'SCENIC':0,
-}
+# W08 = {
+# 'DESC'  :'09:00',
+# 'HOUR'  :9,
+# 'RED'   :0.02,
+# 'GREEN' :0.02,
+# 'BLUE'  :0.00,
+# 'WARM'  :0.12,
+# 'COOL'  :0.01,
+# 'SCENIC':0,
+# }
+
+# W10 = {
+# 'DESC'  :'13:00',
+# 'HOUR'  :.0, 
+# 'RED'   :0.00,
+# 'GREEN' :0.00,
+# 'BLUE'  :0.00,
+# 'WARM'  :0.18,
+# 'COOL'  :0.03,
+# 'SCENIC':0,
+# }
+
+# W12 = {
+# 'DESC'  :'17:00',
+# 'HOUR'  :17,
+# 'RED'   :.003,
+# 'GREEN' :.002,
+# 'BLUE'  :0.00,
+# 'WARM'  :0.10,
+# 'COOL'  :.001,
+# 'SCENIC':1,
+# }
+
+# W14 = {
+# 'DESC'  :'21:00',
+# 'HOUR'  :21,
+# 'RED'   :.003,
+# 'GREEN' :.002,
+# 'BLUE'  :0.00,
+# 'WARM'  :.003,
+# 'COOL'  :.000,
+# 'SCENIC':1,
+# }
 
 ################## AMBIENT SOUND GROUPS ######################
 

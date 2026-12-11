@@ -60,7 +60,7 @@ class MRLI:
         model.get_menu_first_item()
         self.main_display.update_display(model.get_welcome_list())
         self.sound.play_track(track_name=entities.EVENT_TRACK)
-        lighting.fade_lights(begin='W01', end='W10', dur=5000, banks=[1, 0, 1, 1, 1])
+        lighting.fade_lights(begin='W01', end='W09', dur=5000, banks=[1, 0, 1, 1, 1])
 
 ################ methods in main - await entities.UASYNCIO.gather ##################
 # How do these work without using async def ...?
