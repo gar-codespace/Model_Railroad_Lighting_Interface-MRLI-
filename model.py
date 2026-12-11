@@ -99,9 +99,12 @@ def make_effects_menu():
 
     for index, item in enumerate(menu_items):
         effect = getattr(elements, item[0])
-        waypoint = getattr(elements, effect['WAYPOINTS'][item[1]])
+    # use either the EFFECT_NAME or an indexed entry from NAMES
+        name = effect['EFFECT_NAME']
+        if not effect['USE_NAME']:
+            name = effect['NAMES'][item[1]]
 
-        effects_menu[index] = (waypoint['NAME'], item[0], item[1])
+        effects_menu[index] = (name, item[0], item[1])
 
     entities.EFFECTS_MENU = effects_menu
     entities.CURRENT_EFFECT = effects_menu[entities.EFFECTS_HILIGHTED_EFFECT]
@@ -155,7 +158,9 @@ def get_status_list() -> list:
 
     # The first line can change, depending on the machine state
     attrib = f'{entities.MACHINE_STATE}_first_line'
-    first_line = getattr(states, attrib)() # IE animated_first_line()
+    first_line = getattr(states, attrib)() # IE ststes.animated_first_line()
+
+    # first_line = 'here'
 
     status_screen.append(first_line)
     
@@ -199,7 +204,9 @@ def get_audio_track(track_name:str=None, format:str=None) -> dict:
     '''Randomly pick a sound track from the current ambient sounds group.'''
 
     if not track_name:
-        ambient_group = getattr(elements, entities.WAYPOINT['GROUP'])
+
+        ambient_group = getattr(elements, entities.EFFECT['GROUPS'][entities.CUR_WP])
+
         pick_one = entities.RANDINT(0, len(ambient_group) - 1)
         track_name = ambient_group[pick_one]
 

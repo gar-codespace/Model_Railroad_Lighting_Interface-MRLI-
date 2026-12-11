@@ -184,13 +184,10 @@ def animated_first_line():
     char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
     line_format = f'^{char_per_row}s' # Center on screen
 
-    # name = entities.EFFECT['EFFECT_NAME'] # Either one can be used.
-    name = entities.WAYPOINT["NAME"]
-    
-    text = f'{name:{line_format}}'
-
-    if entities.WAYPOINT['HOUR'] != 0:
-
+    if entities.EFFECT['USE_NAME']:
+        name = entities.EFFECT['NAMES'][entities.CUR_WP]
+        text = f'{name:{line_format}}'
+    else:
         if int(entities.HOUR) >= 24:
             entities.HOUR = 0
 
