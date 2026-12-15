@@ -117,14 +117,13 @@ class Sound:
     # Make the bus type specified in params[BUS]
         attr = f'get_{com['TYPE']}'
         bus = getattr(model, attr)(com)
-    # For the Adafruit SFX board there is a reset pin, but not always
+    # For the Adafruit SFX board there is a reset pin, maybe not for other boards
         reset = None
         if params['RESET']:
             reset = entities.PIN(entities.PICO_PIN['RESET'], entities.PIN.IN)
 
         self.sound_board = driver(params=params, bus=bus, reset=reset)
         self.file_format = params['FORMAT']
-        # entities.LOGGING_MESSAGE.append(self.sound_board.get_log())
         entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.sound_board.get_log()}, {specs['COM']}={bus})')
 
     def reset_sound_board(self):

@@ -50,8 +50,7 @@ class MRLI:
         self.e0.on(event=self.e0.MULTI, callback=self._cb_multi)
 
     def boot(self):
-# Initialize the interface
-        
+# Initialize the interface        
         self.main_display = peripherals.Display(entities.DISPLAY_0) # Big OLED
         # self.main_display = peripherals.Display(entities.DISPLAY_1) # Small OLED
         self.sound = peripherals.Sound(entities.SOUND_CARD_0)
