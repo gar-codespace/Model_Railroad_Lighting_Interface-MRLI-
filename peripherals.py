@@ -50,8 +50,8 @@ class Display:
     # Make the bus type specified in params[BUS]
         attr = f'get_{com['TYPE']}'
         bus = getattr(model, attr)(com)
-
         self.display = driver(params=params, bus=bus)
+        entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.display.get_log()}, {specs['COM']}={bus})')
         
     def update_display(self, content:list = None):
 
@@ -124,6 +124,8 @@ class Sound:
 
         self.sound_board = driver(params=params, bus=bus, reset=reset)
         self.file_format = params['FORMAT']
+        # entities.LOGGING_MESSAGE.append(self.sound_board.get_log())
+        entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.sound_board.get_log()}, {specs['COM']}={bus})')
 
     def reset_sound_board(self):
         ...

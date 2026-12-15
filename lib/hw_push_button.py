@@ -74,6 +74,12 @@ class Button:
     self._long_count:int = 0
     self._long_tick:int = 0
 
+    self.log_message = f'Button(name={name}, pin={pin}, IRQ trigger={params['IRQ_TRIGGER']})'
+
+  def get_log(self):
+
+      return self.log_message
+    
   def on(self, event:str, callback:callable):
       '''Registers an event with a list of callbacks.'''
 

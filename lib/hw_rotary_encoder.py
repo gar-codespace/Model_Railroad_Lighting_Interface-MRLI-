@@ -85,6 +85,12 @@ class RotaryEncoder:
         self.sw_click_ms = click_ms
         self.one_step_ms = one_step_ms
 
+        self.log_message = f''
+
+    def get_log(self):
+
+        return self.log_message
+    
     def on(self, event:str, callback:callable):
         '''Registers an event with a list of callbacks.'''
 
@@ -307,7 +313,8 @@ class Encoder(RotaryEncoder):
             )
 
         self._enable_irq()
-
+        self.log_message = f'Rotary Encoder(driver={params['DRIVER']}, clk={pin_clk}, dt={pin_dt}, sw={pin_sw})'
+    
     def _enable_irq(self):
         '''For this version of uPython, trigger is passed in automatically.'''
         if self.pin_clk and self.pin_dt:

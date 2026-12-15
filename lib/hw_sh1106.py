@@ -60,8 +60,12 @@ class Driver(entities.FRAMEBUF.FrameBuffer):
         self.buffer = bytearray(self.pages * params['WIDTH'])
         super().__init__(self.buffer, params['WIDTH'], params['HEIGHT'], entities.FRAMEBUF.MONO_VLSB)
         self._init_display()
-        entities.LOGGING_MESSAGE.append(f'{params['NAME']}: {params['SIZE']}, {params['BUS']}, {params['DRIVER']}')
+        self.log_message = f'{params['MAKE']} {params['SIZE']}, driver={params['DRIVER']}'
 
+    def get_log(self):
+
+        return self.log_message
+    
     def _init_display(self):
 
         init_commands = [

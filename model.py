@@ -74,8 +74,10 @@ def get_button(pico_pin:int, params:dict, name:str) ->object:
     pin = entities.PIN(pico_pin, mode=mode, pull=pull)
 
     driver = __import__(params['DRIVER']).Button
+    button = driver(params=params, pin=pin, name=name)
+    entities.LOGGING_MESSAGE.append(button.get_log())
 
-    return driver(params=params, pin=pin, name=name)
+    return button
 
 def get_encoder(pico_tra:int, pico_trb:int, pico_psh:int=None, params:dict={}) ->object:
 
@@ -86,8 +88,10 @@ def get_encoder(pico_tra:int, pico_trb:int, pico_psh:int=None, params:dict={}) -
     psh = entities.PIN(pico_psh, mode=mode, pull=pull)
 
     driver = __import__(params['DRIVER']).Encoder
+    encoder = driver(params=params, pin_clk=trb, pin_dt=tra, pin_sw=psh)
+    entities.LOGGING_MESSAGE.append(encoder.get_log())
 
-    return driver(params=params, pin_clk=trb, pin_dt=tra, pin_sw=psh)
+    return encoder
 
 ################## DISPLAY LISTS ######################
 
@@ -305,13 +309,14 @@ def increment_waypoint():
 def get_i2c(params):
     '''I2C is used for the display.'''
 
+    # print(params)
+
     sda = entities.PIN(entities.PICO_PIN[params['SDA']])
     scl = entities.PIN(entities.PICO_PIN[params['SCL']])
     id = params['ID']
     freq = params['FREQ']
 
     i2c = entities.I2C(id=id, sda=sda, scl=scl, freq=freq)
-    entities.LOGGING_MESSAGE.append(f'{i2c}')
 
     return i2c
 
@@ -333,6 +338,5 @@ def get_uart(params):
     baud = params['FREQ']
 
     uart = entities.UART(id, baudrate=baud, tx=tx, rx=rx)
-    entities.LOGGING_MESSAGE.append(f'{uart}')
 
     return uart

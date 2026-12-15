@@ -55,8 +55,11 @@ class Driver:
         self.duplex = params['DUPLEX']
         self.wait = params['WAIT']
         self.reset = reset
+        self.log_message = f'{params['MAKE']} {params['MODEL']} {params['SIZE']}'
 
-        entities.LOGGING_MESSAGE.append(f'{params['NAME']}: {params['MAKE']}, {params['MODEL']}, {params['SIZE']}, {params['BUS']}')
+    def get_log(self):
+
+        return self.log_message
     
     def _flush_uart_input(self):
         '''Read any available data from the UART bus until none is left.'''
