@@ -5,6 +5,7 @@ Model Railroad Lighting Interface (MRLI)
 import entities
 import elements
 import model
+import math
 
 def set_up_lighting():
 
@@ -44,19 +45,28 @@ def _set_color_values(element):
 
 ################ visual effects methods #################
 
-def fade_lights(begin:str, end:str, dur:int, banks:list):
+def fade_lights(fade:str):
     '''
-    Linear fade between two lighting effect waypoints.
-    IE: lighting.fade_lights(begin='E01', end='E09', dur=5000, banks=[1, 0, 1, 1, 1])
+    Fade between two lighting effect waypoints.
+    IE: lighting.fade_lights(fade='WELCOME').
+    fade is defined in elements.
     '''
 
-    start = getattr(elements, begin)
-    finish = getattr(elements, end)
+    parameters:dict = getattr(elements, fade)
+    start:dict = getattr(elements, parameters['BEGIN'])
+    finish:dict = getattr(elements, parameters['END'])
 
     entities.STEP_H = 0
-    entities.WP_DUR = dur / entities.DEFAULT_CYCLE
+    entities.WP_DUR = parameters['DUR'] / entities.DEFAULT_CYCLE
 
-    model.set_bank_values(banks)
+    if parameters['EASE'] == 'IN':
+        ease = model.get_ease()
+    elif parameters['EASE'] == 'OUT':
+        ease = model.get_ease()[::-1]
+    else:
+        ease = model.get_linear()
+
+    model.set_bank_values(parameters['BANKS'])
     _set_color_values(start)
     model.set_pwm_values()
 
@@ -66,12 +76,10 @@ def fade_lights(begin:str, end:str, dur:int, banks:list):
     entities.STEP_W = model.get_color_step(start['WARM'], finish['WARM'])
     entities.STEP_C = model.get_color_step(start['COOL'], finish['COOL'])
 
-    while entities.WP_DUR > 0:
-
+    for i in ease:
         model.increment_waypoint()
         model.set_pwm_values()
-
-        entities.UTIME.sleep_ms(entities.DEFAULT_CYCLE)
+        entities.UTIME.sleep_ms(i)
 
 def run_bolt():
     '''

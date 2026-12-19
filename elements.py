@@ -5,6 +5,17 @@ Lighting effect waypoints are grouped into effect definitions.
 Ambient sound tracks are grouped into ambient sound groups.
 '''
 
+################## LIGHTING FADE DEFINITIONS ######################
+# IE: lighting.fade_lights(params='WELCOME')
+
+WELCOME= {
+    'BEGIN':'W01', # Waypoint name
+    'END':'W09', # Waypoint name
+    'DUR':5000, # Milliseconds
+    'BANKS':[1, 0, 1, 1, 1], # On or off
+    'EASE':'OUT' # IN, OUT or None for linear
+}
+
 ################## LIGHTING EFFECT DEFINITIONS ######################
 
 BLACK = {

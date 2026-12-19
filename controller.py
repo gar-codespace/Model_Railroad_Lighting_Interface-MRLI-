@@ -61,14 +61,14 @@ class MRLI:
         entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
         self.main_display.update_display(model.get_welcome_list())
         self.sound.play_track(track_name=entities.EVENT_TRACK)
-        lighting.fade_lights(begin='W01', end='W09', dur=5000, banks=[1, 0, 1, 1, 1])
+        lighting.fade_lights(fade='WELCOME')
 
 ################ methods in main - await entities.UASYNCIO.gather ##################
 # How do these work without using async def ...?
 
     def run_lighting_effect(self):
 
-        while(True):
+        while True:
 
             try: # set next waypoint only for animated effects
                 attrib = f'{entities.MACHINE_STATE}_set_next_waypoint'
@@ -91,7 +91,7 @@ class MRLI:
     def run_ambient_effect(self):
         '''Ambient sound clips play when the state is ANIMATED, STATIC, or EDIT.'''
 
-        while(True):
+        while True:
 
             try: # Play a sound clip
                 attrib = f'{entities.MACHINE_STATE}_play_sound'
@@ -109,6 +109,7 @@ class MRLI:
 
             model.logger()
             wait = model.get_clip_duration() + model.get_pad()
+
             await entities.UASYNCIO.sleep_ms(wait)            
 
     def poll_the_controls(self):

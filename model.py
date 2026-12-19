@@ -303,13 +303,30 @@ def increment_waypoint():
         entities.HOUR += entities.STEP_H
         entities.WP_DUR -= 1
 
+def get_linear():
+    # Used with lighting.fade_lights(fade:str)
+        
+    linear:list = []
+    for _ in range(1, entities.WP_DUR):
+        linear.append(entities.DEFAULT_CYCLE)
+
+    return linear
+
+def get_ease():
+    # Used with lighting.fade_lights(fade:str)
+
+    ease = []
+    start = 2.3
+    for _ in range(1, entities.WP_DUR):
+        ease.append(int(start))
+        start *= 1.014
+
+    return ease
 
 ################## SERIAL PROTOCOLS ######################
 
 def get_i2c(params):
     '''I2C is used for the display.'''
-
-    # print(params)
 
     sda = entities.PIN(entities.PICO_PIN[params['SDA']])
     scl = entities.PIN(entities.PICO_PIN[params['SCL']])
