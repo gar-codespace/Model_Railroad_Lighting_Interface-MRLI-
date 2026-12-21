@@ -12,7 +12,6 @@ __author__ = 'Greg Ritacco'
 import entities
 import controller
 
-
 async def interface():
 
     mrli = controller.MRLI()

@@ -18,6 +18,7 @@ OLED_0 = {
         'EXTERNAL_VCC':False,
         }
 '''
+
 __fork__ = 'https://github.com/CrispStrobe/sh1106-py'
 __author__ = 'Greg Ritacco'
 

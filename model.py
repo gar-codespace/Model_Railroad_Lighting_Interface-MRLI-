@@ -70,7 +70,6 @@ def get_button(pico_pin:int, params:dict, name:str) ->object:
 
     mode = getattr(entities.PIN, params['MODE'])
     pull = getattr(entities.PIN, params['PULL'])
-
     pin = entities.PIN(pico_pin, mode=mode, pull=pull)
 
     driver = __import__(params['DRIVER']).Button

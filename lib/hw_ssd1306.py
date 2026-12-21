@@ -2,14 +2,30 @@
 Model Railroad Lighting Interface (MRLI)
 
 Hardware library for an SSD1306 OLED, I2C interface.
+
+params:
+OLED_0 = {
+        'NAME':'Main Display',
+        'MAKE':'Godiymodules',
+        'MODEL':'White OLED Display Screen',
+        'DRIVER': 'hw_sh1106',
+        'SIZE':'1.3 inch',
+        'BUS':'i2c',
+        'ADDRESS': CONST(0x3C),
+        'WIDTH': 128,
+        'HEIGHT': 64,
+        'ROTATE': False,
+        'EXTERNAL_VCC':False,
+        }
 '''
+
 __fork__ = 'https://github.com/stlehmann/micropython-ssd1306/blob/master/ssd1306.py'
 __author__ = 'Greg Ritacco'
 
 import entities
 
 
-# register definitions
+# SSD1306 Commands
 SET_DISP = entities.CONST(0xAE)
 SET_DISP_CLK_DIV = entities.CONST(0xD5)
 SET_MUX_RATIO = entities.CONST(0xA8)
@@ -98,7 +114,7 @@ class SSD1306(entities.FRAMEBUF.FrameBuffer):
         self.write_data(self.buffer)
 
 
-class Driver_I2C(SSD1306):
+class Driver(SSD1306):
     def __init__(self, width=None, height=None, bus=None, addr=None, external_vcc=False):
         self.i2c = bus
         self.addr = addr

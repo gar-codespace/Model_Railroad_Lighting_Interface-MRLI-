@@ -13,7 +13,7 @@ WELCOME= {
     'END':'W09', # Waypoint name
     'DUR':5000, # Milliseconds
     'BANKS':[1, 0, 1, 1, 1], # On or off
-    'EASE':'OUT' # IN, OUT or None for linear
+    'EASE':None # IN, OUT or None for linear
 }
 
 ################## LIGHTING EFFECT DEFINITIONS ######################

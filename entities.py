@@ -6,8 +6,9 @@ All the packaged libraries are in one place.
 '''
 
 __project__ = 'Model Railroad Lighting Interface'
-__version__ = '20261201.2.2'
+__version__ = '20261201.2.3'
 __repo__ = 'https://github.com/gar-codespace/Diorama_Lighting_Automation'
+
 
 # packaged libraries are kept to a minimum
 from machine import Pin as PIN, I2C, PWM, UART
@@ -18,7 +19,6 @@ import utime as UTIME
 import framebuf as FRAMEBUF
 import uasyncio as UASYNCIO
 # Hardwrae driver libraries are imported by the hardware interface.
-
 
 ################## HARDWARE ######################
 
@@ -251,7 +251,6 @@ UNPAUSE_CLIP = 'TRACK09'
 
 
 ################## PROGRAM VARIABLES ######################
-'''These values are created by or changed by the program as it runs.'''
 
 EFFECTS_MENU:dict = {} # Created on startup by model.make_effects_menu().
 EFFECTS_MENU_FIRST_ITEM:int # Calculated on startup by model.get_menu_first_item().

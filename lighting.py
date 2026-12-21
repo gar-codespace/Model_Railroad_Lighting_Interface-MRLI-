@@ -5,7 +5,6 @@ Model Railroad Lighting Interface (MRLI)
 import entities
 import elements
 import model
-import math
 
 def set_up_lighting():
 

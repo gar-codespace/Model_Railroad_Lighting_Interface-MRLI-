@@ -9,7 +9,6 @@ import entities
 import model
 import states
 
-
 '''
 display specs:
 DISPLAY_0 = {
