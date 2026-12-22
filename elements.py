@@ -21,12 +21,21 @@ WELCOME_1 = {
     'DESC':'Fade Black to Day',
     'BEGIN':'W01', # Waypoint name
     'END':'W09', # Waypoint name
-    'DUR':5000, # Milliseconds
+    'DUR':3500, # Milliseconds
+    'BANKS':(1, 0, 1, 1, 1), # On or off
+    'EASE':'IN', # IN, OUT or None for linear
+}
+
+WELCOME_2 = {
+    'DESC':'Fade Black to Day',
+    'BEGIN':'W01', # Waypoint name
+    'END':'W09', # Waypoint name
+    'DUR':6000, # Milliseconds
     'BANKS':(1, 0, 1, 1, 1), # On or off
     'EASE':None, # IN, OUT or None for linear
 }
 
-WELCOME_2 = {
+WELCOME_3 = {
     'DESC':'Fade Black to Twlight',
     'BEGIN':'W01',
     'END':'W13',

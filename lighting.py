@@ -54,16 +54,10 @@ def fade_lights(fade:str):
     parameters:dict = getattr(elements, fade)
     start:dict = getattr(elements, parameters['BEGIN'])
     finish:dict = getattr(elements, parameters['END'])
+    ease = model.get_ease(dur=parameters['DUR'], ease_type=parameters['EASE'])
 
     entities.STEP_H = 0
-    entities.WP_DUR = parameters['DUR'] / entities.DEFAULT_CYCLE
-
-    if parameters['EASE'] == 'IN':
-        ease = model.get_ease()
-    elif parameters['EASE'] == 'OUT':
-        ease = model.get_ease()[::-1]
-    else:
-        ease = model.get_linear()
+    entities.WP_DUR = len(ease)
 
     model.set_bank_values(parameters['BANKS'])
     model.set_scenic_value(finish['SCENIC'])

@@ -302,25 +302,36 @@ def increment_waypoint():
         entities.HOUR += entities.STEP_H
         entities.WP_DUR -= 1
 
-def get_linear():
-    # Used with lighting.fade_lights(fade:str)
+def get_ease(dur:int=3500, ease_type:str=None):
+    '''Creates a linear or non linear lighting fade.'''
+# Used within lighting.fade_lights(fade:str)
+
+    e = 2.718282
+    scale_factor = 0.370
+    base = 1
+    if ease_type == 'IN' or 'OUT':
+        base = e * scale_factor
         
-    linear:list = []
-    for _ in range(1, entities.WP_DUR):
-        linear.append(entities.DEFAULT_CYCLE)
-
-    return linear
-
-def get_ease():
-    # Used with lighting.fade_lights(fade:str)
-
+# Make the curve
+    steps = dur / entities.DEFAULT_CYCLE
+    exponent = steps/2
+    curve:list = []
+    for _ in range(0, steps):
+        step = base**exponent
+        curve.append(int(entities.DEFAULT_CYCLE * step))
+        exponent -= 1
+    print(sum(curve))
+# Trim the curve
     ease = []
-    start = 2.3
-    for _ in range(1, entities.WP_DUR):
-        ease.append(int(start))
-        start *= 1.014
+    for i in curve[::-1]:
+        if sum(ease) < dur:
+            ease.append(i)
+    print(sum(ease))
 
-    return ease
+    if ease_type == 'OUT':
+        return ease[::-1]
+    else:
+        return ease
 
 ################## SERIAL PROTOCOLS ######################
 
