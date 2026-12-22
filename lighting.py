@@ -95,6 +95,7 @@ def run_bolt():
     for _ in range(sub_set_length):
         pick_one = entities.RANDINT(0, sample_count) # Random integer
         sub_set.append(elements.LIGHTNING[pick_one]) # An entry from entities.LIGHTNING picked at random
+        sub_set.append((0, 40)) # End with lights off
 # Run the randomly created list
     c = entities.PICO_PIN['COOL']
     for i in sub_set:
