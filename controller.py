@@ -61,7 +61,7 @@ class MRLI:
         entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
         self.main_display.update_display(model.get_welcome_list())
         self.sound.play_track(track_name=entities.EVENT_TRACK)
-        lighting.fade_lights(fade='WELCOME')
+        lighting.fade_lights(fade='WELCOME_0')
 
 ################ methods in main - await entities.UASYNCIO.gather ##################
 # How do these work without using async def ...?

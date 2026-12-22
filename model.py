@@ -49,9 +49,9 @@ def set_bank_values(banks:tuple):
     entities.PIN(entities.PICO_PIN['BANK_3_R']).value(banks[3])
     entities.PIN(entities.PICO_PIN['BANK_4_R']).value(banks[4])
 
-def set_scenic_value():
+def set_scenic_value(value:int=0):
 
-    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(entities.WAYPOINT['SCENIC'])
+    entities.PIN(entities.PICO_PIN['SCENIC_R']).value(value)
 
 def set_pwm_values():
 

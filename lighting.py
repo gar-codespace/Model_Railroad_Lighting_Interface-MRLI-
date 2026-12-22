@@ -24,7 +24,7 @@ def set_up_lighting():
     entities.HOUR = waypoint['HOUR']
     _set_color_values(waypoint)
     model.set_pwm_values()
-    model.set_scenic_value()
+    model.set_scenic_value(waypoint['SCENIC'])
 
 # Using next waypoint
     next_waypoint = getattr(elements, entities.EFFECT['WAYPOINTS'][entities.NEXT_WP])
@@ -66,6 +66,7 @@ def fade_lights(fade:str):
         ease = model.get_linear()
 
     model.set_bank_values(parameters['BANKS'])
+    model.set_scenic_value(finish['SCENIC'])
     _set_color_values(start)
     model.set_pwm_values()
 

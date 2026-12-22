@@ -6,14 +6,33 @@ Ambient sound tracks are grouped into ambient sound groups.
 '''
 
 ################## LIGHTING FADE DEFINITIONS ######################
-# IE: lighting.fade_lights(params='WELCOME')
+# IE: lighting.fade_lights(fade='WELCOME1')
 
-WELCOME= {
+WELCOME_0 = {
+    'DESC':'Fade Black to Day',
     'BEGIN':'W01', # Waypoint name
     'END':'W09', # Waypoint name
     'DUR':5000, # Milliseconds
-    'BANKS':[1, 0, 1, 1, 1], # On or off
-    'EASE':None # IN, OUT or None for linear
+    'BANKS':(1, 0, 1, 1, 1), # On or off
+    'EASE':'OUT', # IN, OUT or None for linear
+}
+
+WELCOME_1 = {
+    'DESC':'Fade Black to Day',
+    'BEGIN':'W01', # Waypoint name
+    'END':'W09', # Waypoint name
+    'DUR':5000, # Milliseconds
+    'BANKS':(1, 0, 1, 1, 1), # On or off
+    'EASE':None, # IN, OUT or None for linear
+}
+
+WELCOME_2 = {
+    'DESC':'Fade Black to Twlight',
+    'BEGIN':'W01',
+    'END':'W13',
+    'DUR':4000,
+    'BANKS':(1, 0, 1, 0, 1),
+    'EASE':'OUT',
 }
 
 ################## LIGHTING EFFECT DEFINITIONS ######################
@@ -118,7 +137,7 @@ CLOUDY = {
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'GROUPS':      [ 'B1', 'B1', 'B1', 'B1'],
 'NAMES':       ['Sunny', 'Roll In', 'Cloudy', 'Roll Out'],
-'BANKS':       [1, 0, 1, 1, 1],
+'BANKS':       (1, 0, 1, 1, 1),
 }
 
 STORMY = {
@@ -131,7 +150,7 @@ STORMY = {
 'RANDOM':      [   .8,   .8,   .8,   .8],
 'GROUPS':      [ 'E1', 'E1', 'E1', 'E1'],
 'NAMES':       ['Stormy', 'Roll Out', 'Clear', 'Roll In'],
-'BANKS':       [0, 0, 0, 0, 1],
+'BANKS':       (0, 0, 0, 0, 1),
 }
 
 ################## LIGHTING EFFECT WAYPOINTS ######################

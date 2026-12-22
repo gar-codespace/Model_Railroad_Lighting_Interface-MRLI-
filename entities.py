@@ -60,8 +60,8 @@ PICO_PIN = {
         'COM0':20, # I2C SDA
         'COM1':21, # I2C SCL
         'COM2':0, # UART TX
-      #   'COM3':1,
-      #   'RESET':2,
+        # 'COM3':1, # UART RX
+        # 'COM4':2, # Sound Card Reset Pin
 
         'AVAILABLE':1,
         'AVAILABLE':2,
