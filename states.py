@@ -137,7 +137,7 @@ def animated_click():
     entities.MACHINE_STATE = States.PAUSED
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 
-def animated_click2():
+def animated_multi():
     '''Return to the effects menu.'''
     
     entities.MACHINE_STATE = States.EFFECTS
@@ -230,7 +230,7 @@ def static_click():
 
     return model.get_status_list()
 
-def static_click2():
+def static_multi():
     '''Return to the effects menu.'''
     
     entities.MACHINE_STATE = States.EFFECTS

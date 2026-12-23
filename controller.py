@@ -168,8 +168,8 @@ class MRLI:
         '''Encoder multi clicks.'''
  
         try:
-            attrib = f'{entities.MACHINE_STATE}_click2'
-            display_content = getattr(states, attrib)() # IE states.welcome_click2()
+            attrib = f'{entities.MACHINE_STATE}_multi'
+            display_content = getattr(states, attrib)() # IE states.welcome_multi()
             self.main_display.update_display(display_content)
         except:
             pass
