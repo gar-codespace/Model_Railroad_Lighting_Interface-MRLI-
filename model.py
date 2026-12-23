@@ -303,11 +303,12 @@ def increment_waypoint():
         entities.WP_DUR -= 1
 
 def get_ease(dur:int=3500, ease_type:str=None):
-    '''Creates a linear or non linear lighting fade.'''
+    '''Creates a linear or exponential lighting fade.'''
 # Used within lighting.fade_lights(fade:str)
 
     e = 2.718282
-    scale_factor = 0.370
+    # scale_factor = 0.370
+    scale_factor = 0.373
     base = 1
     if ease_type == 'IN' or 'OUT':
         base = e * scale_factor
@@ -320,13 +321,16 @@ def get_ease(dur:int=3500, ease_type:str=None):
         step = base**exponent
         curve.append(int(entities.DEFAULT_CYCLE * step))
         exponent -= 1
-    # print(sum(curve))
+    print(sum(curve))
 # Trim the curve
     ease = []
     for i in curve[::-1]:
+        if i in (0, 1, 2):
+            continue
         if sum(ease) < dur:
             ease.append(i)
-    # print(sum(ease))
+    print(sum(ease))
+    print(ease)
 
     if ease_type == 'OUT':
         return ease[::-1]
