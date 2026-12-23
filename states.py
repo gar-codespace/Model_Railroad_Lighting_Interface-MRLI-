@@ -5,7 +5,6 @@ These are the functions called from run_lighting_effect and run_ambient_effect i
 '''
 
 import entities
-import elements
 import model
 import lighting
 
@@ -91,11 +90,11 @@ def effects_click():
     '''Select an effect.'''
 
     entities.CURRENT_EFFECT = entities.EFFECTS_MENU.get(entities.EFFECTS_HILIGHTED_EFFECT)
-    entities.EFFECT = getattr(elements, entities.CURRENT_EFFECT[1])
+    model.get_effect()
     entities.CUR_WP = entities.CURRENT_EFFECT[2]
 
     entities.MACHINE_STATE = States.STATIC
-    if len(entities.EFFECT['WAYPOINTS']) > 1:
+    if entities.CURRENT_EFFECT[3] == 'A':
         entities.MACHINE_STATE = States.ANIMATED
 
     lighting.set_up_lighting()
@@ -381,9 +380,8 @@ def standby_toggle_standby():
 
     entities.EVENT_TRACK = entities.STANDBY_OUT_CLIP
 
-    effect = getattr(elements, entities.CURRENT_EFFECT[1])
-
-    model.set_bank_values(effect['BANKS'])
+    banks = model.get_banks()
+    model.set_bank_values(banks)
     entities.MACHINE_STATE = entities.STANDBY_TOGGLE
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 

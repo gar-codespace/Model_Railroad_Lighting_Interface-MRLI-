@@ -9,8 +9,9 @@ import model
 def set_up_lighting():
 
 # Using effect definition
-  # entities.EFFECT is created at states.effects_click()
+  # entities.EFFECT is created at states.effects_click() - model.get_effect()
   # entities.CUR_WP is created at states.effects_click()
+  # entities.CUR_WP is also created at animated_set_next_waypoint()
     entities.NEXT_WP = model.get_next_waypoint()
     entities.CLOCK_CYCLE = entities.EFFECT['CLOCK_CYCLE']
     entities.WP_DUR = model.get_waypoint_duration()

@@ -294,6 +294,16 @@ def get_hour_step():
 
     return step_h
 
+def get_effect():
+
+    entities.EFFECT = getattr(elements, entities.CURRENT_EFFECT[1])
+
+def get_banks():
+
+    effect = getattr(elements, entities.CURRENT_EFFECT[1])
+
+    return effect['BANKS']
+    
 def increment_waypoint():
 
         entities.RED -= entities.STEP_R
