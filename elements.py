@@ -12,7 +12,7 @@ WELCOME_0 = {
     'DESC':'Fade Black to Day',
     'BEGIN':'W01', # Waypoint name
     'END':'W09', # Waypoint name
-    'DUR':5000, # Milliseconds
+    'DUR':4500, # Milliseconds
     'BANKS':(1, 0, 1, 1, 1), # On or off
     'EASE':'OUT', # IN, OUT or None for linear
 }

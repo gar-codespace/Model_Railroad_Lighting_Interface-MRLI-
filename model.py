@@ -95,11 +95,11 @@ def get_encoder(pico_tra:int, pico_trb:int, pico_psh:int=None, params:dict={}) -
 ################## DISPLAY LISTS ######################
 
 def make_effects_menu():
-    '''Make the effects menu from entities.MENU_ITEMS.'''
+    '''Make the effects menu from entities.EFFECTS_MENU_ITEMS.'''
 
     effects_menu:dict = {}
 
-    menu_items = entities.MENU_ITEMS
+    menu_items = entities.EFFECTS_MENU_ITEMS
 
     for index, item in enumerate(menu_items):
         effect = getattr(elements, item[0])
@@ -320,13 +320,13 @@ def get_ease(dur:int=3500, ease_type:str=None):
         step = base**exponent
         curve.append(int(entities.DEFAULT_CYCLE * step))
         exponent -= 1
-    print(sum(curve))
+    # print(sum(curve))
 # Trim the curve
     ease = []
     for i in curve[::-1]:
         if sum(ease) < dur:
             ease.append(i)
-    print(sum(ease))
+    # print(sum(ease))
 
     if ease_type == 'OUT':
         return ease[::-1]

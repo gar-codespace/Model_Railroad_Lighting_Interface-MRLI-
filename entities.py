@@ -1,8 +1,9 @@
 '''
 Model Railroad Lighting Interface (MRLI)
 
-All the settings for the program are here.
 All the packaged libraries are in one place.
+All the program constants are here.
+All the program variables are here.
 '''
 
 __project__ = 'Model Railroad Lighting Interface'
@@ -18,9 +19,9 @@ from random import randint as RANDINT
 import utime as UTIME
 import framebuf as FRAMEBUF
 import uasyncio as UASYNCIO
-# Hardwrae driver libraries are imported by the hardware interface.
+# Hardware driver libraries are imported by the hardware interface.
 
-################## HARDWARE ######################
+################## CONSTANTS ######################
 
 ################## RASPI PICO PARAMETERS ######################
 
@@ -187,12 +188,7 @@ BUTTON_0 = {
             'LONG_MSG':'long press'
             }
 
-
-################## PROGRAM CONSTANTS ######################
-
-FAST_TIME_CLOCK = 8 # used in model railroading to 'scale' time.
-
-################## DISPLAY SETTINGS ######################
+################## DISPLAY DEFINITIONS ######################
 
 DISPLAY_BRIGHT = 70
 DISPLAY_DIM = 1
@@ -207,19 +203,34 @@ MAIN_FORMAT =  {
                 }
 
 
-# ################## NAVIGATION ######################
+################### NAVIGATION ######################
 
 ########### MACHINE_STATE: WELCOME
 WELCOME_SCREEN = ['M.U.T.T.', 'Metropolitan', 'Union ', 'Transfer', 'Terminal'] # 6 lines maximum, 15 char per line
 
 ########### MACHINE_STATE: EFFECTS
 
-MENU_ITEMS = (('MAINT',0), ('DAY',0), ('OVERCAST',0), ('TWILIGHT',0), ('NIGHT',0), ('ALL_DAY',0), ('ALL_DAY',1), ('ALL_DAY',2), ('ALL_DAY',3), ('ALL_DAY',4), ('ALL_DAY',5), ('CLOUDY',0), ('STORMY',0))
-
-EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
+EFFECTS_MENU_ITEMS = (('MAINT',0), # (Definition, Waypoint)
+                      ('DAY',0),
+                      ('OVERCAST',0),
+                      ('TWILIGHT',0),
+                      ('NIGHT',0),
+                      ('ALL_DAY',0),
+                      ('ALL_DAY',1),
+                      ('ALL_DAY',2),
+                      ('ALL_DAY',3),
+                      ('ALL_DAY',4),
+                      ('ALL_DAY',5),
+                      ('CLOUDY',0),
+                      ('STORMY',0)
+                      )
 EFFECTS_MENU_STATIC_SYMBOL = '|'
 EFFECTS_MENU_ANIMATED_SYMBOL = '>'
+EFFECTS_HIGHLIGHT_ROW = 2 # which row is hilighted
 EFFECTS_RECT = [0, 'y', 128, 12, 1]
+
+########### MACHINE_STATE: ANIMATED
+FAST_TIME_CLOCK = 8 # used in model railroading to 'scale' time.
 
 ########### MACHINE_STATE: STATIC
 STATIC_SELECT_ROW = 3 # In STATIC state, the encoder moves the rectangle up and down
@@ -236,10 +247,10 @@ EDIT_SCREEN_ITEMS = [
                  'COOL'
                 ]
 EDIT_RECT = [54, 'y', 74, 12, 1]
-EDIT_PWM_TICKS = 10 # How many ticks per indent of the rotary encoder when changing color values.
+EDIT_PWM_STEPS = 10 # How many PWM steps a color changes per indent of the rotary encoder.
                     # Smaller is finer control.
 
-################## AUDIO SETTINGS ######################
+################## AUDIO PARAMETERS ######################
 
 PAD_MIN = 2000 # Pad is the time between ambient sound (ms).
 PAD_MAX = 15000 # maximum time between ambient sounds (ms).
@@ -250,7 +261,7 @@ PAUSE_CLIP = 'TRACK23'
 UNPAUSE_CLIP = 'TRACK09'
 
 
-################## PROGRAM VARIABLES ######################
+################## VARIABLES ######################
 
 EFFECTS_MENU:dict = {} # Created on startup by model.make_effects_menu().
 EFFECTS_MENU_FIRST_ITEM:int # Calculated on startup by model.get_menu_first_item().
