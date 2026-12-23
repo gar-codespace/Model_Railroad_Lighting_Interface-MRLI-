@@ -107,8 +107,11 @@ def make_effects_menu():
         name = effect['EFFECT_NAME']
         if not effect['USE_NAME']:
             name = effect['NAMES'][item[1]]
+        type = 'S'
+        if len(effect['WAYPOINTS']) > 1:
+            type = 'A'
 
-        effects_menu[index] = (name, item[0], item[1])
+        effects_menu[index] = (name, item[0], item[1], type)
 
     entities.EFFECTS_MENU = effects_menu
 
@@ -167,19 +170,19 @@ def get_status_list() -> list:
 
     status_screen.append(first_line)
     
-    value = pwm_percent(entities.RED)
+    value = _pwm_percent(entities.RED)
     status_screen.append(f'  Red: {value:.4%}')
 
-    value = pwm_percent(entities.GREEN)
+    value = _pwm_percent(entities.GREEN)
     status_screen.append(f'Green: {value:.4%}')
 
-    value = pwm_percent(entities.BLUE)
+    value = _pwm_percent(entities.BLUE)
     status_screen.append(f' Blue: {value:.4%}')
 
-    value = pwm_percent(entities.WARM)
+    value = _pwm_percent(entities.WARM)
     status_screen.append(f' Warm: {value:.4%}')
 
-    value = pwm_percent(entities.COOL)
+    value = _pwm_percent(entities.COOL)
     status_screen.append(f' Cool: {value:.4%}')
 
     return status_screen
@@ -188,7 +191,7 @@ def get_empty_list() -> list:
 
     return ['' for _ in range(entities.MAIN_FORMAT['ROWS'])]
 
-def pwm_percent(pwm) ->float:
+def _pwm_percent(pwm) ->float:
     '''Convert a pwm value to decimal percentage.'''
 
     return pwm / entities.PWM_STEPS
@@ -321,7 +324,7 @@ def get_ease(dur:int=3500, ease_type:str=None):
         step = base**exponent
         curve.append(int(entities.DEFAULT_CYCLE * step))
         exponent -= 1
-    print(sum(curve))
+    # print(sum(curve))
 # Trim the curve
     ease = []
     for i in curve[::-1]:
@@ -329,8 +332,8 @@ def get_ease(dur:int=3500, ease_type:str=None):
             continue
         if sum(ease) < dur:
             ease.append(i)
-    print(sum(ease))
-    print(ease)
+    # print(sum(ease))
+    # print(ease)
 
     if ease_type == 'OUT':
         return ease[::-1]

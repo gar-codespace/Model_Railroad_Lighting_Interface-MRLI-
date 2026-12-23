@@ -49,6 +49,7 @@ class Display:
     # Make the bus type specified in params[BUS]
         attr = f'get_{com['TYPE']}'
         bus = getattr(model, attr)(com)
+    # Put it all together.
         self.display = driver(params=params, bus=bus)
         entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.display.get_log()}, {specs['COM']}={bus})')
         
@@ -120,9 +121,9 @@ class Sound:
         reset = None
         if params['RESET']:
             reset = entities.PIN(entities.PICO_PIN['RESET'], entities.PIN.IN)
-
-        self.sound_board = driver(params=params, bus=bus, reset=reset)
         self.file_format = params['FORMAT']
+    # Put it all together.
+        self.sound_board = driver(params=params, bus=bus, reset=reset)
         entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.sound_board.get_log()}, {specs['COM']}={bus})')
 
     def reset_sound_board(self):

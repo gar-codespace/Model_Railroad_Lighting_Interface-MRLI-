@@ -2,24 +2,24 @@
 Model Railroad Lighting Interface (MRLI)
 
 All the packaged libraries are in one place.
+Hardware driver libraries are imported by the hardware interface.
 All the program constants are here.
 All the program variables are here.
 '''
 
 __project__ = 'Model Railroad Lighting Interface'
-__version__ = '20261201.2.3'
+__version__ = '20261201.2.4'
 __repo__ = 'https://github.com/gar-codespace/Diorama_Lighting_Automation'
 
 
 # packaged libraries are kept to a minimum
 from machine import Pin as PIN, I2C, PWM, UART
-# from machine import Timer as TIMER # Used with hw_rotary_encoder
+# from machine import Timer as TIMER # Used with hw_rotary_encoder.timer_tick()
 from micropython import const as CONST
 from random import randint as RANDINT
 import utime as UTIME
 import framebuf as FRAMEBUF
 import uasyncio as UASYNCIO
-# Hardware driver libraries are imported by the hardware interface.
 
 ################## CONSTANTS ######################
 
@@ -286,6 +286,7 @@ CUR_WP  :int  = None # Current waypoint (index).
 NEXT_WP :int  = 0 # Next waypoint (index).
 HOUR  :float  = 0.0 # Fast time clock display.
 WP_DUR  :int  = 1 # Waypoint duration (number of cycles).
+STEP_H:float  = 0.0 # Increment the hour.
  
 RED     :int  = 32500 # PWM value.
 GREEN   :int  = 32500
@@ -297,7 +298,6 @@ STEP_G  :int  = 0 # Can be positive, negative or zero.
 STEP_B  :int  = 0
 STEP_W  :int  = 0
 STEP_C  :int  = 0
-STEP_H:float  = 0.0 # Increment the hour.
 
 TRACK      :dict = None # current sound clip dictionary.
 EVENT_TRACK:str = WELCOME_CLIP # Track played one time on event.
