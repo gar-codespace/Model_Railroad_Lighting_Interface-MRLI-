@@ -151,8 +151,8 @@ class MRLI:
         '''Encoder single click.'''
 
         try: # Plays either the pause or unpaused sound clip
-            attrib = f'{entities.MACHINE_STATE}_select_clip'
-            getattr(states, attrib)() # IE states.animated_select_clip()
+            attrib = f'{entities.MACHINE_STATE}_pause_clip'
+            getattr(states, attrib)() # IE states.animated_pause_clip()
             self.sound.play_track_now(track_name=entities.EVENT_TRACK)
         except:
             pass

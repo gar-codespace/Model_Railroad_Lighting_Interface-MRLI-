@@ -7,7 +7,6 @@ The sound driver library is specified its parameters dictionary.
 
 import entities
 import model
-import states
 
 '''
 display specs:
@@ -72,7 +71,7 @@ class Display:
 
         try: # Underscore the waypoint name
             attrib = f'{entities.MACHINE_STATE}_get_underscore'
-            getattr(states, attrib)
+            getattr(model, attrib)
             self.display.line(0, 10, 128, 10, 1)
         except:
             pass

@@ -261,6 +261,16 @@ def edit_get_hilight():
     rect[1] = hilight_row
 
     return rect
+
+def animated_get_underscore():
+    '''Underscore the first line where appropriate.'''
+
+def static_get_underscore():
+    '''Underscore the first line where appropriate.'''
+
+def edit_get_underscore():
+    '''Underscore the first line where appropriate.'''
+
 ################## SOUND CLIPS ######################
 
 def get_audio_track(track_name:str=None, format:str=None) -> dict:

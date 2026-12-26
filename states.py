@@ -104,15 +104,6 @@ def effects_click():
 
     return model.get_status_list()
 
-# def effects_get_hilight():
-
-#     rect = entities.EFFECTS_RECT
-#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-#     hilight_row = entities.EFFECTS_HIGHLIGHT_ROW * hilight_height
-#     rect[1] = hilight_row
-
-#     return rect
-
 def effects_toggle_standby():
     '''Puts machine in standby.'''
 
@@ -124,7 +115,7 @@ def effects_toggle_standby():
 ########### MACHINE_STATE: ANIMATED
 
 
-def animated_select_clip():
+def animated_pause_clip():
     '''Selects the paused sound clip.'''
 
     entities.EVENT_TRACK = entities.PAUSE_CLIP
@@ -177,9 +168,6 @@ def animated_play_sound():
 def animated_run_vfx():
     '''Visual effects run in this state.'''
 
-def animated_get_underscore():
-    '''Underscore the first line where appropriate.'''
-
 
 ########### MACHINE_STATE: STATIC
 
@@ -215,18 +203,6 @@ def static_multi():
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
-
-# def static_get_hilight():
-
-#     rect = entities.STATIC_RECT
-#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-#     hilight_row = entities.STATIC_SELECT_ROW * hilight_height
-#     rect[1] = hilight_row
-
-#     return rect
-
-def static_get_underscore():
-    '''Underscore the first line where appropriate.'''
 
 def static_toggle_standby():
     '''Puts machine in standby.'''
@@ -286,18 +262,6 @@ def edit_click():
 
     return model.get_status_list()
 
-# def edit_get_hilight():
-
-#     rect = entities.EDIT_RECT
-#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-#     hilight_row = entities.STATIC_SELECT_ROW * hilight_height
-#     rect[1] = hilight_row
-
-#     return rect
-
-def edit_get_underscore():
-    '''Underscore the first line where appropriate.'''
-
 def edit_toggle_standby():
     '''Puts machine in standby.'''
 
@@ -319,7 +283,7 @@ def edit_play_sound():
 ########### MACHINE_STATE: PAUSED
 
 
-def paused_select_clip():
+def paused_pause_clip():
 
     entities.EVENT_TRACK = entities.UNPAUSE_CLIP
 
