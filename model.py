@@ -162,13 +162,8 @@ def get_status_list() -> list:
 
     status_screen: list = []
 
-    # The first line can change, depending on the machine state
-    attrib = f'{entities.MACHINE_STATE}_first_line'
-    first_line = getattr(states, attrib)() # IE ststes.animated_first_line()
-
-    # first_line = 'here'
-
-    status_screen.append(first_line)
+    attrib = f'_first_line_{entities.MACHINE_STATE}'
+    status_screen.append(globals().get(attrib)())
     
     value = _pwm_percent(entities.RED)
     status_screen.append(f'  Red: {value:.4%}')
@@ -190,6 +185,43 @@ def get_status_list() -> list:
 def get_empty_list() -> list:
 
     return ['' for _ in range(entities.MAIN_FORMAT['ROWS'])]
+
+def _first_line_animated():
+    '''The first line of the status screen is the time or effect or waypoint name.'''
+    '''Can't import datetime for some reason.'''
+
+    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
+    line_format = f'^{char_per_row}s' # Center on screen
+
+    if entities.EFFECT['USE_NAME']:
+        name = entities.EFFECT['NAMES'][entities.CUR_WP]
+        return f'{name:{line_format}}'
+    else:
+        if int(entities.HOUR) >= 24:
+            entities.HOUR = 0
+
+        hour = f'0{int(entities.HOUR)}'[-2:]
+        minute = f'0{int((entities.HOUR - int(entities.HOUR))*60.0)}'[-2:]
+
+        return f' Hour: {hour}:{minute}'
+
+def _first_line_static():
+    '''The first line of the status screen is the effect name.'''
+
+    name = entities.CURRENT_EFFECT[0]
+    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
+    line_format = f'^{char_per_row}s' # Center on screen
+
+    return f'{name:{line_format}}'
+
+def _first_line_edit():
+    '''The first line of the status screen is the effect name.'''
+
+    name = entities.CURRENT_EFFECT[0]
+    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
+    line_format = f'^{char_per_row}s' # Center on screen
+
+    return f'{name:{line_format}}'
 
 def _pwm_percent(pwm) ->float:
     '''Convert a pwm value to decimal percentage.'''

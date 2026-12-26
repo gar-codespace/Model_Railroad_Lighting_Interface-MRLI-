@@ -177,27 +177,6 @@ def animated_play_sound():
 def animated_run_vfx():
     '''Visual effects run in this state.'''
 
-def animated_first_line():
-    '''The first line of the status screen is the time or effect or waypoint name.'''
-    '''Can't import datetime for some reason.'''
-
-    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
-    line_format = f'^{char_per_row}s' # Center on screen
-
-    if entities.EFFECT['USE_NAME']:
-        name = entities.EFFECT['NAMES'][entities.CUR_WP]
-        text = f'{name:{line_format}}'
-    else:
-        if int(entities.HOUR) >= 24:
-            entities.HOUR = 0
-
-        hour = f'0{int(entities.HOUR)}'[-2:]
-        minute = f'0{int((entities.HOUR - int(entities.HOUR))*60.0)}'[-2:]
-
-        text = f' Hour: {hour}:{minute}'
-
-    return text
-
 def animated_get_underscore():
     '''Underscore the first line where appropriate.'''
 
@@ -265,15 +244,6 @@ def static_bank(name):
 
 def static_play_sound():
     '''Sound FX clips play in this state.'''
-
-def static_first_line():
-    '''The first line of the status screen is the effect name.'''
-
-    name = entities.CURRENT_EFFECT[0]
-    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
-    line_format = f'^{char_per_row}s' # Center on screen
-
-    return f'{name:{line_format}}'
 
 
 ########### MACHINE_STATE: EDIT
@@ -344,15 +314,6 @@ def edit_bank(name):
 
 def edit_play_sound():
     '''Sound FX clips play in this state.'''
-
-def edit_first_line():
-    '''The first line of the status screen is the effect name.'''
-
-    name = entities.CURRENT_EFFECT[0]
-    char_per_row = entities.MAIN_FORMAT['CHAR_PER_ROW']
-    line_format = f'^{char_per_row}s' # Center on screen
-
-    return f'{name:{line_format}}'
 
 
 ########### MACHINE_STATE: PAUSED
