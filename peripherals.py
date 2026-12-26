@@ -65,7 +65,7 @@ class Display:
 
         try: # add the hilight rectangle
             attrib = f'{entities.MACHINE_STATE}_get_hilight'
-            rect = getattr(states, attrib)()
+            rect = getattr(model, attrib)()
             self.display.rect(rect[0], rect[1], rect[2], rect[3], rect[4])
         except:
             pass

@@ -104,14 +104,14 @@ def effects_click():
 
     return model.get_status_list()
 
-def effects_get_hilight():
+# def effects_get_hilight():
 
-    rect = entities.EFFECTS_RECT
-    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-    hilight_row = entities.EFFECTS_HIGHLIGHT_ROW * hilight_height
-    rect[1] = hilight_row
+#     rect = entities.EFFECTS_RECT
+#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+#     hilight_row = entities.EFFECTS_HIGHLIGHT_ROW * hilight_height
+#     rect[1] = hilight_row
 
-    return rect
+#     return rect
 
 def effects_toggle_standby():
     '''Puts machine in standby.'''
@@ -216,14 +216,14 @@ def static_multi():
 
     return model.get_effects_list()
 
-def static_get_hilight():
+# def static_get_hilight():
 
-    rect = entities.STATIC_RECT
-    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-    hilight_row = entities.STATIC_SELECT_ROW * hilight_height
-    rect[1] = hilight_row
+#     rect = entities.STATIC_RECT
+#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+#     hilight_row = entities.STATIC_SELECT_ROW * hilight_height
+#     rect[1] = hilight_row
 
-    return rect
+#     return rect
 
 def static_get_underscore():
     '''Underscore the first line where appropriate.'''
@@ -286,14 +286,14 @@ def edit_click():
 
     return model.get_status_list()
 
-def edit_get_hilight():
+# def edit_get_hilight():
 
-    rect = entities.EDIT_RECT
-    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
-    hilight_row = entities.STATIC_SELECT_ROW * hilight_height
-    rect[1] = hilight_row
+#     rect = entities.EDIT_RECT
+#     hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+#     hilight_row = entities.STATIC_SELECT_ROW * hilight_height
+#     rect[1] = hilight_row
 
-    return rect
+#     return rect
 
 def edit_get_underscore():
     '''Underscore the first line where appropriate.'''

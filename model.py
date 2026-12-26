@@ -7,7 +7,6 @@ The rotary encoder driver library is specified in the parameters dictionary.
 
 import entities
 import elements
-import states
 
 
 def logger():
@@ -236,6 +235,32 @@ def _get_index_double() ->tuple:
 
     return index_double
 
+def effects_get_hilight():
+
+    rect = entities.EFFECTS_RECT
+    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+    hilight_row = entities.EFFECTS_HIGHLIGHT_ROW * hilight_height
+    rect[1] = hilight_row
+
+    return rect
+
+def static_get_hilight():
+
+    rect = entities.STATIC_RECT
+    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+    hilight_row = entities.STATIC_SELECT_ROW * hilight_height
+    rect[1] = hilight_row
+
+    return rect
+
+def edit_get_hilight():
+
+    rect = entities.EDIT_RECT
+    hilight_height = entities.MAIN_FORMAT['LINE_HEIGHT']
+    hilight_row = entities.STATIC_SELECT_ROW * hilight_height
+    rect[1] = hilight_row
+
+    return rect
 ################## SOUND CLIPS ######################
 
 def get_audio_track(track_name:str=None, format:str=None) -> dict:
