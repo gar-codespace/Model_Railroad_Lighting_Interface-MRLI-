@@ -284,6 +284,7 @@ def edit_play_sound():
 
 
 def paused_pause_clip():
+    '''Selects the unpaused sound clip.'''
 
     entities.EVENT_TRACK = entities.UNPAUSE_CLIP
 
