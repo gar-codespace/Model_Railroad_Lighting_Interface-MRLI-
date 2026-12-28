@@ -43,6 +43,12 @@ def _set_color_values(element):
     entities.WARM  = int(element['WARM'] * entities.PWM_STEPS)
     entities.COOL  = int(element['COOL'] * entities.PWM_STEPS)
 
+def toggle_bank(name):
+    '''Toggles the named LED bank on or off in machine state STATIC or EDIT.'''
+
+    relay = f'{name}_R'
+    entities.PIN(entities.PICO_PIN[relay]).toggle()
+
 ################ visual effects methods #################
 
 def fade_lights(fade:str):

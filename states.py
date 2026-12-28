@@ -202,9 +202,7 @@ def static_toggle_standby():
 def static_bank(name):
     '''Toggles the named LED bank on or off.'''
 
-    relay = f'{name}_R'
-
-    entities.PIN(entities.PICO_PIN[relay]).toggle()
+    lighting.toggle_bank(name)
 
 def static_play_sound():
     '''Sound FX clips play in this state.'''
@@ -260,9 +258,11 @@ def edit_toggle_standby():
 def edit_bank(name):
     '''Toggles the named LED bank on or off.'''
 
-    relay = f'{name}_R'
+    lighting.toggle_bank(name)
 
-    entities.PIN(entities.PICO_PIN[relay]).toggle()
+    # relay = f'{name}_R'
+
+    # entities.PIN(entities.PICO_PIN[relay]).toggle()
 
 def edit_play_sound():
     '''Sound FX clips play in this state.'''

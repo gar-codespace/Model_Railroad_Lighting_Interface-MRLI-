@@ -193,7 +193,7 @@ class MRLI:
         '''The scenic and 5 LED bank buttons.'''
 
         try:
-            attrib = f'{entities.MACHINE_STATE}_bank' # IE states.edit_bank(name, index)
+            attrib = f'{entities.MACHINE_STATE}_bank' # IE lighting.edit_bank(name)
             getattr(states, attrib)(name)
         except:
             pass
