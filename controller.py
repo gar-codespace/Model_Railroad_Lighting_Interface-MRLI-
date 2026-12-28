@@ -78,7 +78,7 @@ class MRLI:
 
             try: # increment_waypoint only for animated effects
                 attrib = f'{entities.MACHINE_STATE}_increment_waypoint'
-                getattr(states, attrib)() # IE states.animated_increment_waypoint()
+                getattr(model, attrib)() # IE states.animated_increment_waypoint()
                 model.set_pwm_values()
                 self.main_display.update_display(model.get_status_list())
             except:

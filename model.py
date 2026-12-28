@@ -370,8 +370,8 @@ def get_banks():
     effect = getattr(elements, entities.CURRENT_EFFECT[1])
 
     return effect['BANKS']
-    
-def increment_waypoint():
+
+def animated_increment_waypoint():
 
         entities.RED -= entities.STEP_R
         entities.GREEN -= entities.STEP_G
@@ -381,6 +381,15 @@ def increment_waypoint():
 
         entities.HOUR += entities.STEP_H
         entities.WP_DUR -= 1
+
+def log_waypoint():
+
+        entities.WAYPOINT_END = entities.UTIME.time()
+        entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
+        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
+        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
+        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
+        entities.WAYPOINT_START = entities.UTIME.time()
 
 def get_ease(dur:int=3500, ease_type:str=None):
     '''Creates a linear or exponential lighting fade.'''

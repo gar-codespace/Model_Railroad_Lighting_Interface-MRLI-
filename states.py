@@ -130,25 +130,13 @@ def animated_multi():
 
     return model.get_effects_list()
 
-def animated_increment_waypoint():
-
-    model.increment_waypoint()
-
 def animated_set_next_waypoint():
 
     if entities.WP_DUR <= 1:
 
-        entities.WAYPOINT_END = entities.UTIME.time()
-        entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
-
         entities.CUR_WP = model.get_next_waypoint()
         lighting.set_up_lighting()
-
-        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
-        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
-        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
-
-        entities.WAYPOINT_START = entities.UTIME.time()
+        model.log_waypoint()
 
 def animated_toggle_standby():
     '''Puts machine in standby.'''

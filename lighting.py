@@ -72,7 +72,7 @@ def fade_lights(fade:str):
     entities.STEP_C = model.get_color_step(start['COOL'], finish['COOL'])
 
     for i in ease:
-        model.increment_waypoint()
+        model.animated_increment_waypoint()
         model.set_pwm_values()
         entities.UTIME.sleep_ms(i)
 
