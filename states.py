@@ -115,11 +115,6 @@ def effects_toggle_standby():
 ########### MACHINE_STATE: ANIMATED
 
 
-def animated_pause_clip():
-    '''Selects the paused sound clip.'''
-
-    entities.EVENT_TRACK = entities.PAUSE_CLIP
-
 def animated_click():
     '''Pause effect.'''
 
@@ -167,6 +162,11 @@ def animated_play_sound():
 
 def animated_run_vfx():
     '''Visual effects run in this state.'''
+
+def animated_pause_clip():
+    '''Selects the paused sound clip.'''
+
+    entities.EVENT_TRACK = entities.PAUSE_CLIP
 
 
 ########### MACHINE_STATE: STATIC
@@ -283,11 +283,6 @@ def edit_play_sound():
 ########### MACHINE_STATE: PAUSED
 
 
-def paused_pause_clip():
-    '''Selects the unpaused sound clip.'''
-
-    entities.EVENT_TRACK = entities.UNPAUSE_CLIP
-
 def paused_click():
     '''Unpause animated effect.'''
 
@@ -296,6 +291,11 @@ def paused_click():
     entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_status_list()
+
+def paused_pause_clip():
+    '''Selects the unpaused sound clip.'''
+
+    entities.EVENT_TRACK = entities.UNPAUSE_CLIP
 
 
 ########### MACHINE_STATE: STANDBY

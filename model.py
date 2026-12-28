@@ -416,38 +416,3 @@ def get_ease(dur:int=3500, ease_type:str=None):
         return ease[::-1]
     else:
         return ease
-
-################## SERIAL PROTOCOLS ######################
-
-def get_i2c(params):
-    '''I2C is used for the display.'''
-
-    sda = entities.PIN(entities.PICO_PIN[params['SDA']])
-    scl = entities.PIN(entities.PICO_PIN[params['SCL']])
-    id = params['ID']
-    freq = params['FREQ']
-
-    i2c = entities.I2C(id=id, sda=sda, scl=scl, freq=freq)
-
-    return i2c
-
-def get_spi(params):
-    ...
-
-def get_uart(params):
-
-    try:
-        tx = entities.PIN(entities.PICO_PIN[params['TX']])
-    except:
-        tx = None
-    try:
-        rx = entities.PIN(entities.PICO_PIN[params['RX']])
-    except:
-        rx = None
-
-    id = params['ID']
-    baud = params['FREQ']
-
-    uart = entities.UART(id, baudrate=baud, tx=tx, rx=rx)
-
-    return uart

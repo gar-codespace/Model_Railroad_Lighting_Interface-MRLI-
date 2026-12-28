@@ -46,8 +46,8 @@ class Display:
     # Import the driver library specified in params[DRIVER]
         driver = __import__(params['DRIVER']).Driver
     # Make the bus type specified in params[BUS]
-        attr = f'get_{com['TYPE']}'
-        bus = getattr(model, attr)(com)
+        attrib = f'get_{com['TYPE']}'
+        bus = globals().get(attrib)(com)
     # Put it all together.
         self.display = driver(params=params, bus=bus)
         entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.display.get_log()}, {specs['COM']}={bus})')
@@ -114,8 +114,8 @@ class Sound:
     # Import the driver library specified in params[DRIVER]
         driver = __import__(params['DRIVER']).Driver
     # Make the bus type specified in params[BUS]
-        attr = f'get_{com['TYPE']}'
-        bus = getattr(model, attr)(com)
+        attrib = f'get_{com['TYPE']}'
+        bus = globals().get(attrib)(com)
     # For the Adafruit SFX board there is a reset pin, maybe not for other boards
         reset = None
         if params['RESET']:
@@ -145,4 +145,37 @@ class Sound:
         self.sound_board.stop()
 
         return
-    
+
+################## SERIAL PROTOCOLS ######################
+
+def get_i2c(params):
+
+    sda = entities.PIN(entities.PICO_PIN[params['SDA']])
+    scl = entities.PIN(entities.PICO_PIN[params['SCL']])
+    id = params['ID']
+    freq = params['FREQ']
+
+    i2c = entities.I2C(id=id, sda=sda, scl=scl, freq=freq)
+
+    return i2c
+
+def get_spi(params):
+    ...
+
+def get_uart(params):
+
+    try:
+        tx = entities.PIN(entities.PICO_PIN[params['TX']])
+    except:
+        tx = None
+    try:
+        rx = entities.PIN(entities.PICO_PIN[params['RX']])
+    except:
+        rx = None
+
+    id = params['ID']
+    baud = params['FREQ']
+
+    uart = entities.UART(id, baudrate=baud, tx=tx, rx=rx)
+
+    return uart
