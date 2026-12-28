@@ -255,10 +255,10 @@ EDIT_PWM_STEPS = 10 # How many PWM steps a color changes per indent of the rotar
 PAD_MIN = 2000 # Pad is the time between ambient sound (ms).
 PAD_MAX = 15000 # maximum time between ambient sounds (ms).
 WELCOME_CLIP = 'TRACK10' # Played on start up.
-STANDBY_IN_CLIP = 'TRACK23'
-STANDBY_OUT_CLIP = 'TRACK09'
-PAUSE_CLIP = 'TRACK23'
-UNPAUSE_CLIP = 'TRACK09'
+STANDBY_IN_CLIP = 'TRACK40'
+STANDBY_OUT_CLIP = 'TRACK42'
+PAUSE_CLIP = 'TRACK41'
+UNPAUSE_CLIP = 'TRACK42'
 
 
 ################## VARIABLES ######################

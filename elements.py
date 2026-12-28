@@ -638,6 +638,26 @@ TRACK39 = {'NAME':'Seagulls 6',
            'VOLUME':1,
           } # Same as Seagulls 1
 
+TRACK40 = {'NAME':'Goodbye',
+           'DURATION':2,
+           'ADAFRUIT':'GOODBYE1OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK41 = {'NAME':'See You Soon',
+           'DURATION':2,
+           'ADAFRUIT':'SEEYA001OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
+
+TRACK42 = {'NAME':'Welcome back',
+           'DURATION':2,
+           'ADAFRUIT':'WELCOME2OGG',
+           'VFX':None,
+           'VOLUME':1,
+          }
 
 ################## VISUAL EFFECTS ######################
 '''Possible confusion: LIGHTING and LIGHTNING look very similar.'''
