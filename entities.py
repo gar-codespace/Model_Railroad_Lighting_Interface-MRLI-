@@ -275,7 +275,6 @@ EFFECTS_HILIGHTED_EFFECT = 1 # EFFECTS_MENU key and default effect.
 CURRENT_EFFECT:tuple = None # A tuple from the effects menu.
 
 WAYPOINT_START = 0 # Used for the waypoint duration measurement.
-WAYPOINT_END   = 0 # Used for the waypoint duration measurement.
 WAYPOINT_TIME  = 0 # Time the waypoint actually ran (seconds).
 
 EFFECT  :dict = None # The current effect definition dictionary.

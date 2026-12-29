@@ -27,12 +27,9 @@ def log_item(item:str=''):
 
 def log_waypoint():
 
-    entities.WAYPOINT_END = entities.UTIME.time()
-    entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
     log_item(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
     log_item(f'New Waypoint: {entities.WAYPOINT['DESC']}')
     log_item(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
-    entities.WAYPOINT_START = entities.UTIME.time()
 
 ################## MACHINE ######################
 
