@@ -133,12 +133,10 @@ def animated_multi():
 def animated_set_next_waypoint():
 
     if entities.WP_DUR <= 1:
-
-        entities.WAYPOINT_TIME = entities.UTIME.time() - entities.WAYPOINT_START
+        
         entities.CUR_WP = model.get_next_waypoint()
         lighting.set_up_lighting()
-        model.log_waypoint()
-        entities.WAYPOINT_START = entities.UTIME.time()
+        model.mark_waypoint()
 
 def animated_toggle_standby():
     '''Puts machine in standby.'''

@@ -25,12 +25,6 @@ def log_item(item:str=''):
 
     entities.LOGGING_MESSAGE.append(item)
 
-def log_waypoint():
-
-    log_item(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
-    log_item(f'New Waypoint: {entities.WAYPOINT['DESC']}')
-    log_item(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
-
 ################## MACHINE ######################
 
 def assign_relay_pins():
@@ -327,6 +321,15 @@ def get_pad() -> int:
     return entities.RANDINT(entities.PAD_MIN, entities.PAD_MAX)
 
 ################## LIGHTING EFFECTS ######################
+
+def mark_waypoint():
+    '''Run from states.animated_set_next_waypoint()'''
+
+    entities.WAYPOINT_TIME = entities.UTIME.time() - entities.WAYPOINT_START
+    log_item(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
+    log_item(f'New Waypoint: {entities.WAYPOINT['DESC']}')
+    log_item(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
+    entities.WAYPOINT_START = entities.UTIME.time()
 
 def get_waypoint_duration():
 
