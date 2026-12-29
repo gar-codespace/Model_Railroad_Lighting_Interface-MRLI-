@@ -299,4 +299,4 @@ STEP_W  :int  = 0
 STEP_C  :int  = 0
 
 TRACK      :dict = None # current sound clip dictionary.
-EVENT_TRACK:str = WELCOME_CLIP # Track played one time on event.
+EVENT_TRACK:str  = WELCOME_CLIP # Track played one time on event.

@@ -141,10 +141,10 @@ CLOUDY = {
 'USE_NAME':    True,
 'CLOCK_CYCLE': 15,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W09','W09','W15','W15'],
-'DURATION':    [  1.0,  2.5,  1.0,  2.5],
-'RANDOM':      [   .8,   .8,   .8,   .8],
-'GROUPS':      [ 'B1', 'B1', 'B1', 'B1'],
+'WAYPOINTS':   [  'W09',     'W09',    'W15',      'W15'],
+'DURATION':    [    1.0,       2.5,      1.0,        2.5],
+'RANDOM':      [     .8,        .8,       .8,         .8],
+'GROUPS':      [   'B1',      'B1',     'B1',       'B1'],
 'NAMES':       ['Sunny', 'Roll In', 'Cloudy', 'Roll Out'],
 'BANKS':       (1, 0, 1, 1, 1),
 }
@@ -154,10 +154,10 @@ STORMY = {
 'USE_NAME':    True,
 'CLOCK_CYCLE': 4,
 'CLOCK_OFFSET':1,
-'WAYPOINTS':   ['W05','W05','W03','W03'],
-'DURATION':    [  1.0,  3.2,  1.0,  3.2],
-'RANDOM':      [   .8,   .8,   .8,   .8],
-'GROUPS':      [ 'E1', 'E1', 'E1', 'E1'],
+'WAYPOINTS':   [   'W05',      'W05',   'W03',     'W03'],
+'DURATION':    [     1.0,        3.2,     1.0,       3.2],
+'RANDOM':      [      .8,         .8,      .8,        .8],
+'GROUPS':      [    'E1',       'E1',    'E1',      'E1'],
 'NAMES':       ['Stormy', 'Roll Out', 'Clear', 'Roll In'],
 'BANKS':       (0, 0, 0, 0, 1),
 }
@@ -360,10 +360,10 @@ E1 = [ # Stormy test
 ################## AMBIENT SOUND TRACKS ######################
 
 TRACK00 = {'NAME':'Silence',
-           'DURATION':10,
-           'ADAFRUIT':'SILENCE1OGG',
-           'VFX':None,
-           'VOLUME':1,
+           'DURATION':10, # Seconds
+           'ADAFRUIT':'SILENCE1OGG', # Adafruit format
+           'VFX':None, # Associated VFX
+           'VOLUME':1, # Future use
           }
 
 TRACK01 = {'NAME':'Seagulls 1',

@@ -1,8 +1,8 @@
 '''
 Model Railroad Lighting Interface (MRLI)
 
-The push button driver library is specified in the parameters dictionary.
-The rotary encoder driver library is specified in the parameters dictionary.
+The push button driver library is specified in its parameters dictionary.
+The rotary encoder driver library is specified in its parameters dictionary.
 '''
 
 import entities
