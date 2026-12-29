@@ -61,6 +61,10 @@ class Driver:
 
         return self.log_message
     
+    def clear_log(self):
+
+        self.log_message = None 
+   
     def _flush_uart_input(self):
         '''Read any available data from the UART bus until none is left.'''
 

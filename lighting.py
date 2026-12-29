@@ -116,6 +116,6 @@ def run_vfx():
     try:
         attrib = f'run_{vfx}'
         globals().get(attrib)()
-        entities.LOGGING_MESSAGE.append(f'Visual Effect: {vfx}')
+        model.log_item(f'Visual Effect: {vfx}')
     except:
         pass

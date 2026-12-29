@@ -66,7 +66,11 @@ class Driver(entities.FRAMEBUF.FrameBuffer):
     def get_log(self):
 
         return self.log_message
-    
+
+    def clear_log(self):
+
+        self.log_message = None
+            
     def _init_display(self):
 
         init_commands = [

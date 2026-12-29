@@ -50,7 +50,8 @@ class Display:
         bus = globals().get(attrib)(com)
     # Put it all together.
         self.display = driver(params=params, bus=bus)
-        entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.display.get_log()}, {specs['COM']}={bus})')
+        model.log_item(f'{params['NAME']}({self.display.get_log()}, {specs['COM']}={bus})')
+        self.display.clear_log()
         
     def update_display(self, content:list = None):
 
@@ -123,7 +124,8 @@ class Sound:
         self.file_format = params['FORMAT']
     # Put it all together.
         self.sound_board = driver(params=params, bus=bus, reset=reset)
-        entities.LOGGING_MESSAGE.append(f'{params['NAME']}({self.sound_board.get_log()}, {specs['COM']}={bus})')
+        model.log_item(f'{params['NAME']}({self.sound_board.get_log()}, {specs['COM']}={bus})')
+        self.sound_board.clear_log()
 
     def reset_sound_board(self):
         ...

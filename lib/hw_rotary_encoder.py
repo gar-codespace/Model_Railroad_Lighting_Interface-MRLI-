@@ -90,7 +90,11 @@ class RotaryEncoder:
     def get_log(self):
 
         return self.log_message
-    
+
+    def clear_log(self):
+
+        self.log_message = None
+
     def on(self, event:str, callback:callable):
         '''Registers an event with a list of callbacks.'''
 
@@ -283,7 +287,7 @@ class RotaryEncoder:
                 listener(self._sw_clicks)
 
             except Exception as e:
-                entities.LOGGING_MESSAGE.append(f'Name:{__name__}.__call_listeners(), Listener:{listener}, Error:{e}')
+                self.log_message = (f'Name:{__name__}.__call_listeners(), Listener:{listener}, Error:{e}')
 
 
 class Encoder(RotaryEncoder):

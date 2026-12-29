@@ -32,7 +32,7 @@ def _into_standby():
 
     entities.STANDBY_TOGGLE = entities.MACHINE_STATE
     entities.MACHINE_STATE = States.STANDBY
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
 
 ########### MACHINE_STATE: WELCOME
@@ -40,19 +40,19 @@ def _into_standby():
 
 def welcome_anti_clockwise():
     entities.MACHINE_STATE = States.EFFECTS
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
 
 def welcome_clockwise():
     entities.MACHINE_STATE = States.EFFECTS
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
 
 def welcome_click():
     entities.MACHINE_STATE = States.EFFECTS
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
 
@@ -98,8 +98,8 @@ def effects_click():
         entities.MACHINE_STATE = States.ANIMATED
 
     lighting.set_up_lighting()
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
-    entities.LOGGING_MESSAGE.append(f'Selected Effect: {entities.EFFECT['EFFECT_NAME']}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Selected Effect: {entities.EFFECT['EFFECT_NAME']}')
     entities.WAYPOINT_START = entities.UTIME.time() # Waypoint duration timer.
 
     return model.get_status_list()
@@ -120,13 +120,13 @@ def animated_click():
 
     entities.MAIN_DISPLAY_BRIGHT = entities.DISPLAY_DIM
     entities.MACHINE_STATE = States.PAUSED
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
 def animated_multi():
     '''Return to the effects menu.'''
     
     entities.MACHINE_STATE = States.EFFECTS
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
 
@@ -180,7 +180,7 @@ def static_click():
     '''Select a color to edit.'''
 
     entities.MACHINE_STATE = States.EDIT
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_status_list()
 
@@ -188,7 +188,7 @@ def static_multi():
     '''Return to the effects menu.'''
     
     entities.MACHINE_STATE = States.EFFECTS
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_effects_list()
 
@@ -231,7 +231,7 @@ def edit_click():
     '''Return to the static menu.'''
 
     entities.MACHINE_STATE = States.STATIC
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_status_list()
 
@@ -259,7 +259,7 @@ def paused_click():
 
     entities.MACHINE_STATE = States.ANIMATED
     entities.MAIN_DISPLAY_BRIGHT = entities.DISPLAY_BRIGHT
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     return model.get_status_list()
 
@@ -280,7 +280,7 @@ def standby_toggle_standby():
     banks = model.get_banks()
     model.set_bank_values(banks)
     entities.MACHINE_STATE = entities.STANDBY_TOGGLE
-    entities.LOGGING_MESSAGE.append(f'Machine State: {entities.MACHINE_STATE}')
+    model.log_item(f'Machine State: {entities.MACHINE_STATE}')
 
     if entities.MACHINE_STATE == 'effects':
         return model.get_effects_list()

@@ -8,6 +8,7 @@ The rotary encoder driver library is specified in the parameters dictionary.
 import entities
 import elements
 
+################## LOGGING ######################
 
 def logger():
       '''Write machine progress somewhere, screen, log, Etc.'''
@@ -19,6 +20,19 @@ def logger():
             print(message)
 
       entities.LOGGING_MESSAGE = []
+
+def log_item(item:str=''):
+
+    entities.LOGGING_MESSAGE.append(item)
+
+def log_waypoint():
+
+    entities.WAYPOINT_END = entities.UTIME.time()
+    entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
+    entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
+    entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
+    entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
+    entities.WAYPOINT_START = entities.UTIME.time()
 
 ################## MACHINE ######################
 
@@ -73,7 +87,8 @@ def get_button(pico_pin:int, params:dict, name:str) ->object:
 
     driver = __import__(params['DRIVER']).Button
     button = driver(params=params, pin=pin, name=name)
-    entities.LOGGING_MESSAGE.append(button.get_log())
+    log_item(button.get_log())
+    button.clear_log()
 
     return button
 
@@ -87,7 +102,8 @@ def get_encoder(pico_tra:int, pico_trb:int, pico_psh:int=None, params:dict={}) -
 
     driver = __import__(params['DRIVER']).Encoder
     encoder = driver(params=params, pin_clk=trb, pin_dt=tra, pin_sw=psh)
-    entities.LOGGING_MESSAGE.append(encoder.get_log())
+    log_item(encoder.get_log())
+    encoder.clear_log()
 
     return encoder
 
@@ -299,7 +315,7 @@ def get_audio_track(track_name:str=None, format:str=None) -> dict:
     clip_name = track.get(format)
     entities.TRACK = track
 
-    entities.LOGGING_MESSAGE.append(f'Sound Clip: {track['NAME']}')
+    log_item(f'Sound Clip: {track['NAME']}')
     
     return clip_name
 
@@ -396,15 +412,6 @@ def animated_increment_waypoint():
 
         entities.HOUR += entities.STEP_H
         entities.WP_DUR -= 1
-
-def log_waypoint():
-
-        entities.WAYPOINT_END = entities.UTIME.time()
-        entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
-        entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
-        entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
-        entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
-        entities.WAYPOINT_START = entities.UTIME.time()
 
 def get_ease(dur:int=3500, ease_type:str=None):
     '''Creates a linear or exponential lighting fade.'''

@@ -79,7 +79,11 @@ class Button:
   def get_log(self):
 
       return self.log_message
-    
+
+  def clear_log(self):
+
+    self.log_message = None
+     
   def on(self, event:str, callback:callable):
       '''Registers an event with a list of callbacks.'''
 
@@ -207,7 +211,7 @@ class Button:
               callback(name, message)
 
           except Exception as e:
-              entities.LOGGING_MESSAGE.append(f'Name:{__name__}._callbacks(), Listener:{callback}, Error:{e}')
+              self.log_message = (f'Name:{__name__}._callbacks(), Listener:{callback}, Error:{e}')
 
   def poll(self):
 

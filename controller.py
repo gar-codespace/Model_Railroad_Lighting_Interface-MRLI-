@@ -18,8 +18,8 @@ class MRLI:
 
     def __init__(self):
 
-        entities.LOGGING_MESSAGE.append(f'Project: {entities.__project__}')
-        entities.LOGGING_MESSAGE.append(f'Version: {entities.__version__}')
+        model.log_item(f'Project: {entities.__project__}')
+        model.log_item(f'Version: {entities.__version__}')
 # Initialize The Pico
     # The relays that turn the led banks on or off
         model.assign_relay_pins()
@@ -124,6 +124,7 @@ class MRLI:
             self.b3.poll()
             self.b4.poll()
             self.bS.poll() # that's an s not a five
+            # self.e0.get_log() Activate these for diagnostics
 
             await entities.UASYNCIO.sleep_ms(entities.DEFAULT_CYCLE)
 
