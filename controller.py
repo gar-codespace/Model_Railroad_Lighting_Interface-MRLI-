@@ -100,12 +100,7 @@ class MRLI:
             except:
                 pass
 
-            try: # Run a visual effect
-                attrib = f'{entities.MACHINE_STATE}_run_vfx'
-                getattr(states, attrib)() # IE states.animated_run_vfx(), used as a boolean
-                lighting.run_vfx()
-            except:
-                pass
+            lighting.run_vfx()
 
             model.logger()
             wait = model.get_clip_duration() + model.get_pad()

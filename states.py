@@ -148,9 +148,6 @@ def animated_toggle_standby():
 def animated_play_sound():
     '''Sound FX clips play in this state.'''
 
-def animated_run_vfx():
-    '''Visual effects run in this state.'''
-
 def animated_pause_clip():
     '''Selects the paused sound clip.'''
 
