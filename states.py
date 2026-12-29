@@ -214,28 +214,15 @@ def static_play_sound():
 def edit_anti_clockwise():
     '''Reduce the selected colors brightness.'''
 
-    color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
-
-    pwm_color_value = getattr(entities, color) # PWM expression
-    pwm_color_value -= entities.EDIT_PWM_STEPS # PWM expression
-    pwm_color_value = max(pwm_color_value, 0) # PWM expression
-
-    setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
+    model.set_pwm_color(cw=False)
     model.set_pwm_values()
 
     return model.get_status_list()
 
 def edit_clockwise():
     '''Increase the selected colors brightness.'''
-    
-    color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
 
-    pwm_color_value = getattr(entities, color) # PWM expression
-    pwm_color_value += entities.EDIT_PWM_STEPS # PWM expression
-    pwm_color_value = min(pwm_color_value, entities.PWM_STEPS) # PWM expression
-
-    setattr(entities, color, pwm_color_value) # writes the new value to entities.<color>
-
+    model.set_pwm_color(cw=True)
     model.set_pwm_values()
 
     return model.get_status_list()
@@ -259,10 +246,6 @@ def edit_bank(name):
     '''Toggles the named LED bank on or off.'''
 
     lighting.toggle_bank(name)
-
-    # relay = f'{name}_R'
-
-    # entities.PIN(entities.PICO_PIN[relay]).toggle()
 
 def edit_play_sound():
     '''Sound FX clips play in this state.'''

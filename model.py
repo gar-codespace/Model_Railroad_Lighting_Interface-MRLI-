@@ -271,6 +271,18 @@ def static_get_underscore():
 def edit_get_underscore():
     '''Underscore the first line where appropriate.'''
 
+def get_hour_step():
+
+    effect = entities.EFFECT
+    index = entities.CUR_WP
+
+    try:
+        step_h = (effect['DURATION'][index] / entities.WP_DUR) / 60
+    except:
+        step_h = 0
+
+    return step_h
+
 ################## SOUND CLIPS ######################
 
 def get_audio_track(track_name:str=None, format:str=None) -> dict:
@@ -338,7 +350,7 @@ def get_next_waypoint():
 
     return next_index
 
-def  get_color_step(start:float, finish:float):
+def get_color_step(start:float, finish:float):
 
     step = start - finish # decimal percent
     step *= entities.PWM_STEPS # pwm steps
@@ -349,17 +361,20 @@ def  get_color_step(start:float, finish:float):
 
     return step
 
-def get_hour_step():
+def set_pwm_color(cw:bool):
+    '''In state: EDIT. Manually changing the color values.'''
 
-    effect = entities.EFFECT
-    index = entities.CUR_WP
+    color = entities.EDIT_SCREEN_ITEMS[entities.STATIC_SELECT_ROW]
+    pwm_color_value = getattr(entities, color) # PWM expression
 
-    try:
-        step_h = (effect['DURATION'][index] / entities.WP_DUR) / 60
-    except:
-        step_h = 0
+    if cw:
+        pwm_color_value += entities.EDIT_PWM_STEPS # PWM expression
+    else:
+        pwm_color_value -= entities.EDIT_PWM_STEPS # PWM expression
 
-    return step_h
+    y = min(max(0, pwm_color_value), entities.PWM_STEPS) # PWM expression
+
+    setattr(entities, color, y) # writes the new value to entities.<color>
 
 def get_effect():
 
