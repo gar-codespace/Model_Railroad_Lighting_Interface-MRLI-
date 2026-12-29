@@ -11,7 +11,7 @@ import elements
 ################## LOGGING ######################
 
 def logger():
-      '''Write machine progress somewhere, screen, log, Etc.'''
+      '''Write machine progress to the screen for now.'''
 
       if not entities.LOGGING_MESSAGE:
             return
@@ -29,9 +29,9 @@ def log_waypoint():
 
     entities.WAYPOINT_END = entities.UTIME.time()
     entities.WAYPOINT_TIME = entities.WAYPOINT_END - entities.WAYPOINT_START
-    entities.LOGGING_MESSAGE.append(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
-    entities.LOGGING_MESSAGE.append(f'New Waypoint: {entities.WAYPOINT['DESC']}')
-    entities.LOGGING_MESSAGE.append(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
+    log_item(f'Waypoint Run Time: {entities.WAYPOINT_TIME} seconds')
+    log_item(f'New Waypoint: {entities.WAYPOINT['DESC']}')
+    log_item(f'Sound Group: {entities.EFFECT['GROUPS'][entities.CUR_WP]}')
     entities.WAYPOINT_START = entities.UTIME.time()
 
 ################## MACHINE ######################
